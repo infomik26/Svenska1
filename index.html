@@ -95,16 +95,22 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #rbox .counts{margin-top:.5rem}
 #rbox .none{opacity:.8;margin:.5rem 0}
 .tabs button:last-child{grid-column:1/-1}
-/* Täglich: Teil 1 Sätze, Teil 2 Vokabeln */
+/* Täglich: Teil 1 Sätze, Teil 2 Grammatik, Teil 3 Vokabeln */
 #steps,#gseg{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.9rem}
+#steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+#steps button{line-height:1.2;white-space:pre-line;font-size:clamp(.8rem,4vw,1rem);padding-inline:.15rem}
+#xchap{margin:1rem 0 .2rem;opacity:.8}
+#xq{font-size:1.25rem;font-weight:700;margin:.2rem 0 .8rem}
+#xmsg{min-height:1.45em;margin:.5rem 0;font-weight:700}
+#xnext,#xhear,#xagain{width:100%;margin-bottom:.6rem}
 #steps button,#gseg button{padding:.5rem .3rem;font-variant-numeric:tabular-nums}
 #steps button:disabled{opacity:.5}
 #dnext{width:100%;margin-bottom:1rem;background:var(--hi);color:#14232e;border-color:var(--hi);font-weight:700}
 .sum{padding:.7rem .9rem;border-left:6px solid #2e6b3f;background:#2e6b3f22}
-/* Täglich 15 Sätze */
-#sstat,#dstat{font-size:1.15rem;font-weight:700;margin:.2rem 0 .5rem}
-#sbar,#dbar{background:var(--line)}
-#sbar span,#dbar span{transition:width .3s}
+/* Täglich 10 Sätze */
+#sstat,#dstat,#xstat{font-size:1.15rem;font-weight:700;margin:.2rem 0 .5rem}
+#sbar,#dbar,#xbar{background:var(--line)}
+#sbar span,#dbar span,#xbar span{transition:width .3s}
 .counts{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.7rem}
 .counts span{padding:.3rem .7rem;border-radius:6px;color:#fff;font-weight:700;font-variant-numeric:tabular-nums;background:#2e6b3f}
 .counts .no{background:#b3261e}
@@ -184,8 +190,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div class="tabs" role="group" aria-label="Bereiche"><button id="tabT" aria-pressed="true">Täglich</button><button id="tabA" aria-pressed="false">Tägliche Auswertung</button><button id="tabS" aria-pressed="false">Sätze</button><button id="tabG" aria-pressed="false">Grammatik</button><button id="tabP" aria-pressed="false">Prüfung</button><button id="tabF" aria-pressed="false">Fehler</button><button id="tabV" aria-pressed="false">Vokabeln</button><button id="tabM" aria-pressed="false">Vokabelfehler</button><button id="tabU" aria-pressed="false">Übungen</button><button id="tabH" aria-pressed="false">Holzhandwerk</button></div>
 <section id="wood" hidden><label for="wq">Suchen (Schwedisch oder Deutsch)</label><input id="wq" type="search" autocomplete="off"><p id="wstat" role="status"></p><div id="wlist"></div></section>
 <section id="report" hidden><label for="rday">Tag</label><select id="rday"></select><div id="rbox" class="evl"></div></section>
-<section id="dsent" hidden><div id="spart"><p id="sstat" role="status"></p><div class="bar" id="sbar"><span></span></div><div class="counts"><span id="sgood"></span><span id="sbad" class="no"></span><small id="stotal"></small></div><div id="splay"><div id="scard" lang="de"></div><form id="sform"><label for="sin">Auf Schwedisch</label><textarea id="sin" rows="2" lang="sv" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" enterkeyhint="go"></textarea><div id="skeys"><button type="button">å</button><button type="button">ä</button><button type="button">ö</button></div><div id="sres" role="status"></div><div class="row"><button type="button" id="sno">Weiß ich nicht</button><button id="sgo">Prüfen</button></div></form><button id="sok" hidden>Meine Antwort stimmt auch</button><button id="ssay" hidden>Noch einmal anhören</button></div><div id="send"><div id="slist" class="evl"></div><button id="sagain">Alle 15 Sätze wiederholen</button></div></div></section>
-<section id="daily"><div id="steps" role="group" aria-label="Teile"><button id="st1"></button><button id="st2"></button></div><button id="dnext" hidden>Weiter zu den 20 Vokabeln</button><div id="dslot"></div><div id="dpart" hidden><p id="dstat" role="status"></p><div class="bar" id="dbar"><span></span></div><div class="counts"><span id="dgood"></span><span id="dbad" class="no"></span><small id="dtotal"></small></div><div id="dplay"><button id="dcard"></button><figure id="dpic" hidden></figure><form id="dform"><label for="din">Deutsche Übersetzung</label><input id="din" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><p id="dmsg" role="status"></p><div class="row"><button type="button" id="dno">Weiß ich nicht</button><button id="dgo">Prüfen</button></div></form><button id="dok" hidden>Meine Antwort stimmt auch</button><button id="dsay">Anhören</button></div><div id="dend"><div id="dlist" class="evl"></div><button id="dagain">Alle 20 Vokabeln wiederholen</button></div></div></section>
+<section id="dsent" hidden><div id="spart"><p id="sstat" role="status"></p><div class="bar" id="sbar"><span></span></div><div class="counts"><span id="sgood"></span><span id="sbad" class="no"></span><small id="stotal"></small></div><div id="splay"><div id="scard" lang="de"></div><form id="sform"><label for="sin">Auf Schwedisch</label><textarea id="sin" rows="2" lang="sv" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" enterkeyhint="go"></textarea><div id="skeys"><button type="button">å</button><button type="button">ä</button><button type="button">ö</button></div><div id="sres" role="status"></div><div class="row"><button type="button" id="sno">Weiß ich nicht</button><button id="sgo">Prüfen</button></div></form><button id="sok" hidden>Meine Antwort stimmt auch</button><button id="ssay" hidden>Noch einmal anhören</button></div><div id="send"><div id="slist" class="evl"></div><button id="sagain"></button></div></div></section>
+<section id="daily"><div id="steps" role="group" aria-label="Teile"><button id="st1"></button><button id="st2"></button><button id="st3"></button></div><button id="dnext" hidden></button><div id="dslot"></div><div id="xpart" hidden><p id="xstat" role="status"></p><div class="bar" id="xbar"><span></span></div><div class="counts"><span id="xgood"></span><span id="xbad" class="no"></span></div><div id="xplay"><p id="xchap"></p><p id="xq"></p><div id="xopts" class="q"></div><p id="xmsg" role="status"></p><button id="xnext">Weiter</button><button id="xhear">Noch einmal anhören</button></div><div id="xend"><div id="xlist" class="evl"></div><button id="xagain"></button></div></div><div id="dpart" hidden><p id="dstat" role="status"></p><div class="bar" id="dbar"><span></span></div><div class="counts"><span id="dgood"></span><span id="dbad" class="no"></span><small id="dtotal"></small></div><div id="dplay"><button id="dcard"></button><figure id="dpic" hidden></figure><form id="dform"><label for="din">Deutsche Übersetzung</label><input id="din" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><p id="dmsg" role="status"></p><div class="row"><button type="button" id="dno">Weiß ich nicht</button><button id="dgo">Prüfen</button></div></form><button id="dok" hidden>Meine Antwort stimmt auch</button><button id="dsay">Anhören</button></div><div id="dend"><div id="dlist" class="evl"></div><button id="dagain"></button></div></div></section>
 <section id="drill" hidden><select id="uk" aria-label="Übungskapitel"></select><div id="ubox" class="q"></div></section>
 <section id="vmiss" hidden><p id="mstat"></p><div id="mbox"><button id="mcard"></button><div class="row"><button id="mno">Noch üben</button><button id="myes">Gewusst</button></div></div></section>
 <section id="voc" hidden><select id="vt" aria-label="Vokabelthema"></select><div id="vcount"><span id="vgood"></span><span id="vbad"></span><button id="vzero">Auf null setzen</button></div><button id="vcard"></button><form id="vform"><label for="vin" id="vlab"></label><div class="field"><input id="vin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button type="button" id="vring" aria-label="å einfügen">å</button></div><p id="vmsg" role="status"></p><div class="row"><button type="button" id="vno">Weiß ich nicht</button><button id="vgo">Prüfen</button></div></form><button id="vok" hidden>Meine Antwort stimmt auch</button><div class="row"><button id="vsay">Anhören</button><button id="vdir">Richtung wechseln</button></div><p id="vstat"></p></section>
@@ -694,10 +700,10 @@ $("vt").addEventListener("change",auto);
 const touch=matchMedia("(pointer:coarse)").matches;
 $("tabV").addEventListener("click",()=>{if(!touch)$("vin").focus()});
 if(touch)for(const [i,c] of [["vin","vcard"],["din","dcard"]])$(i).addEventListener("focus",()=>setTimeout(()=>$(c).scrollIntoView({block:"start"}),350));
-// Täglich 20 Vokabeln: feste Tagesrunde, bis zu 5 davon aus den Vokabelfehlern
+// Täglich 15 Vokabeln: feste Tagesrunde, bis zu 5 davon aus den Vokabelfehlern
 const dkey=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString("sv-SE")};
 let day=null,streak={last:"",n:0},dc=null,dstate="",dadded=false;
-const DCOUNT=20;
+const DCOUNT=15;
 try{day=JSON.parse(localStorage.getItem("sv-day"));streak=JSON.parse(localStorage.getItem("sv-streak"))||streak}catch(e){}
 const dkeep=()=>{try{localStorage.setItem("sv-day",JSON.stringify(day));localStorage.setItem("sv-streak",JSON.stringify(streak));localStorage.setItem("sv-voc",JSON.stringify([...voc]))}catch(e){}mkeep()};
 const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -747,8 +753,18 @@ function dspeak(){
   speechSynthesis.cancel();
   [[dc[0],"sv-SE"],[dc[1],"de-DE"]].slice(0,dstate?2:1).forEach(([t,l])=>{const u=new SpeechSynthesisUtterance(t);u.lang=l;u.rate=.85;speechSynthesis.speak(u)});
 }
+// Heute begonnene Runde mit alter Länge kürzen: Beantwortetes bleibt, der Rest wird aufgefüllt
+function shorten(o,count){
+  if(!o||o.date!==dkey(0)||!o.round||o.first||o.round.length<=count)return;
+  const seen=o.round.filter(x=>!o.left.includes(x)||x in o.bad),keep=[...seen,...o.left.filter(x=>!seen.includes(x)).slice(0,Math.max(0,count-seen.length))];
+  o.round=keep;o.left=o.left.filter(x=>keep.includes(x));
+  if(o.all)o.all=[...keep];else o.words=o.words.filter(w=>keep.includes(w[0]));
+  if(!o.left.length)o.first=[keep.filter(x=>!(x in o.bad)).length,keep.length];
+  o.words?dkeep():skeep();
+}
 function dshow(opened){
   if(!day||day.date!==dkey(0))dnew();else if(!day.round)dnew(day);
+  shorten(day,DCOUNT);
   dadded=false;dc=day.words.find(w=>w[0]===day.left[0])||null;dstate="";ddraw();dspeak();if(dc&&!(opened&&touch))$("din").focus();
 }
 function ddraw(){
@@ -759,6 +775,7 @@ function ddraw(){
   $("dbar").firstChild.style.width=(n-day.left.length)/n*100+"%";
   $("dgood").textContent="Richtig: "+day.round.filter(w=>!(w in day.bad)&&!day.left.includes(w)).length;
   $("dbad").textContent="Falsch: "+wrongs.length;
+  $("dagain").textContent=`Alle ${day.words.length} Vokabeln wiederholen`;
   $("dtotal").textContent=run?`${run===1?"1 Tag":run+" Tage"} in Folge geübt`:"";
   tsync();
   if(dc){
@@ -773,7 +790,7 @@ function ddraw(){
     return;
   }
   const box=$("dlist"),de=new Map(day.words);box.textContent="";
-  if(sday&&sday.first&&day.first)el("p",`Dein Tag ist geschafft! Sätze: ${sday.first[0]} von ${sday.first[1]}, Vokabeln: ${day.first[0]} von ${day.first[1]} beim ersten Versuch richtig.`,box).className="sum";
+  if(sday&&sday.first&&day.first)el("p",`${gpassed()?"Dein Tag ist geschafft! ":""}Sätze: ${sday.first[0]} von ${sday.first[1]}${gpassed()&&gday.first?`, Grammatik: ${gday.first[0]} von ${gday.first[1]}`:""}, Vokabeln: ${day.first[0]} von ${day.first[1]} beim ersten Versuch richtig.`,box).className="sum";
   const row=(w,bad)=>{
     const b=el("button","",box);el("strong",w,b).lang="sv";el("span",de.get(w),b);
     if(bad)el("span",day.bad[w]?"Deine Antwort: "+day.bad[w]:"Nicht gewusst",b).className="mine";
@@ -787,7 +804,7 @@ function ddraw(){
   }else el("p","Keine Fehler, stark!",box);
   const good=day.round.filter(w=>!(w in day.bad));
   if(good.length){el("h2","Richtig",box);good.forEach(w=>row(w))}
-  el("p","Tippe auf eine Vokabel, um sie zu hören. Morgen gibt es neue Sätze und Vokabeln.",box);
+  el("p","Tippe auf eine Vokabel, um sie zu hören. Morgen gibt es neue Aufgaben.",box);
 }
 $("dcard").onclick=dspeak;
 $("dsay").onclick=dspeak;
@@ -829,27 +846,97 @@ $("dno").onclick=()=>{$("din").value="";dwrong();dspeak()};
 $("dok").onclick=dright;
 function dround(list){day.round=mix([...list]);day.left=[...day.round];day.bad={};dkeep();dshow();$("daily").scrollIntoView({block:"start"})}
 $("dagain").onclick=()=>dround(day.words.map(w=>w[0]));
-// Ablauf im Reiter „Täglich“: Teil 2 wird frei, sobald die 15 Sätze einmal geschafft sind
+// Täglich 10 Grammatikaufgaben aus verschiedenen Kapiteln, bis zu 3 davon frühere Fehler
+const GCOUNT=10,GT=new Map(tasks.map(t=>[t.i+"-"+t.j,t]));
+let gday=null,gmiss=new Set(),gc=null,gst="";
+try{gday=JSON.parse(localStorage.getItem("sv-gday"));gmiss=new Set(JSON.parse(localStorage.getItem("sv-gmiss"))||[])}catch(e){}
+const gkeep=()=>{try{localStorage.setItem("sv-gday",JSON.stringify(gday));localStorage.setItem("sv-gmiss",JSON.stringify([...gmiss]));localStorage.setItem("sv-gram",JSON.stringify([...solved]))}catch(e){}};
+function gnew(){
+  const list=new Set(mix([...gmiss].filter(k=>GT.has(k))).slice(0,3)),used=new Set([...list].map(k=>GT.get(k).i)),keys=[...GT.keys()];
+  for(const k of [...mix(keys.filter(k=>!solved.has(k)&&!gmiss.has(k))),...mix([...keys])]){
+    if(list.size>=GCOUNT)break;
+    if(!used.has(GT.get(k).i)){list.add(k);used.add(GT.get(k).i)}
+  }
+  const all=mix([...list]);gday={date:dkey(0),all,left:[...all],round:[...all],bad:{}};gkeep();
+}
+function xshow(){
+  if(!gday||gday.date!==dkey(0))gnew();
+  gc=gday.left[0]||null;gst="";xdraw();
+  if(!gc)return;
+  const {i,q,a}=GT.get(gc),box=$("xopts");box.textContent="";
+  $("xchap").textContent=G[i][0];$("xq").textContent=q;
+  const buttons=mix([...a]).map(o=>{
+    const b=el("button",o,box);
+    b.onclick=()=>{
+      const ok=o===a[0];noteG(q,a[0],o);
+      gday.left=gday.left.filter(k=>k!==gc);
+      if(ok){solved.add(gc);titles();if(!(gc in gday.bad))gmiss.delete(gc)}
+      else{gday.left.push(gc);gmiss.add(gc);if(!(gc in gday.bad))gday.bad[gc]=o}
+      if(!gday.left.length&&!gday.first)gday.first=[gday.round.filter(k=>!(k in gday.bad)).length,gday.round.length];
+      buttons.forEach(x=>{x.disabled=true;if(x.textContent===a[0])x.className="ok"});
+      if(!ok)b.className="bad";
+      gst=ok?"ok":"no";gkeep();xdraw();vsay([a[0]]);
+    };
+    return b;
+  });
+}
+function xdraw(){
+  const n=gday.round.length,wrongs=gday.round.filter(k=>k in gday.bad);
+  $("xplay").hidden=!gc;$("xend").hidden=!!gc;
+  $("xstat").textContent=gc?`${n-gday.left.length} von ${n} Grammatikaufgaben geschafft`:`Fertig! ${n-wrongs.length} von ${n} beim ersten Versuch richtig.`;
+  $("xbar").firstChild.style.width=(n-gday.left.length)/n*100+"%";
+  $("xgood").textContent="Richtig: "+gday.round.filter(k=>!(k in gday.bad)&&!gday.left.includes(k)).length;
+  $("xbad").textContent="Falsch: "+wrongs.length;
+  tsync();
+  if(gc){
+    $("xmsg").textContent=!gst?"":gst==="ok"?"Richtig!":"Falsch. Richtig ist: "+GT.get(gc).a[0];
+    $("xnext").hidden=$("xhear").hidden=!gst;return;
+  }
+  const box=$("xlist");box.textContent="";
+  const row=(k,bad)=>{
+    const t=GT.get(k),b=el("button","",box);el("strong",t.q,b);
+    if(bad)el("span","Deine Antwort: "+gday.bad[k],b).className="mine";
+    el("span","Richtig: "+t.a[0],b);el("span","Kapitel: "+G[t.i][0],b);
+    b.onclick=()=>vsay([t.a[0]]);
+  };
+  if(wrongs.length){
+    el("h2",wrongs.length===1?"Diese Aufgabe war falsch":`Diese ${wrongs.length} Aufgaben waren falsch`,box);
+    wrongs.forEach(k=>row(k,true));
+    const b=el("button",wrongs.length===1?"Diese Aufgabe noch einmal üben":`Diese ${wrongs.length} Aufgaben noch einmal üben`,box);b.className="redo";
+    b.onclick=()=>xround(wrongs);
+  }else el("p","Keine Fehler, stark!",box);
+  const good=gday.round.filter(k=>!(k in gday.bad));
+  if(good.length){el("h2","Richtig",box);good.forEach(k=>row(k))}
+  $("xagain").textContent=`Alle ${gday.all.length} Aufgaben wiederholen`;
+}
+function xround(list){gday.round=mix([...list]);gday.left=[...gday.round];gday.bad={};gkeep();xshow();$("daily").scrollIntoView({block:"start"})}
+$("xnext").onclick=()=>{if(window.speechSynthesis)speechSynthesis.cancel();xshow()};
+$("xhear").onclick=()=>vsay([GT.get(gc).a[0]]);
+$("xagain").onclick=()=>xround(gday.all);
+// Ablauf im Reiter „Täglich“: Der nächste Teil wird frei, sobald der vorige einmal geschafft ist
 let step=1;
-const spassed=()=>!!sday&&sday.date===dkey(0)&&!!sday.round&&(!!sday.first||!sday.left.length);
+const passed=o=>!!o&&o.date===dkey(0)&&!!o.round&&(!!o.first||!o.left.length),spassed=()=>passed(sday),gpassed=()=>passed(gday);
+const finished=o=>passed(o)&&!o.left.length;
 function tshow(k){
   step=k;$("dslot").append($("spart"));
-  $("dslot").hidden=k!==1;$("dpart").hidden=k!==2;
+  $("dslot").hidden=k!==1;$("xpart").hidden=k!==2;$("dpart").hidden=k!==3;
   if(window.speechSynthesis)speechSynthesis.cancel();
-  k===1?sshow(true):dshow(true);tsync();
+  k===1?sshow(true):k===2?xshow():dshow(true);tsync();
 }
 function tsync(){
   if($("daily").hidden)return;
-  const now=dkey(0),dn=day&&day.date===now&&day.round?day.round.length-day.left.length+"/"+day.round.length:"0/"+DCOUNT;
-  $("st1").textContent=`1. Sätze: ${sday.round.length-sday.left.length}/${sday.round.length}`;
-  $("st2").textContent="2. Vokabeln: "+dn;
-  $("st1").setAttribute("aria-pressed",step===1);$("st2").setAttribute("aria-pressed",step===2);
-  $("st2").disabled=!spassed();$("dnext").hidden=!(step===1&&spassed()&&!sday.left.length&&!sc);
+  const part=(o,count)=>o&&o.date===dkey(0)&&o.round?o.round.length-o.left.length+"/"+o.round.length:"0/"+count;
+  $("st1").textContent="1. Sätze\n"+part(sday,SCOUNT);
+  $("st2").textContent="2. Grammatik\n"+part(gday,GCOUNT);
+  $("st3").textContent="3. Vokabeln\n"+part(day,DCOUNT);
+  [1,2,3].forEach(k=>$("st"+k).setAttribute("aria-pressed",step===k));
+  $("st2").disabled=!spassed();$("st3").disabled=!(spassed()&&(gpassed()||passed(day)));
+  $("dnext").textContent=step===1?`Weiter zu den ${GCOUNT} Grammatikaufgaben`:`Weiter zu den ${DCOUNT} Vokabeln`;
+  $("dnext").hidden=!(step===1&&finished(sday)&&!sc||step===2&&finished(gday)&&!gc);
 }
-$("st1").onclick=()=>tshow(1);
-$("st2").onclick=()=>tshow(2);
-$("dnext").onclick=()=>{tshow(2);$("daily").scrollIntoView({block:"start"})};
-const topen=()=>tshow(spassed()&&!sday.left.length?2:1);
+[1,2,3].forEach(k=>$("st"+k).onclick=()=>tshow(k));
+$("dnext").onclick=()=>{tshow(step+1);$("daily").scrollIntoView({block:"start"})};
+const topen=()=>{shorten(sday,SCOUNT);shorten(day,DCOUNT);tshow(!finished(sday)?1:!finished(gday)?2:3)};
 $("tabT").addEventListener("click",topen);
 function wood(){
   const box=$("wlist"),q=$("wq").value.trim().toLowerCase();let n=0;box.textContent="";
@@ -900,9 +987,9 @@ function noteG(q,right,o){
   if(o!==right)d.g[q]=[right,[...(d.g[q]?d.g[q][1]:[]),o]];
   lkeep();
 }
-// Täglich 15 Sätze: Deutsch lesen, Schwedisch schreiben
+// Täglich 10 Sätze: Deutsch lesen, Schwedisch schreiben
 let sday=null,sdone=new Set(),smiss=new Set(),sc=null,sstate="",sadded=false;
-const SCOUNT=15;
+const SCOUNT=10;
 try{sday=JSON.parse(localStorage.getItem("sv-sday"));sdone=new Set(JSON.parse(localStorage.getItem("sv-sdone"))||[]);smiss=new Set(JSON.parse(localStorage.getItem("sv-smiss"))||[])}catch(e){}
 const skeep=()=>{try{localStorage.setItem("sv-sday",JSON.stringify(sday));localStorage.setItem("sv-sdone",JSON.stringify([...sdone]));localStorage.setItem("sv-smiss",JSON.stringify([...smiss]))}catch(e){}};
 const spool=l=>{
@@ -916,7 +1003,7 @@ const spool=l=>{
 const ALLS=new Map([...spool("A1"),...spool("A2")]);
 // base: schon begonnene Runde von heute, die nur aufgefüllt wird
 function snew(base){
-  const list=new Set(base?base.all:mix([...smiss].filter(x=>ALLS.has(x))).slice(0,5)),used=new Set([...list].map(x=>ALLS.get(x)));
+  const list=new Set(base?base.all:mix([...smiss].filter(x=>ALLS.has(x))).slice(0,3)),used=new Set([...list].map(x=>ALLS.get(x)));
   const fresh=l=>mix([...spool(l).keys()].filter(x=>!sdone.has(x)&&!smiss.has(x)));
   for(const x of [...fresh("A1"),...fresh("A2"),...mix([...ALLS.keys()])]){
     if(list.size>=SCOUNT)break;
@@ -946,6 +1033,7 @@ function smark(t,sv,box){
 }
 function sshow(opened){
   if(!sday||sday.date!==dkey(0))snew();else if(!sday.round)snew(sday);
+  shorten(sday,SCOUNT);
   sadded=false;sc=sday.left[0]||null;sstate="";$("sin").value="";sdraw();
   if(sc&&!(opened&&touch))$("sin").focus();
 }
@@ -956,6 +1044,7 @@ function sdraw(){
   $("sbar").firstChild.style.width=(n-sday.left.length)/n*100+"%";
   $("sgood").textContent="Richtig: "+sday.round.filter(x=>!(x in sday.bad)&&!sday.left.includes(x)).length;
   $("sbad").textContent="Falsch: "+wrongs.length;
+  $("sagain").textContent=`Alle ${sday.all.length} Sätze wiederholen`;
   $("stotal").textContent=`Insgesamt gelernt: ${[...sdone].filter(x=>ALLS.has(x)).length} von ${ALLS.size}`;
   tsync();
   if(!sc){
