@@ -89,7 +89,20 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #dpic strong{display:block}
 @keyframes picin{from{opacity:0;transform:scale(.96)}}
 @media(prefers-reduced-motion:reduce){#dpic{animation:none}}
-/* Täglich 10 Sätze */
+/* Täglich: Teil 1 Sätze, Teil 2 Vokabeln */
+#steps{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.9rem}
+#steps button{padding:.5rem .3rem;font-variant-numeric:tabular-nums}
+#steps button:disabled{opacity:.5}
+#dnext{width:100%;margin-bottom:1rem;background:var(--hi);color:#14232e;border-color:var(--hi);font-weight:700}
+.sum{padding:.7rem .9rem;border-left:6px solid #2e6b3f;background:#2e6b3f22}
+/* Täglich 15 Sätze */
+#sstat,#dstat{font-size:1.15rem;font-weight:700;margin:.2rem 0 .5rem}
+#sbar,#dbar{background:var(--line)}
+#sbar span,#dbar span{transition:width .3s}
+.counts{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.7rem}
+.counts span{padding:.3rem .7rem;border-radius:6px;color:#fff;font-weight:700;font-variant-numeric:tabular-nums;background:#2e6b3f}
+.counts .no{background:#b3261e}
+.counts small{font-size:.95rem;flex-basis:100%}
 #sin{resize:none;line-height:1.35;display:block}
 #scard{margin:.8rem 0;padding:1.6rem 1rem;background:#2e6b3f;color:#fff;border:8px solid #fff;border-radius:4px;font-size:1.4rem;font-weight:700;line-height:1.3;text-align:center;scroll-margin-top:.6rem;overflow-wrap:break-word}
 #skeys{display:flex;gap:.5rem;margin:.5rem 0}
@@ -99,9 +112,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #sres .right{padding:.7rem .9rem;border-left:6px solid #2e6b3f;background:#2e6b3f22;font-size:1.25rem;font-weight:700}
 #sres mark{background:#b3261e;color:#fff;border-radius:3px;padding:0 .2rem}
 #sok,#ssay,#sagain{width:100%;margin-bottom:.6rem}
-#slist{margin-bottom:1rem}
-#slist button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:.6rem 0}
-#slist strong,#slist span{display:block}
+.evl{margin-bottom:1rem}
+.evl button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:.6rem 0}
+.evl strong,.evl span{display:block}
+.evl h2{font-size:1.2rem;margin:1.3rem 0 .2rem}
+.evl .mine{color:#b3261e;font-size:.95rem}
+:root[data-theme=dark] .evl .mine{color:#ff9a8f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .evl .mine{color:#ff9a8f}}
+.evl .redo{margin-top:.8rem;border:2px solid var(--line);border-radius:6px;padding:.55rem .9rem;text-align:center}
 .tabs button:last-child{grid-column:1/-1}
 /* Männchen bei richtiger Antwort */
 #cheer{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + .5rem);height:15rem;pointer-events:none;overflow:hidden;z-index:5}
@@ -161,10 +179,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <body>
 <main>
 <h1>Schwedisch im Alltag</h1>
-<div class="tabs" role="group" aria-label="Bereiche"><button id="tabC" aria-pressed="true">Karteikarten</button><button id="tabS" aria-pressed="false">Sätze</button><button id="tabG" aria-pressed="false">Grammatik</button><button id="tabP" aria-pressed="false">Prüfung</button><button id="tabF" aria-pressed="false">Fehler</button><button id="tabV" aria-pressed="false">Vokabeln</button><button id="tabM" aria-pressed="false">Vokabelfehler</button><button id="tabU" aria-pressed="false">Übungen</button><button id="tabT" aria-pressed="false">Täglich 10</button><button id="tabH" aria-pressed="false">Holzhandwerk</button></div>
+<div class="tabs" role="group" aria-label="Bereiche"><button id="tabC" aria-pressed="true">Karteikarten</button><button id="tabS" aria-pressed="false">Sätze</button><button id="tabG" aria-pressed="false">Grammatik</button><button id="tabP" aria-pressed="false">Prüfung</button><button id="tabF" aria-pressed="false">Fehler</button><button id="tabV" aria-pressed="false">Vokabeln</button><button id="tabM" aria-pressed="false">Vokabelfehler</button><button id="tabU" aria-pressed="false">Übungen</button><button id="tabT" aria-pressed="false">Täglich</button><button id="tabH" aria-pressed="false">Holzhandwerk</button></div>
 <section id="wood" hidden><label for="wq">Suchen (Schwedisch oder Deutsch)</label><input id="wq" type="search" autocomplete="off"><p id="wstat" role="status"></p><div id="wlist"></div></section>
-<section id="dsent" hidden><p id="sstat" role="status"></p><div id="splay"><div id="scard" lang="de"></div><form id="sform"><label for="sin">Auf Schwedisch</label><textarea id="sin" rows="2" lang="sv" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" enterkeyhint="go"></textarea><div id="skeys"><button type="button">å</button><button type="button">ä</button><button type="button">ö</button></div><div id="sres" role="status"></div><div class="row"><button type="button" id="sno">Weiß ich nicht</button><button id="sgo">Prüfen</button></div></form><button id="sok" hidden>Meine Antwort stimmt auch</button><button id="ssay" hidden>Noch einmal anhören</button></div><div id="send"><div id="slist"></div><button id="sagain">Heutige Sätze wiederholen</button></div></section>
-<section id="daily" hidden><p id="dstat" role="status"></p><div id="dplay"><button id="dcard"></button><figure id="dpic" hidden></figure><form id="dform"><label for="din">Deutsche Übersetzung</label><input id="din" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><p id="dmsg" role="status"></p><div class="row"><button type="button" id="dno">Weiß ich nicht</button><button id="dgo">Prüfen</button></div></form><button id="dok" hidden>Meine Antwort stimmt auch</button><button id="dsay">Anhören</button></div><div id="dend"><ul id="dlist"></ul><button id="dagain">Heutige Runde wiederholen</button></div></section>
+<section id="dsent" hidden><div id="spart"><p id="sstat" role="status"></p><div class="bar" id="sbar"><span></span></div><div class="counts"><span id="sgood"></span><span id="sbad" class="no"></span><small id="stotal"></small></div><div id="splay"><div id="scard" lang="de"></div><form id="sform"><label for="sin">Auf Schwedisch</label><textarea id="sin" rows="2" lang="sv" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" enterkeyhint="go"></textarea><div id="skeys"><button type="button">å</button><button type="button">ä</button><button type="button">ö</button></div><div id="sres" role="status"></div><div class="row"><button type="button" id="sno">Weiß ich nicht</button><button id="sgo">Prüfen</button></div></form><button id="sok" hidden>Meine Antwort stimmt auch</button><button id="ssay" hidden>Noch einmal anhören</button></div><div id="send"><div id="slist" class="evl"></div><button id="sagain">Alle 15 Sätze wiederholen</button></div></div></section>
+<section id="daily" hidden><div id="steps" role="group" aria-label="Teile"><button id="st1"></button><button id="st2"></button></div><button id="dnext" hidden>Weiter zu den 20 Vokabeln</button><div id="dslot"></div><div id="dpart" hidden><p id="dstat" role="status"></p><div class="bar" id="dbar"><span></span></div><div class="counts"><span id="dgood"></span><span id="dbad" class="no"></span><small id="dtotal"></small></div><div id="dplay"><button id="dcard"></button><figure id="dpic" hidden></figure><form id="dform"><label for="din">Deutsche Übersetzung</label><input id="din" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><p id="dmsg" role="status"></p><div class="row"><button type="button" id="dno">Weiß ich nicht</button><button id="dgo">Prüfen</button></div></form><button id="dok" hidden>Meine Antwort stimmt auch</button><button id="dsay">Anhören</button></div><div id="dend"><div id="dlist" class="evl"></div><button id="dagain">Alle 20 Vokabeln wiederholen</button></div></div></section>
 <section id="drill" hidden><select id="uk" aria-label="Übungskapitel"></select><div id="ubox" class="q"></div></section>
 <section id="vmiss" hidden><p id="mstat"></p><div id="mbox"><button id="mcard"></button><div class="row"><button id="mno">Noch üben</button><button id="myes">Gewusst</button></div></div></section>
 <section id="voc" hidden><select id="vt" aria-label="Vokabelthema"></select><div id="vcount"><span id="vgood"></span><span id="vbad"></span><button id="vzero">Auf null setzen</button></div><button id="vcard"></button><form id="vform"><label for="vin" id="vlab"></label><div class="field"><input id="vin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button type="button" id="vring" aria-label="å einfügen">å</button></div><p id="vmsg" role="status"></p><div class="row"><button type="button" id="vno">Weiß ich nicht</button><button id="vgo">Prüfen</button></div></form><button id="vok" hidden>Meine Antwort stimmt auch</button><div class="row"><button id="vsay">Anhören</button><button id="vdir">Richtung wechseln</button></div><p id="vstat"></p></section>
@@ -646,24 +664,30 @@ $("vt").addEventListener("change",auto);
 const touch=matchMedia("(pointer:coarse)").matches;
 $("tabV").addEventListener("click",()=>{if(!touch)$("vin").focus()});
 if(touch)for(const [i,c] of [["vin","vcard"],["din","dcard"]])$(i).addEventListener("focus",()=>setTimeout(()=>$(c).scrollIntoView({block:"start"}),350));
-// Täglich 10: feste Tagesrunde, bis zu 3 davon aus den Vokabelfehlern
+// Täglich 20 Vokabeln: feste Tagesrunde, bis zu 5 davon aus den Vokabelfehlern
 const dkey=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString("sv-SE")};
-let day=null,streak={last:"",n:0},dc=null,dstate="";
+let day=null,streak={last:"",n:0},dc=null,dstate="",dadded=false;
+const DCOUNT=20;
 try{day=JSON.parse(localStorage.getItem("sv-day"));streak=JSON.parse(localStorage.getItem("sv-streak"))||streak}catch(e){}
 const dkeep=()=>{try{localStorage.setItem("sv-day",JSON.stringify(day));localStorage.setItem("sv-streak",JSON.stringify(streak));localStorage.setItem("sv-voc",JSON.stringify([...voc]))}catch(e){}mkeep()};
 const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-function dnew(){
+function dnew(base){
   const level=l=>Object.keys(V).filter(k=>k.startsWith(l)).flatMap(k=>V[k].split(";").map(x=>x.split("=")));
   const fresh=l=>mix(level(l).filter(w=>!voc.has(w[0])&&!missed.has(w[0])));
-  const list=new Map(mix([...missed]).slice(0,3));
+  const list=new Map(base?base.words:mix([...missed]).slice(0,5));
   for(const w of [...fresh("A1"),...fresh("A2"),...mix([...missed]),...mix([...level("A1"),...level("A2")])]){
-    if(list.size===10)break;
+    if(list.size>=DCOUNT)break;
     if(!list.has(w[0]))list.set(w[0],w[1]);
   }
-  day={date:dkey(0),words:mix([...list]),left:[]};
-  day.left=day.words.map(w=>w[0]);dkeep();
+  if(base){
+    const more=[...list].filter(w=>!base.words.some(x=>x[0]===w[0]));
+    base.words.push(...more);base.left.push(...more.map(w=>w[0]));base.round=base.words.map(w=>w[0]);base.bad={};
+  }else{
+    const words=mix([...list]);day={date:dkey(0),words,left:words.map(w=>w[0]),round:words.map(w=>w[0]),bad:{}};
+  }
+  dkeep();
 }
-// Schweden-Bilder für „Täglich 10“, selbst gezeichnet (320 x 180)
+// Schweden-Bilder für „Täglich“, selbst gezeichnet (320 x 180)
 const grad=(id,...c)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${c.map((k,i)=>`<stop offset="${i/(c.length-1)}" stop-color="${k}"/>`).join("")}</linearGradient>`;
 const spruce=(x,y,h,c)=>`<path d="M${x} ${y-h}l${h*.2} ${h*.4}h${-h*.08}l${h*.17} ${h*.3}h${-h*.08}l${h*.15} ${h*.3}h${-h*.72}l${h*.15} ${-h*.3}h${-h*.08}l${h*.17} ${-h*.3}h${-h*.08}Z" fill="${c}"/>`;
 const trees=(list,c)=>list.map(([x,y,h])=>spruce(x,y,h,c)).join("");
@@ -693,13 +717,19 @@ function dspeak(){
   [[dc[0],"sv-SE"],[dc[1],"de-DE"]].slice(0,dstate?2:1).forEach(([t,l])=>{const u=new SpeechSynthesisUtterance(t);u.lang=l;u.rate=.85;speechSynthesis.speak(u)});
 }
 function dshow(opened){
-  if(!day||day.date!==dkey(0))dnew();
-  dc=day.words.find(w=>w[0]===day.left[0])||null;dstate="";ddraw();dspeak();if(dc&&!(opened&&touch))$("din").focus();
+  if(!day||day.date!==dkey(0))dnew();else if(!day.round)dnew(day);
+  dadded=false;dc=day.words.find(w=>w[0]===day.left[0])||null;dstate="";ddraw();dspeak();if(dc&&!(opened&&touch))$("din").focus();
 }
 function ddraw(){
   const run=streak.last===dkey(0)||streak.last===dkey(-1)?streak.n:0;
   $("dplay").hidden=!dc;$("dend").hidden=!!dc;
-  $("dstat").textContent=(dc?`Heute gewusst: ${10-day.left.length} von 10.`:"Geschafft! Morgen gibt es die nächsten 10 Vokabeln.")+(run?` ${run===1?"1 Tag":run+" Tage"} in Folge geübt.`:"");
+  const n=day.round.length,wrongs=day.round.filter(w=>w in day.bad);
+  $("dstat").textContent=dc?`${n-day.left.length} von ${n} Vokabeln geschafft`:`Fertig! ${n-wrongs.length} von ${n} beim ersten Versuch richtig.`;
+  $("dbar").firstChild.style.width=(n-day.left.length)/n*100+"%";
+  $("dgood").textContent="Richtig: "+day.round.filter(w=>!(w in day.bad)&&!day.left.includes(w)).length;
+  $("dbad").textContent="Falsch: "+wrongs.length;
+  $("dtotal").textContent=run?`${run===1?"1 Tag":run+" Tage"} in Folge geübt`:"";
+  tsync();
   if(dc){
     $("dcard").hidden=dstate==="ok";$("dpic").hidden=dstate!=="ok";if(dstate==="ok")dscene();
     $("dcard").textContent=dc[0];$("dcard").lang="sv";
@@ -711,8 +741,22 @@ function ddraw(){
     $("dok").hidden=!(dstate==="no"&&$("din").value.trim());
     return;
   }
-  const ul=$("dlist");ul.textContent="";
-  day.words.forEach(([sv,de])=>{const li=el("li","",ul);el("strong",sv,li).lang="sv";li.append(": "+de)});
+  const box=$("dlist"),de=new Map(day.words);box.textContent="";
+  if(sday&&sday.first&&day.first)el("p",`Dein Tag ist geschafft! Sätze: ${sday.first[0]} von ${sday.first[1]}, Vokabeln: ${day.first[0]} von ${day.first[1]} beim ersten Versuch richtig.`,box).className="sum";
+  const row=(w,bad)=>{
+    const b=el("button","",box);el("strong",w,b).lang="sv";el("span",de.get(w),b);
+    if(bad)el("span",day.bad[w]?"Deine Antwort: "+day.bad[w]:"Nicht gewusst",b).className="mine";
+    b.onclick=()=>vsay([w]);
+  };
+  if(wrongs.length){
+    el("h2",wrongs.length===1?"Diese Vokabel war falsch":`Diese ${wrongs.length} Vokabeln waren falsch`,box);
+    wrongs.forEach(w=>row(w,true));
+    const b=el("button",wrongs.length===1?"Diese Vokabel noch einmal üben":`Diese ${wrongs.length} Vokabeln noch einmal üben`,box);b.className="redo";
+    b.onclick=()=>dround(wrongs);
+  }else el("p","Keine Fehler, stark!",box);
+  const good=day.round.filter(w=>!(w in day.bad));
+  if(good.length){el("h2","Richtig",box);good.forEach(w=>row(w))}
+  el("p","Tippe auf eine Vokabel, um sie zu hören. Morgen gibt es neue Sätze und Vokabeln.",box);
 }
 $("dcard").onclick=dspeak;
 $("dsay").onclick=dspeak;
@@ -729,12 +773,16 @@ function fits(input,[sv,de]){
   return good.has(plain(input))||input.split(",").every(t=>plain(t)&&good.has(plain(t)));
 }
 function dright(){
-  voc.add(dc[0]);missed.delete(dc[0]);day.left=day.left.filter(w=>w!==dc[0]);
+  if(dstate==="no"&&dadded)delete day.bad[dc[0]];
+  voc.add(dc[0]);if(!(dc[0] in day.bad))missed.delete(dc[0]);
+  day.left=day.left.filter(w=>w!==dc[0]);
+  if(!day.left.length&&!day.first)day.first=[day.round.filter(w=>!(w in day.bad)).length,day.round.length];
   if(!day.left.length&&streak.last!==dkey(0))streak={last:dkey(0),n:streak.last===dkey(-1)?streak.n+1:1};
   dstate="ok";dkeep();ddraw();
 }
 function dwrong(){
   voc.delete(dc[0]);missed.set(dc[0],dc[1]);day.left.push(day.left.shift());
+  dadded=!(dc[0] in day.bad);if(dadded)day.bad[dc[0]]=$("din").value.trim();
   dstate="no";dkeep();ddraw();
 }
 $("dform").onsubmit=e=>{
@@ -746,8 +794,29 @@ $("dform").onsubmit=e=>{
 };
 $("dno").onclick=()=>{$("din").value="";dwrong();dspeak()};
 $("dok").onclick=dright;
-$("dagain").onclick=()=>{day.left=mix(day.words.map(w=>w[0]));dkeep();dshow()};
-$("tabT").addEventListener("click",dshow);
+function dround(list){day.round=mix([...list]);day.left=[...day.round];day.bad={};dkeep();dshow();$("daily").scrollIntoView({block:"start"})}
+$("dagain").onclick=()=>dround(day.words.map(w=>w[0]));
+// Ablauf im Reiter „Täglich“: Teil 2 wird frei, sobald die 15 Sätze einmal geschafft sind
+let step=1;
+const spassed=()=>!!sday&&sday.date===dkey(0)&&!!sday.round&&(!!sday.first||!sday.left.length);
+function tshow(k){
+  step=k;$("dslot").append($("spart"));
+  $("dslot").hidden=k!==1;$("dpart").hidden=k!==2;
+  if(window.speechSynthesis)speechSynthesis.cancel();
+  k===1?sshow(true):dshow(true);tsync();
+}
+function tsync(){
+  if($("daily").hidden)return;
+  const now=dkey(0),dn=day&&day.date===now&&day.round?day.round.length-day.left.length+"/"+day.round.length:"0/"+DCOUNT;
+  $("st1").textContent=`1. Sätze: ${sday.round.length-sday.left.length}/${sday.round.length}`;
+  $("st2").textContent="2. Vokabeln: "+dn;
+  $("st1").setAttribute("aria-pressed",step===1);$("st2").setAttribute("aria-pressed",step===2);
+  $("st2").disabled=!spassed();$("dnext").hidden=!(step===1&&spassed()&&!sday.left.length&&!sc);
+}
+$("st1").onclick=()=>tshow(1);
+$("st2").onclick=()=>tshow(2);
+$("dnext").onclick=()=>{tshow(2);$("daily").scrollIntoView({block:"start"})};
+$("tabT").addEventListener("click",()=>tshow(spassed()&&!sday.left.length?2:1));
 function wood(){
   const box=$("wlist"),q=$("wq").value.trim().toLowerCase();let n=0;box.textContent="";
   for(const k in H){
@@ -769,8 +838,9 @@ function wood(){
 $("wq").oninput=wood;wood();
 vnext();
 
-// Täglich 10 Sätze: Deutsch lesen, Schwedisch schreiben
-let sday=null,sdone=new Set(),smiss=new Set(),sc=null,sstate="";
+// Täglich 15 Sätze: Deutsch lesen, Schwedisch schreiben
+let sday=null,sdone=new Set(),smiss=new Set(),sc=null,sstate="",sadded=false;
+const SCOUNT=15;
 try{sday=JSON.parse(localStorage.getItem("sv-sday"));sdone=new Set(JSON.parse(localStorage.getItem("sv-sdone"))||[]);smiss=new Set(JSON.parse(localStorage.getItem("sv-smiss"))||[])}catch(e){}
 const skeep=()=>{try{localStorage.setItem("sv-sday",JSON.stringify(sday));localStorage.setItem("sv-sdone",JSON.stringify([...sdone]));localStorage.setItem("sv-smiss",JSON.stringify([...smiss]))}catch(e){}};
 const spool=l=>{
@@ -782,14 +852,21 @@ const spool=l=>{
   return m;
 };
 const ALLS=new Map([...spool("A1"),...spool("A2")]);
-function snew(){
-  const list=new Set(mix([...smiss].filter(x=>ALLS.has(x))).slice(0,3)),used=new Set([...list].map(x=>ALLS.get(x)));
+// base: schon begonnene Runde von heute, die nur aufgefüllt wird
+function snew(base){
+  const list=new Set(base?base.all:mix([...smiss].filter(x=>ALLS.has(x))).slice(0,5)),used=new Set([...list].map(x=>ALLS.get(x)));
   const fresh=l=>mix([...spool(l).keys()].filter(x=>!sdone.has(x)&&!smiss.has(x)));
   for(const x of [...fresh("A1"),...fresh("A2"),...mix([...ALLS.keys()])]){
-    if(list.size===10)break;
+    if(list.size>=SCOUNT)break;
     if(!used.has(ALLS.get(x))){list.add(x);used.add(ALLS.get(x))}
   }
-  sday={date:dkey(0),all:mix([...list]),left:[]};sday.left=[...sday.all];skeep();
+  if(base){
+    const more=[...list].filter(x=>!base.all.includes(x));
+    base.all.push(...more);base.left.push(...more);base.round=[...base.all];base.bad=base.bad||{};
+  }else{
+    const all=mix([...list]);sday={date:dkey(0),all,left:[...all],round:[...all],bad:{}};
+  }
+  skeep();
 }
 // Gleichwertige Schreibweisen zusammenführen
 const SAME={sen:"sedan",mej:"mig",dej:"dig",sej:"sig",nån:"någon",nåt:"något",nåra:"några",sån:"sådan",farmor:"mormor",farfar:"morfar",faster:"moster",farbror:"morbror",dom:"de",dem:"de",stan:"staden"};
@@ -806,16 +883,35 @@ function smark(t,sv,box){
   }
 }
 function sshow(opened){
-  if(!sday||sday.date!==dkey(0))snew();
-  sc=sday.left[0]||null;sstate="";$("sin").value="";sdraw();
+  if(!sday||sday.date!==dkey(0))snew();else if(!sday.round)snew(sday);
+  sadded=false;sc=sday.left[0]||null;sstate="";$("sin").value="";sdraw();
   if(sc&&!(opened&&touch))$("sin").focus();
 }
 function sdraw(){
   $("splay").hidden=!sc;$("send").hidden=!!sc;
-  $("sstat").textContent=sc?`Heute geschafft: ${sday.all.length-sday.left.length} von ${sday.all.length} Sätzen.`:"Alle 10 Sätze geschafft! Morgen gibt es neue. Antippen zum Anhören.";
+  const n=sday.round.length,wrongs=sday.round.filter(x=>x in sday.bad);
+  $("sstat").textContent=sc?`${n-sday.left.length} von ${n} Sätzen geschafft`:`Fertig! ${n-wrongs.length} von ${n} beim ersten Versuch richtig.`;
+  $("sbar").firstChild.style.width=(n-sday.left.length)/n*100+"%";
+  $("sgood").textContent="Richtig: "+sday.round.filter(x=>!(x in sday.bad)&&!sday.left.includes(x)).length;
+  $("sbad").textContent="Falsch: "+wrongs.length;
+  $("stotal").textContent=`Insgesamt gelernt: ${[...sdone].filter(x=>ALLS.has(x)).length} von ${ALLS.size}`;
+  tsync();
   if(!sc){
     const box=$("slist");box.textContent="";
-    sday.all.forEach(x=>{const b=el("button","",box);el("strong",x,b).lang="sv";el("span",ALLS.get(x),b);b.onclick=()=>vsay([x])});
+    const row=(x,bad)=>{
+      const b=el("button","",box);el("strong",x,b).lang="sv";el("span",ALLS.get(x),b);
+      if(bad)el("span",sday.bad[x]?"Deine Antwort: "+sday.bad[x]:"Nicht gewusst",b).className="mine";
+      b.onclick=()=>vsay([x]);
+    };
+    if(wrongs.length){
+      el("h2",wrongs.length===1?"Dieser Satz war falsch":`Diese ${wrongs.length} Sätze waren falsch`,box);
+      wrongs.forEach(x=>row(x,true));
+      const b=el("button",wrongs.length===1?"Diesen Satz noch einmal üben":`Diese ${wrongs.length} Sätze noch einmal üben`,box);b.className="redo";
+      b.onclick=()=>sround(wrongs);
+    }else el("p","Keine Fehler, stark!",box);
+    const good=sday.round.filter(x=>!(x in sday.bad));
+    if(good.length){el("h2","Richtig",box);good.forEach(x=>row(x))}
+    el("p","Tippe auf einen Satz, um ihn zu hören. Morgen gibt es neue Sätze.",box);
     return;
   }
   $("scard").textContent=ALLS.get(sc);
@@ -831,7 +927,14 @@ function sdraw(){
 }
 function sgrade(ok){
   sday.left=sday.left.filter(x=>x!==sc);
-  if(ok){sdone.add(sc);smiss.delete(sc)}else{sday.left.push(sc);smiss.add(sc)}
+  if(ok){
+    if(sstate==="no"&&sadded)delete sday.bad[sc];
+    sdone.add(sc);if(!(sc in sday.bad))smiss.delete(sc);
+  }else{
+    sday.left.push(sc);smiss.add(sc);
+    sadded=!(sc in sday.bad);if(sadded)sday.bad[sc]=$("sin").value.trim();
+  }
+  if(!sday.left.length&&!sday.first)sday.first=[sday.round.filter(x=>!(x in sday.bad)).length,sday.round.length];
   sstate=ok?"ok":"no";skeep();sdraw();
 }
 $("sform").onsubmit=e=>{
@@ -846,8 +949,9 @@ $("skeys").querySelectorAll("button").forEach(b=>b.onclick=()=>{const i=$("sin")
 $("sno").onclick=()=>{$("sin").value="";sgrade(false);vsay([sc])};
 $("sok").onclick=()=>sgrade(true);
 $("ssay").onclick=()=>vsay([sc]);
-$("sagain").onclick=()=>{sday.left=mix([...sday.all]);skeep();sshow()};
-$("tabS").addEventListener("click",()=>sshow(true));
+function sround(list){sday.round=mix([...list]);sday.left=[...sday.round];sday.bad={};skeep();sshow();$("spart").scrollIntoView({block:"start"})}
+$("sagain").onclick=()=>sround(sday.all);
+$("tabS").addEventListener("click",()=>{$("dsent").append($("spart"));sshow(true)});
 if(touch)$("sin").addEventListener("focus",()=>setTimeout(()=>$("scard").scrollIntoView({block:"start"}),350));
 </script>
 </body>
