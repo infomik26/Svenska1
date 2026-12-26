@@ -87,13 +87,17 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @keyframes picin{from{opacity:0;transform:scale(.96)}}
 @media(prefers-reduced-motion:reduce){#dpic{animation:none}}
 /* Tägliche Auswertung */
+#gseg{margin-top:.8rem}
+#rbox .fine{font-weight:700;color:#2e6b3f}
+:root[data-theme=dark] #rbox .fine{color:#8fd3a3}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #rbox .fine{color:#8fd3a3}}
 #rday{margin-top:.3rem}
 #rbox .counts{margin-top:.5rem}
 #rbox .none{opacity:.8;margin:.5rem 0}
 .tabs button:last-child{grid-column:1/-1}
 /* Täglich: Teil 1 Sätze, Teil 2 Vokabeln */
-#steps{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.9rem}
-#steps button{padding:.5rem .3rem;font-variant-numeric:tabular-nums}
+#steps,#gseg{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.9rem}
+#steps button,#gseg button{padding:.5rem .3rem;font-variant-numeric:tabular-nums}
 #steps button:disabled{opacity:.5}
 #dnext{width:100%;margin-bottom:1rem;background:var(--hi);color:#14232e;border-color:var(--hi);font-weight:700}
 .sum{padding:.7rem .9rem;border-left:6px solid #2e6b3f;background:#2e6b3f22}
@@ -187,7 +191,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <section id="voc" hidden><select id="vt" aria-label="Vokabelthema"></select><div id="vcount"><span id="vgood"></span><span id="vbad"></span><button id="vzero">Auf null setzen</button></div><button id="vcard"></button><form id="vform"><label for="vin" id="vlab"></label><div class="field"><input id="vin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button type="button" id="vring" aria-label="å einfügen">å</button></div><p id="vmsg" role="status"></p><div class="row"><button type="button" id="vno">Weiß ich nicht</button><button id="vgo">Prüfen</button></div></form><button id="vok" hidden>Meine Antwort stimmt auch</button><div class="row"><button id="vsay">Anhören</button><button id="vdir">Richtung wechseln</button></div><p id="vstat"></p></section>
 <section id="wrong" class="q" hidden></section>
 <section id="exam" class="q" hidden></section>
-<section id="gram" hidden><select id="chap" aria-label="Kapitel"></select><div id="lesson"></div></section>
+<section id="gram" hidden><select id="chap" aria-label="Kapitel"></select><div id="gseg" role="group" aria-label="Ansicht"><button id="g1">Regeln und Beispiele</button><button id="g2">20 Übungen</button></div><p id="gintro">Ein Test durch die ganze Grammatik: aus jedem Kapitel eine Übung, jedes Mal eine andere. Zum Lernen wählst du oben ein Kapitel.</p><div id="lesson"></div><div id="gslot"></div></section>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -225,31 +229,42 @@ const E=[
 "Jag kan laga mat.=Ich kann kochen.|Kan du hjälpa mig?=Kannst du mir helfen?|Vi kan inte komma.=Wir können nicht kommen.|Jag vill sova.=Ich will schlafen.|Vill du dansa?=Willst du tanzen?|Hon vill ha kaffe.=Sie will Kaffee.|Jag ska gå.=Ich werde gehen.|Du ska vila.=Du sollst dich ausruhen.|Jag måste jobba.=Ich muss arbeiten.|Måste du åka?=Musst du fahren?|Får jag komma in?=Darf ich hereinkommen?|Man får inte röka.=Man darf nicht rauchen.|Du bör sova.=Du solltest schlafen.|Jag borde ringa.=Ich sollte anrufen.|Jag skulle vilja gå.=Ich würde gern gehen.|Kunde du läsa då?=Konntest du damals lesen?|Han ville inte.=Er wollte nicht.|Vi måste börja.=Wir müssen anfangen.|Jag brukar cykla.=Ich fahre gewöhnlich Rad.|Hon behöver inte betala.=Sie braucht nicht zu bezahlen.",
 "Dörren öppnas.=Die Tür wird geöffnet.|Affären stängs.=Der Laden wird geschlossen.|Huset målas.=Das Haus wird gestrichen.|Bilen tvättas.=Das Auto wird gewaschen.|Maten lagas.=Das Essen wird gekocht.|Brevet skickas.=Der Brief wird verschickt.|Bröd säljs här.=Hier wird Brot verkauft.|Frukost serveras.=Frühstück wird serviert.|Lägenhet uthyres.=Wohnung zu vermieten.|Han blev biten.=Er wurde gebissen.|Hon blir intervjuad.=Sie wird interviewt.|Bilen blev stulen.=Das Auto wurde gestohlen.|Jag hoppas det.=Ich hoffe es.|Det finns mjölk.=Es gibt Milch.|Jag trivs här.=Ich fühle mich hier wohl.|Vi ses!=Wir sehen uns!|Vi hörs!=Wir hören voneinander!|Jag minns dig.=Ich erinnere mich an dich.|Det känns bra.=Es fühlt sich gut an.|Hon lyckas alltid.=Es gelingt ihr immer.",
 "Titta!=Schau!|Lyssna!=Hör zu!|Vänta!=Warte!|Öppna fönstret!=Öffne das Fenster!|Börja nu!=Fang jetzt an!|Svara mig!=Antworte mir!|Kom hit!=Komm her!|Gå hem!=Geh heim!|Ring mig!=Ruf mich an!|Stäng dörren!=Schließ die Tür!|Läs texten!=Lies den Text!|Skriv ditt namn!=Schreib deinen Namen!|Ät upp!=Iss auf!|Drick vatten!=Trink Wasser!|Sov gott!=Schlaf gut!|Ha det bra!=Mach’s gut!|Var försiktig!=Sei vorsichtig!|Stå still!=Steh still!|Sitt ner!=Setz dich!|Glöm inte!=Vergiss nicht!"];
+// Weitere Kapitel, deren Übungen alle in U stehen
+G.push(["Genitiv", ["Der Genitiv bekommt ein -s ohne Apostroph: Annas bil, barnets cykel.", "Endet ein Name auf -s, -x oder -z, bleibt er meist gleich: Lars bil.", "Nach dem Genitiv steht das Substantiv ohne Artikelendung, das Adjektiv auf -a: flickans bok, Annas nya bil."], []],
+["Den här und den där", ["Nah: den här (en), det här (ett), de här (Plural). Entfernt: den där, det där, de där.", "Danach steht das Substantiv in der bestimmten Form: den här bilen, det här huset, de här böckerna.", "Ein Adjektiv dazwischen endet auf -a: den här nya bilen. Allein stehend: Vad är det här?"], []],
+["Någon, ingen, all, varje", ["någon (en), något (ett), några (Plural): jemand, etwas, einige.", "ingen (en), inget (ett), inga (Plural): niemand, kein, keine.", "all, allt, alla: all, alles, alle. varje bleibt gleich und steht vor dem Singular ohne Artikelendung: varje dag."], []],
+["Fragewörter", ["vad (was), vem (wer), vems (wessen), var (wo), vart (wohin), när (wann), hur (wie), varför (warum).", "vilken (en), vilket (ett), vilka (Plural): welcher, welches, welche.", "Nach dem Fragewort folgt das Verb: Var bor du? Mit hur: hur mycket (wie viel), hur många (wie viele), hur länge (wie lange), hur dags (um wie viel Uhr)."], []],
+["Präpositionen des Ortes", ["i (in): i huset, i Sverige. på (auf, an): på bordet, på väggen, aber auch på jobbet, på bio, på sjukhuset.", "till (nach, zu): Vi åker till Stockholm. från (von, aus): Jag kommer från Tyskland. hos (bei Personen): hos Anna.", "under, över, bakom, framför, bredvid, mellan, vid (an, bei) brauchen keinen besonderen Fall."], []],
+["Präpositionen der Zeit", ["på + Wochentag, Tageszeit, Jahreszeit: på måndag, på kvällen, på sommaren. i + Monat, Dauer: i maj, i två timmar.", "om + Zukunft: om en vecka (in einer Woche). för … sedan: för två år sedan (vor zwei Jahren).", "Regelmäßig: på måndagar (montags). Vergangen: i måndags (letzten Montag). Uhrzeit ohne Präposition: klockan åtta."], []],
+["Adverbien", ["Aus dem Adjektiv wird mit -t ein Adverb: snabb → snabbt, vacker → vackert. Han kör snabbt.", "Ort und Richtung sind verschieden: här/hit, där/dit, hemma/hem, inne/in, ute/ut, uppe/upp, nere/ner, borta/bort.", "Satzadverbien wie inte, alltid, aldrig, ofta stehen im Hauptsatz nach dem Verb, im Nebensatz davor."], []],
+["Partikelverben", ["Viele Verben haben eine betonte Partikel: tycka om (mögen), gå upp (aufstehen), slå på (einschalten).", "Die Partikel steht nach dem Verb und wird nie vorn angehängt: Jag tycker om kaffe. inte steht davor: Jag tycker inte om kaffe.", "Im Unterschied zum Deutschen steht das Objekt nach der Partikel: Slå på lampan!"], []],
+["Konditional: skulle und om", ["skulle + Infinitiv entspricht „würde“: Jag skulle resa. Höflich: Jag skulle vilja ha en kaffe.", "Unwirklich: Om + Präteritum, dann skulle: Om jag hade tid skulle jag läsa mer.", "Wirklich möglich: Om + Präsens, dann Präsens oder ska: Om det regnar stannar jag hemma. Nach dem om-Satz kommt zuerst das Verb."], []],
+["Partizipien", ["Partizip Präsens auf -ande oder -ende: sovande (schlafend), leende (lächelnd). Es bleibt unverändert.", "Partizip Perfekt als Adjektiv wird angeglichen: en stängd dörr, ett stängt fönster, stängda dörrar.", "Nicht verwechseln: Nach har steht das Supinum: Jag har stängt dörren. Nach är und blir steht das Partizip: Dörren är stängd."], []],
+["Det är, det finns und Lageverben", ["det är: Das ist, es ist. det finns: es gibt. Finns det kaffe? (Gibt es Kaffee?)", "Für die Lage sagt man oft ligger (liegt), står (steht), sitter (sitzt, steckt): Boken ligger på bordet.", "Bewegung: lägga (legen), ställa (stellen), sätta (setzen). Wetter und Zeit mit det: Det regnar. Det är sent."], []],
+["Zahlen, Datum und Uhrzeit", ["Erst der Zehner, dann der Einer, anders als im Deutschen: 21 = tjugoett, 45 = fyrtiofem.", "Ordnungszahlen: första, andra, tredje, fjärde, femte … Datum: den tredje maj.", "Uhrzeit: Klockan är tre. halv fyra = 3:30. kvart över tre = 3:15. kvart i fyra = 3:45. tio över tre = 3:10. fem i fyra = 3:55."], []],
+["Bindewörter und Infinitiv mit att", ["och (und), men (aber), eller (oder), för (denn), så (also) verbinden Hauptsätze. Die Wortstellung ändert sich nicht: Jag är trött men jag jobbar.", "att vor dem Infinitiv entspricht „zu“: Det är roligt att läsa. Nach Modalverben fällt att weg: Jag kan läsa.", "för att + Infinitiv heißt „um zu“: Jag åker dit för att bada. utan att heißt „ohne zu“."], []]);
+E.push("Annas bil=Annas Auto|Eriks fru=Eriks Frau|barnets cykel=das Fahrrad des Kindes|flickans bok=das Buch des Mädchens|pojkens skor=die Schuhe des Jungen|husets tak=das Dach des Hauses|Sveriges huvudstad=die Hauptstadt Schwedens|lärarens namn=der Name des Lehrers|Lars hund=Lars' Hund|mammas kaffe=Mamas Kaffee|barnens rum=das Zimmer der Kinder|bilens färg=die Farbe des Autos|min brors lägenhet=die Wohnung meines Bruders|våra vänners hus=das Haus unserer Freunde|dagens lunch=das Mittagessen des Tages|Annas nya jobb=Annas neue Arbeit|Eriks gamla bil=Eriks altes Auto|stadens största torg=der größte Platz der Stadt|en veckas semester=eine Woche Urlaub|Vems bok är det?=Wessen Buch ist das?",
+"den här bilen=dieses Auto|det här huset=dieses Haus|de här böckerna=diese Bücher|den där mannen=der Mann da|det där bordet=der Tisch da|de där barnen=die Kinder da|den här gången=dieses Mal|det här året=dieses Jahr|den här veckan=diese Woche|de här skorna=diese Schuhe|den här nya bilen=dieses neue Auto|det här gamla huset=dieses alte Haus|de där röda äpplena=die roten Äpfel da|Vad är det här?=Was ist das hier?|Vem är det där?=Wer ist das da?|Det här är min fru.=Das hier ist meine Frau.|Jag tar den här.=Ich nehme diesen hier.|Den där vill jag ha.=Den da will ich haben.|De här är mina.=Diese hier sind meine.|Känner du den där kvinnan?=Kennst du die Frau da?",
+"Det är någon vid dörren.=Es ist jemand an der Tür.|Vill du ha något?=Willst du etwas haben?|Jag har några frågor.=Ich habe einige Fragen.|Ingen vet det.=Niemand weiß das.|Jag har ingen bil.=Ich habe kein Auto.|Vi har inget bröd.=Wir haben kein Brot.|Hon har inga barn.=Sie hat keine Kinder.|Alla är här.=Alle sind hier.|Allt är bra.=Alles ist gut.|Jag jobbar varje dag.=Ich arbeite jeden Tag.|varje barn=jedes Kind|all mat=das ganze Essen|allt vatten=das ganze Wasser|alla böcker=alle Bücher|Har du någon penna?=Hast du einen Stift?|Finns det något kafé här?=Gibt es hier ein Café?|många människor=viele Menschen|mycket mat=viel Essen|få bilar=wenige Autos|lite kaffe=ein wenig Kaffee",
+"Vad gör du?=Was machst du?|Vem är hon?=Wer ist sie?|Var bor ni?=Wo wohnt ihr?|Vart ska du?=Wohin gehst du?|När kommer tåget?=Wann kommt der Zug?|Hur mår du?=Wie geht es dir?|Varför skrattar du?=Warum lachst du?|Vilken bil är din?=Welches Auto ist deins?|Vilket hus är ditt?=Welches Haus ist deins?|Vilka böcker läser du?=Welche Bücher liest du?|Hur mycket kostar det?=Wie viel kostet das?|Hur många barn har ni?=Wie viele Kinder habt ihr?|Hur länge stannar du?=Wie lange bleibst du?|Hur gammal är du?=Wie alt bist du?|Hur dags börjar filmen?=Um wie viel Uhr beginnt der Film?|Vems väska är det?=Wessen Tasche ist das?|Varifrån kommer du?=Woher kommst du?|Vad heter du?=Wie heißt du?|Hur ofta tränar du?=Wie oft trainierst du?|Hur långt är det?=Wie weit ist es?",
+"Jag bor i Sverige.=Ich wohne in Schweden.|Boken ligger på bordet.=Das Buch liegt auf dem Tisch.|Tavlan hänger på väggen.=Das Bild hängt an der Wand.|Vi åker till Stockholm.=Wir fahren nach Stockholm.|Jag kommer från Tyskland.=Ich komme aus Deutschland.|Jag är hos Anna.=Ich bin bei Anna.|Katten ligger under stolen.=Die Katze liegt unter dem Stuhl.|Lampan hänger över bordet.=Die Lampe hängt über dem Tisch.|Bilen står bakom huset.=Das Auto steht hinter dem Haus.|Hon står framför dörren.=Sie steht vor der Tür.|Sitt bredvid mig!=Setz dich neben mich!|Banken ligger mellan två hus.=Die Bank liegt zwischen zwei Häusern.|Vi har en stuga vid sjön.=Wir haben eine Hütte am See.|Han är på jobbet.=Er ist bei der Arbeit.|Vi går på bio.=Wir gehen ins Kino.|Hon ligger på sjukhus.=Sie liegt im Krankenhaus.|Barnen är i skolan.=Die Kinder sind in der Schule.|Jag går till affären.=Ich gehe zum Laden.|Vi går genom parken.=Wir gehen durch den Park.|Hon bor på Kungsgatan.=Sie wohnt in der Kungsgatan.",
+"Vi ses på måndag.=Wir sehen uns am Montag.|Jag läser på kvällen.=Ich lese abends.|På sommaren badar vi.=Im Sommer baden wir.|Hon fyller år i maj.=Sie hat im Mai Geburtstag.|Jag väntade i två timmar.=Ich wartete zwei Stunden.|Vi reser om en vecka.=Wir reisen in einer Woche.|Han kom för två år sedan.=Er kam vor zwei Jahren.|Jag tränar på måndagar.=Ich trainiere montags.|Vi sågs i måndags.=Wir sahen uns letzten Montag.|Filmen börjar klockan åtta.=Der Film beginnt um acht.|från klockan nio till fem=von neun bis fünf Uhr|före middagen=vor dem Abendessen|efter jobbet=nach der Arbeit|under dagen=während des Tages|i år=dieses Jahr|förra året=letztes Jahr|nästa vecka=nächste Woche|två gånger om dagen=zweimal am Tag|Jag har bott här sedan maj.=Ich wohne seit Mai hier.|Hon läste boken på en dag.=Sie las das Buch an einem Tag.",
+"Han kör snabbt.=Er fährt schnell.|Hon sjunger vackert.=Sie singt schön.|Du talar bra svenska.=Du sprichst gut Schwedisch.|Jag är hemma.=Ich bin zu Hause.|Jag går hem.=Ich gehe nach Hause.|Vi är här.=Wir sind hier.|Kom hit!=Komm hierher!|Hon bor där.=Sie wohnt dort.|Vi åker dit.=Wir fahren dorthin.|Barnen är ute.=Die Kinder sind draußen.|Vi går ut.=Wir gehen hinaus.|Han är inne.=Er ist drinnen.|Kom in!=Komm herein!|Jag är uppe.=Ich bin oben.|Gå upp!=Geh hinauf!|Hon kommer alltid sent.=Sie kommt immer spät.|Jag röker aldrig.=Ich rauche nie.|att han ofta sover=dass er oft schläft|Det är ganska dyrt.=Es ist ziemlich teuer.|Han pratar för högt.=Er redet zu laut.",
+"Jag tycker om kaffe.=Ich mag Kaffee.|Hon tycker inte om te.=Sie mag keinen Tee.|Jag går upp klockan sju.=Ich stehe um sieben auf.|Slå på lampan!=Schalte die Lampe ein!|Stäng av datorn!=Schalte den Computer aus!|Ta på dig jackan!=Zieh die Jacke an!|Ta av dig skorna!=Zieh die Schuhe aus!|Hälsa på oss snart!=Besuch uns bald!|Jag känner igen honom.=Ich erkenne ihn wieder.|Kom ihåg nyckeln!=Denk an den Schlüssel!|Vi tar med en kaka.=Wir bringen einen Kuchen mit.|Han kommer tillbaka snart.=Er kommt bald zurück.|Fyll i blanketten!=Fülle das Formular aus!|Hon letar efter mobilen.=Sie sucht das Handy.|Kan du följa med?=Kannst du mitkommen?|Jag ger bort boken.=Ich verschenke das Buch.|Bussen kör förbi.=Der Bus fährt vorbei.|Skriv upp numret!=Schreib die Nummer auf!|Vi äter upp maten.=Wir essen das Essen auf.|Håll med mig!=Stimm mir zu!",
+"Jag skulle resa.=Ich würde reisen.|Jag skulle vilja ha en kaffe.=Ich hätte gern einen Kaffee.|Skulle du kunna hjälpa mig?=Könntest du mir helfen?|Det skulle vara roligt.=Das wäre schön.|Om jag hade tid skulle jag läsa mer.=Wenn ich Zeit hätte, würde ich mehr lesen.|Om jag var rik skulle jag resa.=Wenn ich reich wäre, würde ich reisen.|Om det regnar stannar jag hemma.=Wenn es regnet, bleibe ich zu Hause.|Om du vill kan vi gå.=Wenn du willst, können wir gehen.|Vad skulle du göra?=Was würdest du tun?|Hon skulle aldrig ljuga.=Sie würde nie lügen.|Jag skulle gärna följa med.=Ich würde gern mitkommen.|Det skulle inte fungera.=Das würde nicht funktionieren.|Om hon kommer blir jag glad.=Wenn sie kommt, freue ich mich.|Om jag var du skulle jag vänta.=Wenn ich du wäre, würde ich warten.|Vi skulle behöva en större bil.=Wir bräuchten ein größeres Auto.|Skulle ni vilja äta nu?=Möchtet ihr jetzt essen?|Jag skulle ha ringt.=Ich hätte angerufen.|Du borde sova mer.=Du solltest mehr schlafen.|Om vi hade en båt skulle vi segla.=Wenn wir ein Boot hätten, würden wir segeln.|Jag skulle köpa huset.=Ich würde das Haus kaufen.",
+"ett sovande barn=ein schlafendes Kind|en leende kvinna=eine lächelnde Frau|rinnande vatten=fließendes Wasser|en spännande bok=ein spannendes Buch|en stängd dörr=eine geschlossene Tür|ett stängt fönster=ein geschlossenes Fenster|stängda affärer=geschlossene Läden|Dörren är stängd.=Die Tür ist geschlossen.|Fönstret är öppnat.=Das Fenster ist geöffnet.|en målad vägg=eine gestrichene Wand|ett målat hus=ein gestrichenes Haus|målade stolar=gestrichene Stühle|den målade väggen=die gestrichene Wand|en skriven text=ein geschriebener Text|ett skrivet brev=ein geschriebener Brief|skrivna ord=geschriebene Wörter|kokt potatis=gekochte Kartoffeln|ett kokt ägg=ein gekochtes Ei|De är gifta.=Sie sind verheiratet.|Bilen är såld.=Das Auto ist verkauft.",
+"Det är min bror.=Das ist mein Bruder.|Det är kallt idag.=Es ist heute kalt.|Det finns kaffe.=Es gibt Kaffee.|Finns det en bank här?=Gibt es hier eine Bank?|Det finns inte tid.=Es gibt keine Zeit.|Det regnar.=Es regnet.|Det snöar.=Es schneit.|Det är sent.=Es ist spät.|Boken ligger på bordet.=Das Buch liegt auf dem Tisch.|Glaset står på bordet.=Das Glas steht auf dem Tisch.|Nyckeln sitter i dörren.=Der Schlüssel steckt in der Tür.|Malmö ligger i Sverige.=Malmö liegt in Schweden.|Det står i tidningen.=Es steht in der Zeitung.|Jag lägger boken där.=Ich lege das Buch dorthin.|Han ställer glaset på bordet.=Er stellt das Glas auf den Tisch.|Hon sätter sig.=Sie setzt sich.|Det ligger snö på taket.=Auf dem Dach liegt Schnee.|Det sitter en fågel i trädet.=Im Baum sitzt ein Vogel.|Det kommer en buss.=Es kommt ein Bus.|Det fanns inga biljetter.=Es gab keine Fahrkarten.",
+"tjugoett=21|trettiotvå=32|fyrtiofem=45|hundratio=110|tvåtusen=2000|första=erste|andra=zweite|tredje=dritte|fjärde=vierte|femte=fünfte|den första maj=der erste Mai|den tjugofjärde december=der 24. Dezember|Klockan är tre.=Es ist drei Uhr.|halv fyra=halb vier|kvart över tre=Viertel nach drei|kvart i fyra=Viertel vor vier|tio över tre=zehn nach drei|fem i fyra=fünf vor vier|fem över halv fyra=fünf nach halb vier|Vad är klockan?=Wie spät ist es?",
+"Jag är trött men glad.=Ich bin müde, aber froh.|Vill du ha te eller kaffe?=Willst du Tee oder Kaffee?|Jag stannar hemma för jag är sjuk.=Ich bleibe zu Hause, denn ich bin krank.|Det regnar, så vi går in.=Es regnet, also gehen wir hinein.|Det är roligt att läsa.=Es macht Spaß zu lesen.|Det är dags att sova.=Es ist Zeit zu schlafen.|Hon tycker om att skratta.=Sie lacht gern.|Jag åker dit för att bada.=Ich fahre dorthin, um zu baden.|Han gick utan att betala.=Er ging, ohne zu bezahlen.|Det är svårt att förstå.=Es ist schwer zu verstehen.|Jag har mycket att göra.=Ich habe viel zu tun.|Glöm inte att ringa!=Vergiss nicht anzurufen!|Både Anna och Erik kommer.=Sowohl Anna als auch Erik kommen.|varken kött eller fisk=weder Fleisch noch Fisch|antingen idag eller imorgon=entweder heute oder morgen|inte bara dyr utan också dålig=nicht nur teuer, sondern auch schlecht|Han är inte lärare utan läkare.=Er ist nicht Lehrer, sondern Arzt.|Vi sparar för att köpa en bil.=Wir sparen, um ein Auto zu kaufen.|Det är kallt, så ta en jacka.=Es ist kalt, also nimm eine Jacke.|Jag lär mig svenska för att jag bor här.=Ich lerne Schwedisch, weil ich hier wohne.");
 let solved=new Set();
 try{solved=new Set(JSON.parse(localStorage.getItem("sv-gram"))||[])}catch(e){}
 const el=(tag,text,parent)=>{const n=document.createElement(tag);n.textContent=text;parent.append(n);return n};
 function lesson(i){
-  const [,rules,quiz]=G[i],box=$("lesson");box.textContent="";
+  const [,rules]=G[i],box=$("lesson");box.textContent="";
   const ul=el("ul","",box);rules.forEach(r=>el("li",r,ul));
   el("p","20 Beispiele",box);const ol=el("ol","",box);
-  E[i].split("|").forEach(x=>{const [sv,de]=x.split("="),li=el("li","",ol);el("strong",sv,li).lang="sv";li.append(": "+de)});
-  el("p","Übungen",box);
-  quiz.forEach(([q,...a],j)=>{
-    const d=el("div","",box);d.className="q";el("p",q,d);
-    [...a].sort(()=>Math.random()-.5).forEach(o=>{
-      const b=el("button",o,d);
-      b.onclick=()=>{
-        b.className=o===a[0]?"ok":"bad";
-        if(o===a[0]){solved.add(i+"-"+j);try{localStorage.setItem("sv-gram",JSON.stringify([...solved]))}catch(e){}titles()}
-      };
-    });
-  });
+  E[i].split("|").forEach(x=>{const [sv,de]=x.split("="),li=el("li","",ol);el("strong",sv,li).lang="sv";li.append((/[.!?]$/.test(sv)?" ":": ")+de)});
 }
-function titles(){
-  G.forEach(([t,,quiz],i)=>{$("chap").options[i].text=`${i+1}. ${t} (${quiz.filter((_,j)=>solved.has(i+"-"+j)).length}/${quiz.length})`});
-}
-G.forEach(()=>el("option","",$("chap")));titles();lesson(0);
-$("chap").onchange=e=>lesson(e.target.selectedIndex);
 // Prüfung: [Frage, Erklärung, Antworten (erste ist richtig)]
 const P=[
 ["Wie heißt „das Buch“?","Es heißt en bok, also boken.","boken","boket","en boken"],
@@ -274,6 +289,7 @@ function review(){
     const opts=[...a].sort(()=>Math.random()-.5).map(o=>el("button",o,d));
     const msg=el("p","",d);msg.setAttribute("role","status");
     opts.forEach(b=>b.onclick=()=>{
+      noteG(q,a[0],b.textContent);
       if(b.textContent===a[0]){b.className="ok";opts.forEach(x=>x.disabled=true);wrong.delete(i);keep();msg.textContent="Richtig! "+why}
       else{b.className="bad";msg.textContent="Falsch, versuch es noch einmal."}
     });
@@ -290,7 +306,7 @@ function question(){
   const buttons=[...a].sort(()=>Math.random()-.5).map(o=>{
     const b=el("button",o,box);
     b.onclick=()=>{
-      const right=o===a[0];if(right)points++;else{wrong.add(nr);keep()}
+      const right=o===a[0];noteG(q,a[0],o);if(right)points++;else{wrong.add(nr);keep()}
       buttons.forEach(x=>{x.disabled=true;if(x.textContent===a[0])x.className="ok"});
       if(!right)b.className="bad";
       el("p",`${right?"Richtig!":"Falsch. Richtig ist: "+a[0]} ${why}`,box).setAttribute("role","status");
@@ -339,17 +355,41 @@ const U=[
 ["Ich will schlafen. Jag vill …|sova|sover|att sova", "Wir können nicht kommen. Vi … inte komma.|kan|får att|kunna", "Darf ich hereinkommen? … jag komma in?|Får|Måste|Bör", "Er wollte nicht. Han … inte.|ville|vill|velat", "Sie konnte nicht schlafen. Hon … inte sova.|kunde|kan|kunnat", "Du brauchst nicht zu bezahlen. Du … inte betala.|behöver|får|ska", "Ich sollte anrufen. Jag … ringa.|borde|måste|får", "Willst du tanzen? Vill du …?|dansa|dansar|att dansa", "Ich würde gern bestellen. Jag skulle … beställa.|vilja|vill|ville", "Sie muss gehen. Hon måste …|gå|går|att gå", "Wir mussten warten. Vi … vänta.|måste|vill|måstade", "Du darfst hier parken. Du … parkera här.|får|måste|får att"],
 ["Das Haus wird gestrichen. Huset …|målas|målar|målat", "Das Essen wird gekocht. Maten …|lagas|lagar|lagat", "Ich erinnere mich an dich. Jag … dig.|minns|minnar|minner", "Der Brief wird verschickt. Brevet …|skickas|skickar|skickat", "Das Auto wurde gestohlen. Bilen … stulen.|blev|har|blivit", "Sie wird interviewt. Hon … intervjuad.|blir|har|gör", "Es fühlt sich gut an. Det … bra.|känns|känner|känt", "Wir hören voneinander! Vi …!|hörs|hör|hört", "Die Tür wurde geöffnet. Dörren …|öppnades|öppnade|öppnat", "Es gab keine Milch. Det … ingen mjölk.|fanns|fann|funnit", "Das Auto wird gewaschen. Bilen …|tvättas|tvättar|tvättat", "Es gelingt ihr immer. Hon … alltid.|lyckas|lyckar|lyckat"],
 ["Öffne die Tür!|Öppna dörren!|Öppnar dörren!|Öppn dörren!", "Schließ das Fenster!|Stäng fönstret!|Stänga fönstret!|Stänger fönstret!", "Ruf mich an!|Ring mig!|Ringa mig!|Ringer mig!", "Iss auf!|Ät upp!|Äta upp!|Äter upp!", "Schlaf gut!|Sov gott!|Sova gott!|Sover gott!", "Sei vorsichtig!|Var försiktig!|Är försiktig!|Vara försiktig!", "Setz dich!|Sätt dig!|Sätta dig!|Sätter dig!", "Hilf mir!|Hjälp mig!|Hjälpa mig!|Hjälper mig!", "Kauf Brot!|Köp bröd!|Köpa bröd!|Köper bröd!", "Fang an!|Börja!|Börj!|Börjar!", "Steh auf! (stiga upp)|Stig upp!|Stiga upp!|Stiger upp!", "Rauch nicht!|Rök inte!|Inte röka!|Röker inte!"]].forEach((x,i)=>U[i].push(...x));
+U.push(["Annas Auto|Annas bil|Annas bilen|Anna's bil", "das Buch des Mädchens|flickans bok|flickans boken|flicka bok", "das Dach des Hauses|husets tak|huset tak|husets taket", "Eriks Frau|Eriks fru|Eriks frun|Erik fru", "die Farbe des Autos|bilens färg|bilen färg|bilens färgen", "das Zimmer der Kinder|barnens rum|barnen rum|barnens rummet", "Annas neue Arbeit|Annas nya jobb|Annas nytt jobb|Annas nya jobbet", "Eriks altes Auto|Eriks gamla bil|Eriks gammal bil|Eriks gamla bilen", "der Name des Lehrers|lärarens namn|lärarens namnet|läraren namn", "Wessen Buch ist das? … bok är det?|Vems|Vem|Vilkens", "Mamas Kaffee|mammas kaffe|mammas kaffet|mamma kaffe", "die Hauptstadt Schwedens|Sveriges huvudstad|Sveriges huvudstaden|Sverige huvudstad", "die Schuhe des Jungen|pojkens skor|pojkens skorna|pojken skor", "die Wohnung meines Bruders|min brors lägenhet|min bror lägenhet|mins bror lägenhet", "das Fahrrad des Kindes|barnets cykel|barnet cykel|barnets cykeln", "das Haus unserer Freunde: våra … hus|vänners|vänner|vännernas", "das große Haus meiner Eltern: mina föräldrars … hus|stora|stort|stor", "der Hund der Nachbarin: … hund|grannens|grannen|granne", "die Tür der Küche|kökets dörr|kökets dörren|köket dörr", "Mein Vater heißt Lars. Lars' Hund: … hund|Lars|Larses|Lars's"],
+["dieses Auto|den här bilen|den här bil|det här bilen", "dieses Haus|det här huset|den här huset|det här hus", "diese Bücher|de här böckerna|de här böcker|den här böckerna", "der Mann da|den där mannen|den där man|det där mannen", "der Tisch da|det där bordet|den där bordet|det där bord", "die Kinder da|de där barnen|de där barn|det där barnen", "diese Woche|den här veckan|det här veckan|den här vecka", "dieses Jahr|det här året|den här året|det här år", "Was ist das hier? Vad är …?|det här|den här|de här", "dieses neue Auto: den här … bilen|nya|ny|nytt", "dieses alte Haus: det här … huset|gamla|gammalt|gammal", "diese Schuhe|de här skorna|de här skor|det här skorna", "Das hier ist meine Frau. … är min fru.|Det här|Den här|De här", "dieser Apfel (ett äpple)|det här äpplet|den här äpplet|det här äpple", "die Frau da|den där kvinnan|den där kvinna|det där kvinnan", "diese Tasche (en väska)|den här väskan|det här väskan|den här väska", "die Häuser da|de där husen|de där hus|det där husen", "dieses Mal|den här gången|det här gången|den här gång", "dieses Zimmer (ett rum)|det här rummet|den här rummet|det här rum", "Diese hier (Schuhe) sind meine. … är mina.|De här|Den här|Det här"],
+["Niemand weiß das. … vet det.|Ingen|Inga|Någon", "Ich habe kein Auto. Jag har … bil.|ingen|inget|inga", "Wir haben kein Brot (ett bröd). Vi har … bröd.|inget|ingen|inga", "Sie hat keine Kinder. Hon har … barn.|inga|inget|ingen", "Ich habe einige Fragen. Jag har … frågor.|några|någon|något", "Willst du etwas essen? Vill du äta …?|något|någon|några", "Es ist jemand an der Tür. Det är … vid dörren.|någon|något|några", "Alles ist gut. … är bra.|Allt|Alla|All", "Alle sind hier. … är här.|Alla|Allt|All", "jeden Tag|varje dag|varje dagen|alla dag", "jedes Kind|varje barn|varje barnet|varjet barn", "alle Bücher|alla böcker|allt böcker|all böcker", "viele Menschen|många människor|mycket människor|mycken människor", "viel Wasser|mycket vatten|många vatten|mångt vatten", "wenige Autos|få bilar|lite bilar|litet bilar", "ein wenig Milch|lite mjölk|få mjölk|några mjölk", "Hast du Geschwister (irgendwelche)? Har du … syskon?|några|någon|varje", "Gibt es hier ein Hotel (ett hotell)? Finns det … hotell här?|något|någon|några", "Ich habe keine Zeit (en tid). Jag har … tid.|ingen|inget|inga", "Er hat kein Geld (Plural). Han har … pengar.|inga|ingen|inget"],
+["Wo wohnst du? … bor du?|Var|Vart|Vad", "Wohin gehst du? … går du?|Vart|Var|Vem", "Wer ist das? … är det?|Vem|Var|Vems", "Wann kommst du? … kommer du?|När|Hur|Var", "Warum weinst du? … gråter du?|Varför|Vart|Vad", "Wie heißt du? … heter du?|Vad|Hur|Vem", "Wie geht es dir? … mår du?|Hur|Vad|Var", "Welches Haus ist deins? … hus är ditt?|Vilket|Vilken|Vilka", "Welche Tasche (en väska) nimmst du? … väska tar du?|Vilken|Vilket|Vilka", "Welche Schuhe nimmst du? … skor tar du?|Vilka|Vilken|Vilket", "Wie viele Kinder habt ihr? Hur … barn har ni?|många|mycket|länge", "Wie viel kostet das? Hur … kostar det?|mycket|många|lång", "Woher kommst du? … kommer du?|Varifrån|Vart|Varför", "Wessen Hund ist das? … hund är det?|Vems|Vem|Vilken", "Wie lange bleibst du? Hur … stannar du?|länge|lång|långt", "Um wie viel Uhr beginnt der Film? Hur … börjar filmen?|dags|tid|klocka", "Wie alt bist du? Hur … är du?|gammal|ålder|år", "Wo ist die Toilette?|Var är toaletten?|Vart är toaletten?|Var toaletten är?", "Was machst du heute?|Vad gör du idag?|Vad du gör idag?|Hur gör du idag?", "Welches Auto (en bil) ist neu? … bil är ny?|Vilken|Vilket|Vilka"],
+["Ich wohne in Schweden. Jag bor … Sverige.|i|på|till", "Das Buch liegt auf dem Tisch. Boken ligger … bordet.|på|i|över", "Wir fahren nach Stockholm. Vi åker … Stockholm.|till|i|hos", "Ich komme aus Deutschland. Jag kommer … Tyskland.|från|av|ur", "Ich bin bei Anna. Jag är … Anna.|hos|på|till", "Er ist bei der Arbeit. Han är … jobbet.|på|i|hos", "Wir gehen ins Kino. Vi går … bio.|på|i|till", "Die Katze liegt unter dem Stuhl. Katten ligger … stolen.|under|över|bakom", "Das Auto steht hinter dem Haus. Bilen står … huset.|bakom|framför|bredvid", "Sie steht vor der Tür. Hon står … dörren.|framför|före|innan", "Setz dich neben mich! Sitt … mig!|bredvid|mellan|bakom", "zwischen den Häusern: … husen|mellan|bredvid|genom", "Wir haben eine Hütte am See. Vi har en stuga … sjön.|vid|till|över", "Das Bild hängt an der Wand. Tavlan hänger … väggen.|på|i|till", "Die Kinder sind in der Schule. Barnen är … skolan.|i|till|från", "Ich gehe zum Laden. Jag går … affären.|till|hos|från", "Wir gehen durch den Park. Vi går … parken.|genom|mellan|över", "Die Lampe hängt über dem Tisch. Lampan hänger … bordet.|över|under|bakom", "Sie wohnt in der Kungsgatan. Hon bor … Kungsgatan.|på|till|hos", "Die Milch steht im Kühlschrank. Mjölken står … kylskåpet.|i|på|vid"],
+["Wir sehen uns am Montag. Vi ses … måndag.|på|i|om", "Sie hat im Mai Geburtstag. Hon fyller år … maj.|i|på|om", "Wir reisen in einer Woche. Vi reser … en vecka.|om|i|på", "Er kam vor zwei Jahren. Han kom … två år sedan.|för|om|före", "Ich wartete zwei Stunden. Jag väntade … två timmar.|i|om|vid", "Ich trainiere montags. Jag tränar på …|måndagar|måndags|måndagen i", "Wir sahen uns letzten Montag. Vi sågs …|i måndags|på måndag|om måndag", "Im Sommer baden wir. … sommaren badar vi.|På|Om en|För", "Ich wohne seit Mai hier. Jag har bott här … maj.|sedan|för|om", "nach der Arbeit: … jobbet|efter|sedan|bakom", "vor dem Abendessen: … middagen|före|framför|för sedan", "Der Film beginnt um acht. Filmen börjar …|klockan åtta|på åtta|om åtta", "zweimal am Tag: två gånger … dagen|om|i|för", "letztes Jahr|förra året|sista året|i förra år", "nächste Woche|nästa vecka|nästa veckan|på nästa vecka", "Ich lese abends. Jag läser … kvällen.|på|i|för", "Der Bus kommt in fünf Minuten. Bussen kommer … fem minuter.|om|i|för", "vor einer Woche|för en vecka sedan|före en vecka|om en vecka", "von neun bis fünf: från nio … fem|till|tills att|på", "Sie las das Buch an einem Tag. Hon läste boken … en dag.|på|i|om"],
+["Er fährt schnell. Han kör …|snabbt|snabb|snabba", "Sie singt schön. Hon sjunger …|vackert|vacker|vackra", "Ich bin zu Hause. Jag är …|hemma|hem|hemmet", "Ich gehe nach Hause. Jag går …|hem|hemma|till hem", "Komm hierher! Kom …!|hit|här|där", "Wir fahren dorthin. Vi åker …|dit|där|här", "Die Kinder sind draußen. Barnen är …|ute|ut|utan", "Wir gehen hinaus. Vi går …|ut|ute|utan", "Komm herein! Kom …!|in|inne|i", "Er ist drinnen. Han är …|inne|in|innan", "Ich bin oben. Jag är …|uppe|upp|över", "Geh hinunter! Gå …!|ner|nere|under", "Sie wohnt dort. Hon bor …|där|dit|hit", "Ich rauche nie.|Jag röker aldrig.|Jag aldrig röker.|Aldrig jag röker.", "…, dass er oft schläft|att han ofta sover|att han sover ofta|att ofta han sover", "Sprich langsam! Tala …!|långsamt|långsam|långsamma", "Es ist ziemlich teuer. Det är … dyrt.|ganska|gärna|gång", "Ich helfe dir gern. Jag hjälper dig …|gärna|gillar|gott", "Er ist weg. Han är …|borta|bort|bortom", "Schlaf gut! Sov …!|gott|god|goda"],
+["Ich mag Kaffee.|Jag tycker om kaffe.|Jag omtycker kaffe.|Jag tycker kaffe om.", "Sie mag keinen Tee.|Hon tycker inte om te.|Hon tycker om inte te.|Hon inte tycker om te.", "Schalte die Lampe ein!|Slå på lampan!|Slå lampan på!|Påslå lampan!", "Schalte den Computer aus! Stäng … datorn!|av|på|upp", "Zieh die Schuhe aus! Ta … dig skorna!|av|på|ut", "Zieh die Jacke an! Ta … dig jackan!|på|av|an", "Ich stehe um sieben auf. Jag går … klockan sju.|upp|på|av", "Ich erkenne ihn wieder. Jag känner … honom.|igen|tillbaka|om", "Denk an den Schlüssel! Kom … nyckeln!|ihåg|igen|om", "Er kommt bald zurück. Han kommer … snart.|tillbaka|igenom|med", "Fülle das Formular aus! Fyll … blanketten!|i|ut ur|av", "Sie sucht das Handy. Hon letar … mobilen.|efter|på|om", "Kannst du mitkommen? Kan du följa …?|med|på|till", "Wir bringen einen Kuchen mit. Vi tar … en kaka.|med|på|av", "Besuch uns bald! Hälsa … oss snart!|på|till|med", "Wir essen das Essen auf.|Vi äter upp maten.|Vi uppäter maten.|Vi äter maten upp.", "Schreib die Nummer auf! Skriv … numret!|upp|igen|med", "Ich mag dich. Jag tycker … dig.|om|på|av", "Der Bus fährt vorbei. Bussen kör …|förbi|bort från|över", "Ich verschenke das Buch. Jag ger … boken.|bort|om|till"],
+["Ich würde reisen. Jag … resa.|skulle|ska|skulle att", "Ich hätte gern einen Kaffee. Jag skulle … ha en kaffe.|vilja|vill|ville", "Könntest du mir helfen? Skulle du … hjälpa mig?|kunna|kan|kunde", "Das wäre schön. Det skulle … roligt.|vara|är|var", "Wenn ich Zeit hätte, … Om jag … tid, …|hade|har|ha", "Wenn es regnet, bleibe ich zu Hause. Om det regnar …|stannar jag hemma|jag stannar hemma|jag hemma stannar", "Was würdest du tun? Vad … du göra?|skulle|ska|vill", "Sie würde nie lügen.|Hon skulle aldrig ljuga.|Hon aldrig skulle ljuga.|Hon skulle ljuger aldrig.", "Wenn ich reich wäre, würde ich reisen. Om jag var rik … jag resa.|skulle|ska|är", "Ich würde gern mitkommen. Jag skulle … följa med.|gärna|gillar|gott", "Wenn du willst, können wir gehen. Om du vill …|kan vi gå|vi kan gå|vi går kan", "Das würde nicht funktionieren. Det skulle … fungera.|inte|inget|ingen", "Du solltest mehr schlafen. Du … sova mer.|borde|måste|får", "Wir würden das Haus kaufen. Vi skulle … huset.|köpa|köper|köpte", "Wenn wir ein Boot hätten, … Om vi … en båt, …|hade|har|haft", "Wenn sie kommt, freue ich mich. Om hon … blir jag glad.|kommer|komma|skulle kommer", "Ich hätte angerufen. Jag skulle … ringt.|ha|har|hade", "Wenn ich du wäre, … Om jag … du, …|var|är|vara", "Möchtet ihr jetzt essen? Skulle ni … äta nu?|vilja|vill|velat", "Wenn ich Zeit habe, lese ich. Om jag har tid …|läser jag|jag läser|jag läsa"],
+["ein schlafendes Kind: ett … barn|sovande|sovandet|sovit", "eine lächelnde Frau: en … kvinna|leende|lett|leendes", "eine geschlossene Tür: en … dörr|stängd|stängt|stängda", "ein geschlossenes Fenster: ett … fönster|stängt|stängd|stängda", "geschlossene Läden: … affärer|stängda|stängd|stängt", "Die Tür ist geschlossen. Dörren är …|stängd|stängt|stängde", "Ich habe die Tür geschlossen. Jag har … dörren.|stängt|stängd|stängde", "ein gestrichenes Haus: ett … hus|målat|målad|målade", "die gestrichene Wand: den … väggen|målade|målad|målat", "gestrichene Stühle: … stolar|målade|målad|målat", "ein geschriebener Brief: ett … brev|skrivet|skriven|skrivit", "Sie hat einen Brief geschrieben. Hon har … ett brev.|skrivit|skrivet|skriven", "ein geschriebener Text (en text): en … text|skriven|skrivet|skrivit", "Sie sind verheiratet. De är …|gifta|gift|giftat", "Das Auto ist verkauft. Bilen är …|såld|sålt|sålda", "Er hat das Auto verkauft. Han har … bilen.|sålt|såld|sålde", "Das Haus ist verkauft. Huset är …|sålt|såld|sålda", "fließendes Wasser: … vatten|rinnande|runnit|rinner", "ein spannender Film: en … film|spännande|spänd på|spännandes", "ein gekochtes Ei: ett … ägg|kokt|kokta|kokade"],
+["Es gibt Kaffee. Det … kaffe.|finns|är|ger", "Das ist mein Bruder. Det … min bror.|är|finns|har", "Gibt es hier eine Bank? … det en bank här?|Finns|Är|Ger", "Es regnet. … regnar.|Det|Den|Han", "Das Buch liegt auf dem Tisch. Boken … på bordet.|ligger|lägger|sätter", "Ich lege das Buch dorthin. Jag … boken där.|lägger|ligger|står", "Das Glas steht auf dem Tisch. Glaset … på bordet.|står|ställer|lägger", "Er stellt das Glas auf den Tisch. Han … glaset på bordet.|ställer|står|sitter", "Sie setzt sich. Hon … sig.|sätter|sitter|ställer", "Sie sitzt auf dem Stuhl. Hon … på stolen.|sitter|sätter|lägger", "Malmö liegt in Schweden. Malmö … i Sverige.|ligger|lägger|ställer", "Es steht in der Zeitung. Det … i tidningen.|står|ställer|sätter", "Der Schlüssel steckt in der Tür. Nyckeln … i dörren.|sitter|sätter|lägger", "Es ist spät. Det … sent.|är|finns|har", "Es gab keine Fahrkarten. Det … inga biljetter.|fanns|finns|var", "Im Baum sitzt ein Vogel. Det … en fågel i trädet.|sitter|sätter|ställer", "Es kommt ein Bus. … kommer en buss.|Det|Den|Där", "Es ist heute kalt.|Det är kallt idag.|Den är kall idag.|Det finns kallt idag.", "Wo steht dein Auto? Var … din bil?|står|ställer|sätter", "Es gibt viele Seen in Schweden.|Det finns många sjöar i Sverige.|Det är många sjöar i Sverige finns.|Det ger många sjöar i Sverige."],
+["21|tjugoett|ettochtjugo|tjugoen första", "45|fyrtiofem|femtiofyra|femochfyrtio", "54|femtiofyra|fyrtiofem|fyraochfemtio", "110|hundratio|tiohundra|hundraett", "dritte|tredje|trede|tredde", "zweite|andra|tvåan|tvåde", "vierte|fjärde|fyrde|fyra", "der erste Mai|den första maj|den ett maj|första majen", "Wie spät ist es?|Vad är klockan?|Hur sent är klockan?|Hur är klockan?", "Es ist drei Uhr. … är tre.|Klockan|Tiden|Den", "3:30 Uhr|halv fyra|halv tre|tre och halv", "3:15 Uhr|kvart över tre|kvart i tre|kvart över fyra", "3:45 Uhr|kvart i fyra|kvart över fyra|kvart i tre", "3:10 Uhr|tio över tre|tio i tre|tre över tio", "3:55 Uhr|fem i fyra|fem över fyra|fyra i fem", "7:30 Uhr|halv åtta|halv sju|åtta och halv", "3:35 Uhr|fem över halv fyra|fem över halv tre|fem i halv fyra", "2000|tvåtusen|tvåhundra|tusentvå", "der 24. Dezember|den tjugofjärde december|den tjugofyra december|tjugofjärden december", "fünfte|femte|femde|fem"],
+["Ich bin müde, aber froh. Jag är trött … glad.|men|utan|eller", "Tee oder Kaffee: te … kaffe|eller|och|men", "Er ist nicht Lehrer, sondern Arzt. Han är inte lärare … läkare.|utan|men|eller", "Es macht Spaß zu lesen. Det är roligt … läsa.|att|för|och", "Ich fahre dorthin, um zu baden. Jag åker dit … bada.|för att|om att|att för", "Ich kann schwimmen. Jag kan …|simma|att simma|simmar", "Er ging, ohne zu bezahlen. Han gick … betala.|utan att|utan|för att", "Es regnet, also gehen wir hinein. Det regnar, … vi går in.|så|för|men", "Ich bleibe zu Hause, denn ich bin krank. Jag stannar hemma, … jag är sjuk.|för|så|eller", "Sowohl Anna als auch Erik: … Anna och Erik|både|varken|antingen", "weder Fleisch noch Fisch: … kött eller fisk|varken|både|antingen", "entweder heute oder morgen: … idag eller imorgon|antingen|varken|både", "Ich habe viel zu tun. Jag har mycket … göra.|att|för|och", "Vergiss nicht anzurufen! Glöm inte … ringa!|att|för|om", "Es ist schwer zu verstehen. Det är svårt att …|förstå|förstår|förstod", "nicht nur teuer, sondern auch schlecht: inte bara dyr … också dålig|utan|men|och", "Wir sparen, um ein Auto zu kaufen.|Vi sparar för att köpa en bil.|Vi sparar att köpa en bil.|Vi sparar för köper en bil.", "Ich bin krank, aber ich arbeite.|Jag är sjuk men jag jobbar.|Jag är sjuk men jobbar jag.|Jag är sjuk utan jag jobbar.", "Ich will lesen. Jag vill …|läsa|att läsa|läser", "Brot und Butter: bröd … smör|och|eller|så"]);
 // Eine Runde hat 20 Aufgaben; schon gestellte kommen erst wieder, wenn die übrigen nicht reichen
 const ROUND=20,tasks=[],asked=new Set();
-G.forEach(([,,quiz],i)=>[...quiz,...U[i].map(x=>x.split("|"))].forEach(([q,...a])=>tasks.push({i,q,a})));
+G.forEach(([,,quiz],i)=>[...quiz,...U[i].map(x=>x.split("|"))].forEach(([q,...a],j)=>tasks.push({i,j,q,a})));
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-let todo=[],un=0,ures=[];
+let todo=[],un=0,ures=[],umode=null;
+const ukey=()=>umode===null?$("uk").value:umode;
 function ustart(list){
   if(!Array.isArray(list)){
-    const k=$("uk").value,all=tasks.filter(t=>k==="alle"||+k===t.i);
+    const k=ukey();
+    if(k==="each"){
+      list=G.map((_,i)=>{
+        const all=tasks.filter(t=>t.i===i);let f=all.filter(t=>!asked.has(t));
+        if(!f.length){all.forEach(t=>asked.delete(t));f=all}
+        return f[Math.random()*f.length|0];
+      });
+      list.forEach(t=>asked.add(t));
+    }else{
+    const all=tasks.filter(t=>k==="alle"||+k===t.i);
     const fresh=shuffle(all.filter(t=>!asked.has(t))),old=shuffle(all.filter(t=>asked.has(t)));
     if(fresh.length<ROUND)all.forEach(t=>asked.delete(t));
     list=[...fresh,...old].slice(0,ROUND);list.forEach(t=>asked.add(t));
+    }
   }
   todo=shuffle([...list]);un=0;ures=[];uask();
 }
@@ -360,18 +400,19 @@ function uresult(box){
   const bar=el("div","",box);bar.className="bar";el("span","",bar).style.width=pc+"%";
   el("p",pc===100?"Alles richtig, stark!":pc>=80?"Sehr gut, das meiste sitzt.":pc>=50?"Gute Grundlage. Schau dir die Fehler unten noch einmal an.":"Das braucht noch Übung. Lies am besten die Regeln unter „Grammatik“ und wiederhole die Fehler.",box);
   const ch=[...new Set(todo.map(t=>t.i))].map(i=>{const r=ures.filter(x=>x.t.i===i);return [G[i][0],r.filter(x=>x.ok).length,r.length]}).sort((a,b)=>a[1]/a[2]-b[1]/b[2]);
-  if(ch.length>1){
-    el("h3","Nach Kapitel",box);const ul=el("ul","",box);ul.className="res";
-    ch.forEach(([t,g,m])=>{const li=el("li","",ul);el("span",t,li);el("strong",`${g} von ${m}`,li)});
+  const weak=ukey()==="each"&&n===G.length,rows=weak?ch.filter(x=>x[1]<x[2]):ch;
+  if(ch.length>1&&rows.length){
+    el("h3",weak?"Diese Kapitel solltest du wiederholen":"Nach Kapitel",box);const ul=el("ul","",box);ul.className="res";
+    rows.forEach(([t,g,m])=>{const li=el("li","",ul);el("span",t,li);el("strong",`${g} von ${m}`,li)});
   }
   if(bad.length){
     el("h3","Deine Fehler",box);const ul=el("ul","",box);ul.className="errs";
     bad.forEach(({t,o})=>{const li=el("li",t.q,ul);el("span","Deine Antwort: "+o,li);el("strong","Richtig: "+t.a[0],li)});
     el("button",bad.length===1?"Diesen Fehler wiederholen":`Diese ${bad.length} Fehler wiederholen`,box).onclick=()=>{ustart(bad.map(r=>r.t));utop()};
   }
-  el("button",`Neue Runde mit ${ROUND} Übungen`,box).onclick=()=>{ustart();utop()};
+  el("button",`Neue Runde mit ${ukey()==="each"?G.length:ROUND} Übungen`,box).onclick=()=>{ustart();utop()};
 }
-const utop=()=>{if($("drill").getBoundingClientRect().top<0)$("drill").scrollIntoView({block:"start"})};
+const utop=()=>{const p=$("ubox").parentNode;if(p.getBoundingClientRect().top<0)p.scrollIntoView({block:"start"})};
 const wheel=x=>`<circle cx="${x}" cy="118" r="17" fill="#14232e" stroke="#fff" stroke-width="3"/><g class="wh"><circle cx="${x}" cy="118" r="9" fill="#dfe6ea"/><path d="M${x-8} 118h16M${x} 110v16" stroke="#14232e" stroke-width="3"/></g>`;
 const DRIVER=paint=>`<svg viewBox="0 0 200 140" aria-hidden="true">
 <g class="puff" fill="#8fa0ab"><circle cx="4" cy="112" r="6"/><circle cx="-8" cy="106" r="4"/></g>
@@ -411,7 +452,8 @@ function uask(){
   const buttons=shuffle([...a]).map(o=>{
     const b=el("button",o,box);
     b.onclick=()=>{
-      const right=o===a[0];ures.push({t:todo[un],o,ok:right});
+      const right=o===a[0];ures.push({t:todo[un],o,ok:right});noteG(q,a[0],o);
+      if(right){solved.add(todo[un].i+"-"+todo[un].j);try{localStorage.setItem("sv-gram",JSON.stringify([...solved]))}catch(e){}titles()}
       buttons.forEach(x=>{x.disabled=true;if(x.textContent===a[0])x.className="ok"});
       if(!right)b.className="bad";
       el("p",right?"Richtig!":"Falsch. Richtig ist: "+a[0],box).setAttribute("role","status");
@@ -425,7 +467,26 @@ function uask(){
 }
 el("option","Alle Kapitel gemischt",$("uk")).value="alle";
 G.forEach(([t],i)=>el("option",t,$("uk")).value=i);
-$("uk").onchange=()=>{hush();ustart()};ustart();
+$("uk").onchange=()=>{hush();ustart()};
+// Reiter „Grammatik“: Kapitel lernen oder üben, die Übungsrunde (ubox) wandert zwischen den Reitern
+const done=i=>tasks.filter(t=>t.i===i&&solved.has(t.i+"-"+t.j)).length,size=i=>tasks.filter(t=>t.i===i).length;
+function titles(){G.forEach(([t],i)=>{$("chap").options[i+1].text=`${i+1}. ${t} (${done(i)}/${size(i)})`})}
+let gpart=1;
+function gshow(){
+  const v=$("chap").value,each=v==="each",quiz=each||gpart===2;
+  hush();$("lesson").textContent="";
+  $("gseg").hidden=each;$("gintro").hidden=!each;$("gslot").hidden=!quiz;
+  $("g1").setAttribute("aria-pressed",!quiz);$("g2").setAttribute("aria-pressed",quiz);
+  if(quiz){$("gslot").append($("ubox"));umode=v;ustart()}else lesson(+v);
+}
+el("option","Ganze Grammatik üben",$("chap")).value="each";
+G.forEach((_,i)=>el("option","",$("chap")).value=i);titles();
+$("chap").onchange=()=>{gpart=1;gshow()};
+$("g1").onclick=()=>{gpart=1;gshow()};
+$("g2").onclick=()=>{gpart=2;gshow()};
+$("tabG").addEventListener("click",()=>{if($("ubox").parentNode!==$("gslot")||$("chap").value!==umode&&!$("gslot").hidden)gshow()});
+$("tabU").addEventListener("click",()=>{if($("ubox").parentNode!==$("drill")){hush();$("drill").append($("ubox"));umode=null;ustart()}});
+ustart();
 
 // Vokabeln: schwedisch=deutsch
 const V={
@@ -613,8 +674,8 @@ function mnext(){
   mc=pool[Math.random()*pool.length|0];mopen=false;mdraw();
 }
 $("mcard").onclick=()=>{mopen=!mopen;mdraw()};
-$("mno").onclick=mnext;
-$("myes").onclick=()=>{missed.delete(mc[0]);voc.add(mc[0]);mkeep();try{localStorage.setItem("sv-voc",JSON.stringify([...voc]))}catch(e){}mnext()};
+$("mno").onclick=()=>{note("v",mc[0],mc[1],false,"");mnext()};
+$("myes").onclick=()=>{note("v",mc[0],mc[1],true,"");missed.delete(mc[0]);voc.add(mc[0]);mkeep();try{localStorage.setItem("sv-voc",JSON.stringify([...voc]))}catch(e){}mnext()};
 function auto(){
   let w;
   if(!$("voc").hidden&&(!vde||vstate))w=vc[0];
@@ -811,23 +872,32 @@ function wood(){
 $("wq").oninput=wood;wood();
 vnext();
 
-// Tägliche Auswertung: je Tag geübte (sn, vn) und falsche (s, v) Einträge, Schlüssel "schwedisch=deutsch"
-let dlog={},lnew=false;
+// Tägliche Auswertung: je Tag alle geübten (sn, vn, gn) und falschen (s, v, g) Einträge
+// s und v: "schwedisch=deutsch" -> Liste der falschen Antworten; g: Frage -> [Lösung, falsche Antworten]
+let dlog={};
 try{dlog=JSON.parse(localStorage.getItem("sv-log"))||{}}catch(e){}
 const lkeep=()=>{try{localStorage.setItem("sv-log",JSON.stringify(dlog))}catch(e){}};
 function lday(d){
   if(!dlog[d]){
-    dlog[d]={s:{},v:{},sn:[],vn:[]};
+    dlog[d]={s:{},v:{},g:{},sn:[],vn:[],gn:[]};
     Object.keys(dlog).sort().slice(0,-60).forEach(k=>delete dlog[k]);
   }
+  if(!dlog[d].g){dlog[d].g={};dlog[d].gn=[]}
   return dlog[d];
 }
+const answers=x=>Array.isArray(x)?x:[x];
 // fix: Antwort wurde gerade als falsch gewertet und nun mit „stimmt auch“ berichtigt
 function note(kind,sv,de,ok,answer,fix){
   const d=lday(dkey(0)),k=sv+"="+de,n=d[kind+"n"];
   if(!n.includes(k))n.push(k);
-  if(ok){if(fix&&lnew)delete d[kind][k];lnew=false}
-  else{lnew=!(k in d[kind]);if(lnew)d[kind][k]=answer}
+  if(!ok)d[kind][k]=[...(k in d[kind]?answers(d[kind][k]):[]),answer];
+  else if(fix&&k in d[kind]){const rest=answers(d[kind][k]).slice(0,-1);if(rest.length)d[kind][k]=rest;else delete d[kind][k]}
+  lkeep();
+}
+function noteG(q,right,o){
+  const d=lday(dkey(0));
+  if(!d.gn.includes(q))d.gn.push(q);
+  if(o!==right)d.g[q]=[right,[...(d.g[q]?d.g[q][1]:[]),o]];
   lkeep();
 }
 // Täglich 15 Sätze: Deutsch lesen, Schwedisch schreiben
@@ -952,7 +1022,7 @@ if(touch)$("sin").addEventListener("focus",()=>setTimeout(()=>$("scard").scrollI
   const seen=round.filter(x=>!o.left.includes(x)||x in o.bad).map(x=>[x,pair(x)]).filter(([,p])=>p[1]);
   if(!seen.length)return;
   const d=lday(o.date);
-  seen.forEach(([x,p])=>{const k=p.join("=");d[kind+"n"].push(k);if(x in o.bad)d[kind][k]=o.bad[x]});
+  seen.forEach(([x,p])=>{const k=p.join("=");d[kind+"n"].push(k);if(x in o.bad)d[kind][k]=[o.bad[x]]});
   lkeep();
 });
 function rdraw(){
@@ -963,24 +1033,25 @@ function rdraw(){
     el("option",(d===today?"Heute, ":d===dkey(-1)?"Gestern, ":"")+t,sel).value=d;
   });
   sel.value=days.includes(old)?old:today;box.textContent="";
-  const d=dlog[sel.value]||{s:{},v:{},sn:[],vn:[]};
-  if(!d.sn.length&&!d.vn.length){el("p","Heute hast du noch nichts geübt. Starte mit „Täglich“, danach stehen deine Fehler hier.",box).className="none";return}
-  for(const [kind,name,one,many] of [["s","Sätze","Diesen Satz hast du falsch übersetzt","Diese Sätze hast du falsch übersetzt"],["v","Vokabeln","Diese Vokabel war falsch","Diese Vokabeln waren falsch"]]){
+  const d={s:{},v:{},g:{},sn:[],vn:[],gn:[],...dlog[sel.value]};
+  if(!d.sn.length&&!d.vn.length&&!d.gn.length){el("p","Heute hast du noch nichts geübt. Sobald du übst, stehen alle deine Fehler hier.",box).className="none";return}
+  for(const [kind,name] of [["s","Sätze"],["v","Vokabeln"],["g","Grammatik"]]){
     const bad=Object.keys(d[kind]),n=d[kind+"n"].length;
     el("h2",name,box);
     if(!n){el("p","An diesem Tag nicht geübt.",box).className="none";continue}
     const c=el("div","",box);c.className="counts";
     el("span","Richtig: "+(n-bad.length),c);el("span","Falsch: "+bad.length,c).className="no";
     if(!bad.length){el("p","Keine Fehler, stark!",box).className="none";continue}
-    el("p",(bad.length===1?one:many)+":",box).className="none";
     bad.forEach(k=>{
-      const [sv,de]=k.split("="),b=el("button","",box);
-      el("strong",sv,b).lang="sv";el("span",de,b);
-      el("span",d[kind][k]?"Deine Antwort: "+d[kind][k]:"Nicht gewusst",b).className="mine";
-      b.onclick=()=>vsay([sv]);
+      const g=kind==="g",[sv,de]=k.split("="),list=(g?d.g[k][1]:answers(d[kind][k])).map(x=>x||"nicht gewusst");
+      const say=g?d.g[k][0]:sv,b=el("button","",box);
+      el("strong",g?k:kind==="s"?de:sv,b).lang=kind==="v"?"sv":"de";
+      el("span",(list.length>1?"Deine Antworten: ":"Deine Antwort: ")+list.join(" / "),b).className="mine";
+      el("span","Richtig: "+(kind==="v"?sv+" = "+de:say),b).className="fine";
+      b.onclick=()=>vsay([say]);
     });
   }
-  el("p","Tippe auf einen Eintrag, um ihn auf Schwedisch zu hören.",box);
+  el("p","Tippe auf einen Eintrag, um die richtige Lösung auf Schwedisch zu hören.",box);
 }
 $("rday").onchange=rdraw;
 $("tabA").addEventListener("click",()=>{$("rday").value=dkey(0);rdraw()});

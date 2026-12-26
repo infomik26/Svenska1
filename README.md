@@ -5,12 +5,12 @@ Eine Lern-App für Schwedisch (A1 und A2) auf Deutsch, für iPhone, iPad und Com
 ## Inhalt
 
 - **Sätze:** jeden Tag 15 deutsche Sätze ins Schwedische übersetzen, mit Fehlerliste
-- **Grammatik:** 15 Kapitel mit Regeln und Beispielen
+- **Grammatik:** 28 Kapitel mit Regeln, Beispielen und je 20 Übungen, dazu ein Test durch die ganze Grammatik
 - **Prüfung** und **Fehler:** Grammatiktest und Wiederholung der falschen Antworten
 - **Vokabeln** und **Vokabelfehler:** Training mit 1500 Vokabeln und Beispielsätzen
 - **Übungen:** Runden mit 20 Grammatikaufgaben und Auswertung
 - **Täglich:** jeden Tag erst 15 Sätze, dann 20 Vokabeln, jeweils mit Auswertung
-- **Tägliche Auswertung:** falsche Sätze und Vokabeln für jeden Tag
+- **Tägliche Auswertung:** alle Fehler jedes Tages mit richtiger Lösung
 - **Holzhandwerk:** 183 Fachwörter
 
 ## Dateien
