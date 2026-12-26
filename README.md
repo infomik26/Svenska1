@@ -10,6 +10,7 @@ Eine Lern-App für Schwedisch (A1 und A2) auf Deutsch, für iPhone, iPad und Com
 - **Vokabeln** und **Vokabelfehler:** Training mit 1500 Vokabeln und Beispielsätzen
 - **Übungen:** Runden mit 20 Grammatikaufgaben und Auswertung
 - **Täglich:** jeden Tag erst 15 Sätze, dann 20 Vokabeln, jeweils mit Auswertung
+- **Tägliche Auswertung:** falsche Sätze und Vokabeln für jeden Tag
 - **Holzhandwerk:** 183 Fachwörter
 
 ## Dateien
