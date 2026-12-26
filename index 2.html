@@ -1,0 +1,958 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Schwedisch im Alltag</title>
+<meta name="description" content="Schwedisch lernen für den Alltag: Vokabeln, Sätze, Grammatik und Übungen auf Deutsch.">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Schwedisch">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:light;--bg:#eef2f4;--ink:#14232e;--card:#8f2a1f;--on:#fff;--line:#14232e33;--hi:#f2c230;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#101a21;--ink:#e8eef1;--card:#7d251c;--line:#e8eef133}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101a21;--ink:#e8eef1;--card:#7d251c;--line:#e8eef133}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.45 "Bricolage Grotesque",system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding:1rem max(1rem,env(safe-area-inset-right,0px)) 2rem max(1rem,env(safe-area-inset-left,0px))}
+h1{font-size:1.4rem;line-height:1.2;margin:.2rem 0 .8rem}
+button{font:inherit;cursor:pointer;border:2px solid var(--line);background:none;color:var(--ink);border-radius:6px;padding:.55rem .9rem;min-height:2.75rem;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+nav{display:flex;flex-wrap:wrap;gap:.4rem}
+nav button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#card{display:flex;flex-direction:column;justify-content:center;width:100%;min-height:15rem;margin:1rem 0;padding:1.5rem;background:#2e6b3f;color:var(--on);border:8px solid #fff;border-radius:4px;text-align:center}
+#front{font-size:1.9rem;font-weight:700}
+#back{font-size:1.1rem;margin-top:.8rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:.6rem}
+#yes{background:var(--hi);color:#14232e;border-color:var(--hi)}
+p{font-size:.95rem}
+#tabH{background:#1f5fa8;color:#fff;border-color:#1f5fa8}
+#tabH[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+#wood h2{font-size:1.2rem;margin:1.6rem 0 .3rem}
+#wood .w{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:.6rem 0;overflow-wrap:anywhere;hyphens:auto}
+#wood .w+button:not(.w){margin-top:.8rem}
+#tabU{background:#f28c28;color:#14232e;border-color:#f28c28}
+#tabU[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+#tabV{background:#b3261e;color:#fff;border-color:#b3261e}
+#tabV[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+#din,#wq,#vin,#sin{font:inherit;font-size:1.15rem;width:100%;margin-top:.3rem;padding:.7rem;background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:6px}
+#dok,#vok{margin-bottom:.6rem}
+#din:focus-visible,#sin:focus-visible,#vin:focus-visible,#wq:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+#vcount{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.8rem}
+#vcount span{padding:.35rem .7rem;border-radius:6px;color:#fff;font-weight:700;font-variant-numeric:tabular-nums}
+#vgood{background:#2e6b3f}
+#vbad{background:#b3261e}
+#vzero{margin-left:auto;font-size:.9rem;padding:.35rem .7rem}
+#vcard span{display:block}
+#vcard .vw{font-weight:700}
+#vcard .vs{font-size:1.1rem;margin-top:.6rem}
+#vcard .vt2{font-size:1rem;margin-top:.3rem;padding-top:.3rem;border-top:1px solid #ffffff66}
+#dmsg,#vmsg{min-height:1.45em;margin:.6rem 0;font-weight:700}
+#vcard,#mcard,#dcard{background:#2e6b3f;color:#fff;border:8px solid #fff}
+[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+select{font:inherit;width:100%;padding:.5rem;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:6px}
+li{margin:.45rem 0}
+.q button{margin:0 .4rem .4rem 0}
+.q .ok{background:var(--hi);color:#14232e}
+.q .bad{background:var(--card);color:#fff;text-decoration:line-through}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* iPhone: neun Bereiche als 3x3-Raster */
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;margin-bottom:1rem}
+.tabs button{padding:.3rem .15rem;font-size:clamp(.78rem,3.8vw,1rem);line-height:1.15}
+#vcard,#mcard,#dcard{width:100%;margin:.8rem 0;padding:1.6rem 1rem;font-size:1.5rem;line-height:1.3;border-radius:4px;overflow-wrap:break-word}
+#card{min-height:12rem;margin:.8rem 0;overflow-wrap:break-word}
+#card,#vcard,#mcard,#dcard{scroll-margin-top:.6rem}
+.field{display:flex;gap:.5rem;align-items:stretch;margin-top:.3rem}
+.field #vin{margin-top:0;min-width:0;flex:1}
+.row>[hidden]+button{grid-column:1/-1}
+#dsay,#dok,#vok,#reset,#dagain{width:100%}
+.q button{max-width:100%}
+#ubox h2{font-size:1.4rem;margin:1.2rem 0 .3rem}
+#ubox h3{font-size:1.1rem;margin:1.4rem 0 .4rem}
+#ubox .ask{font-size:1.15rem;font-weight:700}
+#ubox .score{font-size:1.3rem;font-weight:700;margin:.3rem 0 .6rem}
+.bar{height:.8rem;border-radius:.4rem;background:#b3261e;overflow:hidden}
+.bar span{display:block;height:100%;background:#2e6b3f}
+.res,.errs{list-style:none;padding:0;margin:0 0 1rem}
+.res li{display:flex;justify-content:space-between;gap:1rem;margin:0;padding:.45rem 0;border-bottom:1px solid var(--line)}
+.res strong{white-space:nowrap}
+.errs li{margin:0;padding:.55rem 0;border-bottom:1px solid var(--line)}
+.errs span,.errs strong{display:block}
+#dpic{margin:.8rem 0;border:8px solid #fff;border-radius:4px;background:#fff;color:#14232e;animation:picin .35s ease-out}
+#dpic svg{display:block;width:100%;height:auto}
+#dpic figcaption{padding:.4rem .3rem 0;font-size:.95rem;line-height:1.3}
+#dpic strong{display:block}
+@keyframes picin{from{opacity:0;transform:scale(.96)}}
+@media(prefers-reduced-motion:reduce){#dpic{animation:none}}
+/* Täglich: Teil 1 Sätze, Teil 2 Vokabeln */
+#steps{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.9rem}
+#steps button{padding:.5rem .3rem;font-variant-numeric:tabular-nums}
+#steps button:disabled{opacity:.5}
+#dnext{width:100%;margin-bottom:1rem;background:var(--hi);color:#14232e;border-color:var(--hi);font-weight:700}
+.sum{padding:.7rem .9rem;border-left:6px solid #2e6b3f;background:#2e6b3f22}
+/* Täglich 15 Sätze */
+#sstat,#dstat{font-size:1.15rem;font-weight:700;margin:.2rem 0 .5rem}
+#sbar,#dbar{background:var(--line)}
+#sbar span,#dbar span{transition:width .3s}
+.counts{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.7rem}
+.counts span{padding:.3rem .7rem;border-radius:6px;color:#fff;font-weight:700;font-variant-numeric:tabular-nums;background:#2e6b3f}
+.counts .no{background:#b3261e}
+.counts small{font-size:.95rem;flex-basis:100%}
+#sin{resize:none;line-height:1.35;display:block}
+#scard{margin:.8rem 0;padding:1.6rem 1rem;background:#2e6b3f;color:#fff;border:8px solid #fff;border-radius:4px;font-size:1.4rem;font-weight:700;line-height:1.3;text-align:center;scroll-margin-top:.6rem;overflow-wrap:break-word}
+#skeys{display:flex;gap:.5rem;margin:.5rem 0}
+#skeys button{min-width:3.2rem;font-size:1.15rem}
+#sres p{margin:.5rem 0}
+#sres .head{font-weight:700}
+#sres .right{padding:.7rem .9rem;border-left:6px solid #2e6b3f;background:#2e6b3f22;font-size:1.25rem;font-weight:700}
+#sres mark{background:#b3261e;color:#fff;border-radius:3px;padding:0 .2rem}
+#sok,#ssay,#sagain{width:100%;margin-bottom:.6rem}
+.evl{margin-bottom:1rem}
+.evl button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:.6rem 0}
+.evl strong,.evl span{display:block}
+.evl h2{font-size:1.2rem;margin:1.3rem 0 .2rem}
+.evl .mine{color:#b3261e;font-size:.95rem}
+:root[data-theme=dark] .evl .mine{color:#ff9a8f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .evl .mine{color:#ff9a8f}}
+.evl .redo{margin-top:.8rem;border:2px solid var(--line);border-radius:6px;padding:.55rem .9rem;text-align:center}
+.tabs button:last-child{grid-column:1/-1}
+/* Männchen bei richtiger Antwort */
+#cheer{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + .5rem);height:15rem;pointer-events:none;overflow:hidden;z-index:5}
+#cheer .ride{position:absolute;inset:0;animation:chdrive var(--d,3.6s) both}
+#cheer svg{position:absolute;bottom:0;left:50%;width:12rem;height:8.4rem;margin-left:-6rem;overflow:visible}
+#cheer .say{position:absolute;bottom:9.1rem;left:50%;transform:translateX(-50%);width:max-content;max-width:min(20rem,calc(100vw - 2rem));padding:.5rem .9rem;background:#fff;color:#14232e;border:3px solid #14232e;border-radius:1rem;font-size:1.2rem;font-weight:700;line-height:1.25;text-align:center}
+#cheer .say::after{content:"";position:absolute;left:50%;bottom:-.55rem;width:.8rem;height:.8rem;margin-left:-.4rem;background:#fff;border:solid #14232e;border-width:0 3px 3px 0;transform:rotate(45deg)}
+#cheer svg *{transform-box:view-box}
+#cheer .body{animation:chbump .22s ease-in-out infinite alternate}
+#cheer .arm{transform-origin:84px 66px;animation:chwave .25s ease-in-out infinite alternate}
+#cheer .wh{transform-box:fill-box;transform-origin:center;animation:chroll .45s linear infinite}
+#cheer .puff{animation:chpuff .5s ease-out infinite}
+@keyframes chdrive{0%{transform:translateX(calc(-50vw - 11rem));animation-timing-function:ease-out}24%{transform:translateX(-.6rem);animation-timing-function:linear}80%{transform:translateX(.6rem);animation-timing-function:ease-in}100%{transform:translateX(calc(50vw + 11rem))}}
+@keyframes chbump{to{transform:translateY(-2.5px)}}
+@keyframes chwave{from{transform:rotate(-14deg)}to{transform:rotate(20deg)}}
+@keyframes chroll{to{transform:rotate(360deg)}}
+@keyframes chpuff{from{opacity:.8;transform:translateX(0)}to{opacity:0;transform:translateX(-14px)}}
+@media(prefers-reduced-motion:reduce){#cheer .ride,#cheer svg *{animation:none!important}}
+/* iPhone quer */
+@media(min-width:560px) and (max-height:499px){
+  main{max-width:46rem}
+  .tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .tabs button:last-child{grid-column:auto}
+  #scard{padding:.7rem 1rem}
+  .tabs button{font-size:.95rem}
+  #vcard,#mcard,#dcard{padding:.8rem 1rem}
+  #card{min-height:8rem;padding:1rem}
+  #cheer{zoom:.7}
+  #dpic{max-width:19rem;margin-inline:auto}
+}
+/* iPad: Bereiche links, Inhalt rechts */
+@media(min-width:700px) and (min-height:500px){
+  html{font-size:112.5%}
+  main{max-width:62rem;padding-top:1.5rem;display:grid;grid-template-columns:10.5rem minmax(0,1fr);column-gap:1.8rem;align-items:start}
+  h1{grid-column:1/-1;font-size:1.9rem;margin-bottom:1.2rem}
+  #scard{padding:2.4rem 1.5rem;font-size:1.8rem}
+  .tabs{grid-template-columns:1fr;gap:.5rem;margin:0;position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem)}
+  .tabs button{font-size:1rem;text-align:left;padding:.5rem .9rem}
+  main>section,#cards{grid-column:2;grid-row:2;width:100%;max-width:42rem}
+  #wood,#gram{max-width:none}
+  #vcard,#mcard,#dcard{min-height:12rem;font-size:2rem;padding:1.5rem}
+  #vcard .vs{font-size:1.3rem}
+  #vcard .vt2{font-size:1.15rem}
+  #card{min-height:17rem}
+  #front{font-size:2.3rem}
+}
+@media(min-width:1000px) and (min-height:500px){
+  #wlist{display:grid;grid-template-columns:1fr 1fr;column-gap:2rem}
+  #wood .w{align-content:start}
+  #wlist h2{grid-column:1/-1}
+  #wlist>button:not(.w){grid-column:1/-1;justify-self:start}
+  #lesson ol{columns:2;column-gap:2.5rem}
+  #lesson ol li{break-inside:avoid;margin:0;padding:.22rem 0}
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Schwedisch im Alltag</h1>
+<div class="tabs" role="group" aria-label="Bereiche"><button id="tabC" aria-pressed="true">Karteikarten</button><button id="tabS" aria-pressed="false">Sätze</button><button id="tabG" aria-pressed="false">Grammatik</button><button id="tabP" aria-pressed="false">Prüfung</button><button id="tabF" aria-pressed="false">Fehler</button><button id="tabV" aria-pressed="false">Vokabeln</button><button id="tabM" aria-pressed="false">Vokabelfehler</button><button id="tabU" aria-pressed="false">Übungen</button><button id="tabT" aria-pressed="false">Täglich</button><button id="tabH" aria-pressed="false">Holzhandwerk</button></div>
+<section id="wood" hidden><label for="wq">Suchen (Schwedisch oder Deutsch)</label><input id="wq" type="search" autocomplete="off"><p id="wstat" role="status"></p><div id="wlist"></div></section>
+<section id="dsent" hidden><div id="spart"><p id="sstat" role="status"></p><div class="bar" id="sbar"><span></span></div><div class="counts"><span id="sgood"></span><span id="sbad" class="no"></span><small id="stotal"></small></div><div id="splay"><div id="scard" lang="de"></div><form id="sform"><label for="sin">Auf Schwedisch</label><textarea id="sin" rows="2" lang="sv" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" enterkeyhint="go"></textarea><div id="skeys"><button type="button">å</button><button type="button">ä</button><button type="button">ö</button></div><div id="sres" role="status"></div><div class="row"><button type="button" id="sno">Weiß ich nicht</button><button id="sgo">Prüfen</button></div></form><button id="sok" hidden>Meine Antwort stimmt auch</button><button id="ssay" hidden>Noch einmal anhören</button></div><div id="send"><div id="slist" class="evl"></div><button id="sagain">Alle 15 Sätze wiederholen</button></div></div></section>
+<section id="daily" hidden><div id="steps" role="group" aria-label="Teile"><button id="st1"></button><button id="st2"></button></div><button id="dnext" hidden>Weiter zu den 20 Vokabeln</button><div id="dslot"></div><div id="dpart" hidden><p id="dstat" role="status"></p><div class="bar" id="dbar"><span></span></div><div class="counts"><span id="dgood"></span><span id="dbad" class="no"></span><small id="dtotal"></small></div><div id="dplay"><button id="dcard"></button><figure id="dpic" hidden></figure><form id="dform"><label for="din">Deutsche Übersetzung</label><input id="din" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><p id="dmsg" role="status"></p><div class="row"><button type="button" id="dno">Weiß ich nicht</button><button id="dgo">Prüfen</button></div></form><button id="dok" hidden>Meine Antwort stimmt auch</button><button id="dsay">Anhören</button></div><div id="dend"><div id="dlist" class="evl"></div><button id="dagain">Alle 20 Vokabeln wiederholen</button></div></div></section>
+<section id="drill" hidden><select id="uk" aria-label="Übungskapitel"></select><div id="ubox" class="q"></div></section>
+<section id="vmiss" hidden><p id="mstat"></p><div id="mbox"><button id="mcard"></button><div class="row"><button id="mno">Noch üben</button><button id="myes">Gewusst</button></div></div></section>
+<section id="voc" hidden><select id="vt" aria-label="Vokabelthema"></select><div id="vcount"><span id="vgood"></span><span id="vbad"></span><button id="vzero">Auf null setzen</button></div><button id="vcard"></button><form id="vform"><label for="vin" id="vlab"></label><div class="field"><input id="vin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button type="button" id="vring" aria-label="å einfügen">å</button></div><p id="vmsg" role="status"></p><div class="row"><button type="button" id="vno">Weiß ich nicht</button><button id="vgo">Prüfen</button></div></form><button id="vok" hidden>Meine Antwort stimmt auch</button><div class="row"><button id="vsay">Anhören</button><button id="vdir">Richtung wechseln</button></div><p id="vstat"></p></section>
+<section id="wrong" class="q" hidden></section>
+<section id="exam" class="q" hidden></section>
+<section id="gram" hidden><select id="chap" aria-label="Kapitel"></select><div id="lesson"></div></section>
+<div id="cards">
+<nav id="topics" aria-label="Themen"></nav>
+<button id="card"><span id="front" aria-live="polite"></span><span id="back"></span></button>
+<div class="row" id="rate"><button id="no">Noch üben</button><button id="yes">Gewusst</button></div>
+<div class="row"><button id="say">Anhören</button><button id="dir"></button></div>
+<p id="status"></p>
+<button id="reset">Dieses Thema zurücksetzen</button>
+</div>
+</main>
+<script>
+const data={
+"Begrüßen":[["Hallo","Hej","hej"],["Guten Morgen","God morgon","gu morron"],["Wie geht’s?","Hur mår du?","hür mor dü"],["Gut, danke","Bra, tack","bra, tack"],["Ich heiße …","Jag heter …","ja heter"],["Tschüss","Hej då","hej do"],["Bis bald","Vi ses","wi ses"]],
+"Einkaufen":[["Was kostet das?","Vad kostar det?","wa kostar de"],["Ich hätte gern …","Jag skulle vilja ha …","ja skülle wilja ha"],["Mit Karte, bitte","Med kort, tack","me kurt, tack"],["Eine Tüte","En påse","en pose"],["Brot","Bröd","bröd"],["Milch","Mjölk","mjölk"]],
+"Café":[["Einen Kaffee, bitte","En kaffe, tack","en kaffe, tack"],["Eine Zimtschnecke","En kanelbulle","en kanelbülle"],["Die Rechnung, bitte","Notan, tack","nutan, tack"],["Das war lecker","Det var gott","de war gott"],["Wasser","Vatten","watten"]],
+"Unterwegs":[["Wo ist der Bahnhof?","Var ligger stationen?","war ligger staschonen"],["links","vänster","wänster"],["rechts","höger","höger"],["geradeaus","rakt fram","rakt fram"],["Eine Fahrkarte","En biljett","en biljett"]],
+"Notfälle im Gespräch":[["Entschuldigung!","Ursäkta!","üschekta"],["Ich verstehe nicht","Jag förstår inte","ja förschtor inte"],["Noch mal, bitte","En gång till, tack","en gong till, tack"],["Sprichst du Englisch?","Pratar du engelska?","pratar dü engelska"],["Langsamer, bitte","Lite långsammare, tack","lite longsammare, tack"]]};
+const $=id=>document.getElementById(id),KEY="sv-known";
+let known=new Set(),topic=Object.keys(data)[0],toSwedish=true,current,open=false;
+try{known=new Set(JSON.parse(localStorage.getItem(KEY))||[])}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...known]))}catch(e){}};
+function next(){
+  const all=data[topic],left=all.filter(c=>!known.has(c[1]));
+  let pool=left.length?left:all;
+  if(pool.length>1)pool=pool.filter(c=>c!==current);
+  current=pool[Math.random()*pool.length|0];open=false;draw();
+}
+function draw(){
+  const [de,sv,ton]=current;
+  $("front").textContent=toSwedish?de:sv;
+  $("back").textContent=open?(toSwedish?`${sv} (gesprochen: ${ton})`:`${de} (gesprochen: ${ton})`):"Antippen zum Umdrehen";
+  $("rate").style.visibility=open?"visible":"hidden";
+  $("say").disabled=toSwedish&&!open;
+  $("dir").textContent=toSwedish?"Deutsch → Schwedisch":"Schwedisch → Deutsch";
+  const n=data[topic].filter(c=>known.has(c[1])).length;
+  $("status").textContent=n===data[topic].length?"Alle Karten in diesem Thema sitzen. Du kannst weiter wiederholen.":`${n} von ${data[topic].length} Karten sitzen.`;
+  [...$("topics").children].forEach(b=>b.setAttribute("aria-pressed",b.textContent===topic));
+}
+for(const name of Object.keys(data)){
+  const b=document.createElement("button");b.textContent=name;
+  b.onclick=()=>{topic=name;next()};$("topics").append(b);
+}
+$("card").onclick=()=>{open=!open;draw()};
+$("yes").onclick=()=>{known.add(current[1]);save();next()};
+$("no").onclick=()=>{known.delete(current[1]);save();next()};
+$("dir").onclick=()=>{toSwedish=!toSwedish;open=false;draw()};
+$("reset").onclick=()=>{data[topic].forEach(c=>known.delete(c[1]));save();next()};
+$("say").onclick=()=>{
+  if(!window.speechSynthesis){$("status").textContent="Dieser Browser kann nicht vorlesen.";return}
+  const u=new SpeechSynthesisUtterance(current[1].replace("…",""));u.lang="sv-SE";u.rate=.85;
+  speechSynthesis.cancel();speechSynthesis.speak(u);
+};
+next();
+
+// Grammatik: [Titel, Regeln, Übungen (erste Antwort ist richtig)]
+const G=[
+["Artikel: en und ett",["Es gibt zwei Genera: en (die meisten Wörter) und ett. Lerne den Artikel immer mit.","Der bestimmte Artikel wird angehängt: en bil → bilen, ett hus → huset.","Nach Vokal nur -n oder -t: en flicka → flickan, ett äpple → äpplet."],[["das Haus","huset","husen","ett huset"],["das Mädchen","flickan","flickaen","flickat"],["ein Kind","ett barn","en barn","barnet"]]],
+["Plural",["-or: en flicka → flickor. -ar: en bil → bilar.","-er: en sak → saker. -n: ett äpple → äpplen.","Keine Endung: ett hus → hus.","Bestimmt: flickorna, bilarna, sakerna, äpplena, husen."],[["zwei Autos: två …","bilar","biler","bilor"],["die Häuser","husen","husna","huset"],["viele Mädchen: många …","flickor","flickar","flickan"]]],
+["Pronomen",["Subjekt: jag, du, han, hon, hen, den/det, vi, ni, de.","Objekt: mig, dig, honom, henne, hen, den/det, oss, er, dem.","Reflexiv in der 3. Person: sig. „de“ und „dem“ spricht man meist „dom“."],[["Ich sehe ihn: Jag ser …","honom","han","hans"],["Sie wäscht sich: Hon tvättar …","sig","henne","sin"],["wir","vi","ni","oss"]]],
+["Präsens",["Das Verb ist für alle Personen gleich: jag talar, du talar, de talar.","Typische Formen: tala → talar, ringa → ringer, bo → bor, skriva → skriver.","Unregelmäßig: vara → är, ha → har, göra → gör."],[["du wohnst: du …","bor","bost","boer"],["wir sind: vi …","är","vara","ärar"],["er spricht: han …","talar","taler","talt"]]],
+["Präteritum",["Gruppe 1: talade. Gruppe 2: ringde, nach k, p, s, t: köpte.","Gruppe 3: bodde.","Starke Verben ändern den Vokal: skriva → skrev, dricka → drack. Außerdem: var, hade, gick."],[["ich kaufte: jag …","köpte","köpde","köpade"],["ich schrieb: jag …","skrev","skrivde","skrivit"],["ich wohnte: jag …","bodde","boade","bote"]]],
+["Perfekt und Plusquamperfekt",["har + Supinum: har talat, har ringt, har köpt, har bott, har skrivit.","Plusquamperfekt mit hade: hade talat.","Es gibt nur „ha“, nie „vara“ als Hilfsverb: jag har gått."],[["ich bin gegangen","jag har gått","jag är gått","jag har gick"],["sie hat geschrieben: hon har …","skrivit","skrev","skrivat"],["ich hatte gewohnt","jag hade bott","jag har bodde","jag var bott"]]],
+["Zukunft",["ska + Infinitiv: Absicht oder Plan.","kommer att + Infinitiv: Vorhersage.","Mit Zeitangabe reicht oft das Präsens: Jag åker imorgon."],[["Es wird regnen: Det … regna.","kommer att","blir att","har"],["Ich habe vor zu lesen: Jag … läsa.","ska","ska att","blir"],["Er kommt morgen: Han … imorgon.","kommer","komma","kom"]]],
+["Wortstellung im Hauptsatz",["Das gebeugte Verb steht an zweiter Stelle: Idag går jag hem.","Ja/Nein-Fragen beginnen mit dem Verb: Talar du svenska?","inte folgt im Hauptsatz auf das Verb: Jag kommer inte."],[["Heute arbeite ich.","Idag jobbar jag.","Idag jag jobbar.","Jag idag jobbar."],["Ich rauche nicht.","Jag röker inte.","Jag inte röker.","Inte jag röker."],["Wohnst du hier?","Bor du här?","Du bor här?","Gör du bo här?"]]],
+["Nebensätze",["Die Wortstellung ist Subjekt, inte, Verb.","…, eftersom jag inte har tid. (weil ich keine Zeit habe)","Häufige Wörter: att (dass), om (ob, wenn), när (als, wenn), eftersom (weil), som (der, die, das)."],[["…, dass er nicht kommt","att han inte kommer","att han kommer inte","att inte kommer han"],["weil","eftersom","om","som"],["der Mann, der dort steht: mannen … står där","som","att","vem"]]],
+["Adjektive",["en stor bil, ett stort hus, stora bilar.","Bestimmt mit Zusatzartikel: den stora bilen, det stora huset, de stora bilarna.","Nach „vara“ wird auch angeglichen: huset är stort."],[["ein rotes Haus","ett rött hus","en röd hus","ett röd hus"],["das große Auto","den stora bilen","den stor bilen","stora bilen den"],["Die Autos sind neu: Bilarna är …","nya","ny","nytt"]]],
+["Steigerung",["Regelmäßig: fin, finare, finast.","Unregelmäßig: stor, större, störst. gammal, äldre, äldst. bra, bättre, bäst.","Lange Adjektive: mer intressant, mest intressant. Vergleich mit „än“."],[["besser","bättre","brare","mer bra"],["älter als ich","äldre än jag","gammalare som jag","äldre som jag"],["am größten","störst","storast","mest stor"]]],
+["Possessivpronomen",["min, mitt, mina und din, ditt, dina richten sich nach dem Besitz.","hans, hennes, deras bleiben unverändert.","sin, sitt, sina: gehört dem Subjekt desselben Satzes. Han tar sin bok (seine eigene)."],[["mein Haus","mitt hus","min hus","mina huset"],["Sie liest ihr eigenes Buch: Hon läser … bok.","sin","hennes","sitt"],["deine Kinder","dina barn","din barn","ditt barn"]]],
+["Modalverben",["kan (kann), vill (will), ska (soll, werde), måste (muss), får (darf).","Danach folgt der Infinitiv ohne „att“: Jag vill lära mig svenska."],[["Ich kann schwimmen.","Jag kan simma.","Jag kan att simma.","Jag kan simmar."],["Darf ich?","Får jag?","Vill jag?","Måste jag?"],["Du musst gehen: Du … gå.","måste","får att","vill"]]],
+["Passiv und s-Verben",["Passiv mit -s: Dörren öppnas. (Die Tür wird geöffnet.)","Alternativ mit bli: Han blev vald. (Er wurde gewählt.)","Manche Verben haben immer -s: hoppas (hoffen), finnas (vorhanden sein), trivas (sich wohlfühlen)."],[["Hier wird Schwedisch gesprochen: Här … svenska.","talas","talar","talat"],["Ich hoffe: Jag …","hoppas","hoppar","hoppa mig"],["Es gibt: Det …","finns","finner","ger"]]],
+["Imperativ",["Gruppe 1 wie der Infinitiv: Tala!","Sonst meist der Stamm: Ring! Köp! Skriv! Bo!"],[["Schreib!","Skriv!","Skriva!","Skriver!"],["Warte! (vänta)","Vänta!","Vänt!","Väntar!"],["Komm! (komma)","Kom!","Komm!","Komma!"]]]];
+const E=[
+"en bil=ein Auto|bilen=das Auto|ett hus=ein Haus|huset=das Haus|en bok=ein Buch|boken=das Buch|ett barn=ein Kind|barnet=das Kind|en flicka=ein Mädchen|flickan=das Mädchen|ett äpple=ein Apfel|äpplet=der Apfel|en stol=ein Stuhl|stolen=der Stuhl|ett bord=ein Tisch|bordet=der Tisch|en hund=ein Hund|hunden=der Hund|ett brev=ein Brief|brevet=der Brief",
+"flickor=Mädchen|gator=Straßen|klockor=Uhren|skolor=Schulen|bilar=Autos|stolar=Stühle|hundar=Hunde|pojkar=Jungen|saker=Sachen|katter=Katzen|parker=Parks|städer=Städte|äpplen=Äpfel|frimärken=Briefmarken|hus=Häuser|barn=Kinder|bord=Tische|bilarna=die Autos|husen=die Häuser|böcker=Bücher",
+"Jag är här.=Ich bin hier.|Du är snäll.=Du bist nett.|Han sover.=Er schläft.|Hon läser.=Sie liest.|Hen kommer.=Die Person kommt.|Den är ny.=Er, sie, es ist neu (en-Wort).|Det är bra.=Das ist gut.|Vi äter.=Wir essen.|Ni har rätt.=Ihr habt recht.|De bor här.=Sie wohnen hier.|Hör du mig?=Hörst du mich?|Jag ser dig.=Ich sehe dich.|Jag känner honom.=Ich kenne ihn.|Ring henne!=Ruf sie an!|Hjälp oss!=Hilf uns!|Jag tackar er.=Ich danke euch.|Vi möter dem.=Wir treffen sie.|Han rakar sig.=Er rasiert sich.|De sätter sig.=Sie setzen sich.|Jag lär mig.=Ich lerne.",
+"Jag talar svenska.=Ich spreche Schwedisch.|Du jobbar mycket.=Du arbeitest viel.|Han öppnar dörren.=Er öffnet die Tür.|Hon lagar mat.=Sie kocht.|Vi spelar fotboll.=Wir spielen Fußball.|Ni tittar på tv.=Ihr seht fern.|De ringer mig.=Sie rufen mich an.|Jag köper bröd.=Ich kaufe Brot.|Du läser tidningen.=Du liest die Zeitung.|Han åker buss.=Er fährt Bus.|Hon bor i Lund.=Sie wohnt in Lund.|Vi tror det.=Wir glauben es.|Jag mår bra.=Mir geht es gut.|Du skriver fint.=Du schreibst schön.|Han dricker te.=Er trinkt Tee.|Vi sover länge.=Wir schlafen lange.|Jag är trött.=Ich bin müde.|Hon har tid.=Sie hat Zeit.|Vad gör du?=Was machst du?|De går hem.=Sie gehen heim.",
+"Jag talade.=Ich sprach.|Du jobbade.=Du arbeitetest.|Han öppnade.=Er öffnete.|Vi spelade.=Wir spielten.|Hon väntade.=Sie wartete.|Jag ringde.=Ich rief an.|Du stängde.=Du schlossest.|Vi köpte.=Wir kauften.|Han läste.=Er las.|De åkte.=Sie fuhren.|Hon bodde här.=Sie wohnte hier.|Jag trodde det.=Ich glaubte es.|Det snöade.=Es schneite.|Han skrev.=Er schrieb.|Vi drack kaffe.=Wir tranken Kaffee.|Jag var sjuk.=Ich war krank.|Du hade tur.=Du hattest Glück.|De gick ut.=Sie gingen aus.|Hon kom sent.=Sie kam spät.|Jag såg filmen.=Ich sah den Film.",
+"Jag har ätit.=Ich habe gegessen.|Du har druckit.=Du hast getrunken.|Han har sovit.=Er hat geschlafen.|Hon har kommit.=Sie ist gekommen.|Vi har gått.=Wir sind gegangen.|Ni har sett det.=Ihr habt es gesehen.|De har åkt.=Sie sind gefahren.|Jag har jobbat.=Ich habe gearbeitet.|Du har ringt.=Du hast angerufen.|Han har köpt en bil.=Er hat ein Auto gekauft.|Hon har bott här.=Sie hat hier gewohnt.|Vi har läst boken.=Wir haben das Buch gelesen.|Jag har varit där.=Ich bin dort gewesen.|Har du haft tid?=Hast du Zeit gehabt?|Jag hade glömt.=Ich hatte vergessen.|Han hade gått.=Er war gegangen.|Vi hade ätit.=Wir hatten gegessen.|Hon hade skrivit.=Sie hatte geschrieben.|De hade flyttat.=Sie waren umgezogen.|Du hade sagt det.=Du hattest es gesagt.",
+"Jag ska läsa.=Ich werde lesen.|Du ska få se.=Du wirst sehen.|Vi ska resa.=Wir werden verreisen.|Jag ska sova nu.=Ich gehe jetzt schlafen.|Han ska studera.=Er will studieren.|Vi ska ses.=Wir werden uns sehen.|Ska du med?=Kommst du mit?|Jag ska ringa dig.=Ich werde dich anrufen.|Det kommer att regna.=Es wird regnen.|Det kommer att gå bra.=Es wird gut gehen.|Du kommer att gilla det.=Es wird dir gefallen.|Han kommer att bli arg.=Er wird wütend werden.|Vi kommer att sakna er.=Wir werden euch vermissen.|Priset kommer att stiga.=Der Preis wird steigen.|Jag kommer imorgon.=Ich komme morgen.|Tåget går klockan tre.=Der Zug fährt um drei.|Vi åker på fredag.=Wir fahren am Freitag.|Hon börjar nästa vecka.=Sie fängt nächste Woche an.|Jag ringer ikväll.=Ich rufe heute Abend an.|Affären stänger snart.=Der Laden schließt bald.",
+"Idag regnar det.=Heute regnet es.|Nu går jag.=Jetzt gehe ich.|Sedan äter vi.=Dann essen wir.|Imorgon jobbar hon.=Morgen arbeitet sie.|Här bor jag.=Hier wohne ich.|Ofta läser han.=Er liest oft.|Kanske kommer de.=Vielleicht kommen sie.|I Sverige är det kallt.=In Schweden ist es kalt.|På kvällen ser vi film.=Abends sehen wir einen Film.|Det vet jag.=Das weiß ich.|Kommer du?=Kommst du?|Har ni barn?=Habt ihr Kinder?|Var bor du?=Wo wohnst du?|Vad heter han?=Wie heißt er?|När börjar vi?=Wann fangen wir an?|Jag förstår inte.=Ich verstehe nicht.|Hon äter inte kött.=Sie isst kein Fleisch.|Vi har inte tid.=Wir haben keine Zeit.|Är du inte trött?=Bist du nicht müde?|Idag kan jag inte.=Heute kann ich nicht.",
+"att du kommer=dass du kommst|att jag inte vet=dass ich nicht weiß|att han alltid sover=dass er immer schläft|om det regnar=wenn es regnet|om du vill=wenn du willst|om hon inte ringer=wenn sie nicht anruft|när jag var liten=als ich klein war|när vi kommer hem=wenn wir heimkommen|eftersom det är kallt=weil es kalt ist|eftersom jag inte kan=weil ich nicht kann|för att han ville=weil er wollte|innan du går=bevor du gehst|efter att vi ätit=nachdem wir gegessen haben|medan hon läser=während sie liest|tills jag kommer=bis ich komme|fast det är sent=obwohl es spät ist|så att alla hör=damit alle hören|boken som jag läser=das Buch, das ich lese|kvinnan som bor här=die Frau, die hier wohnt|Jag vet var du bor.=Ich weiß, wo du wohnst.",
+"en fin dag=ein schöner Tag|ett fint hus=ein schönes Haus|fina blommor=schöne Blumen|den fina dagen=der schöne Tag|det fina huset=das schöne Haus|de fina blommorna=die schönen Blumen|en kall vinter=ein kalter Winter|ett kallt glas=ein kaltes Glas|en ny cykel=ein neues Fahrrad|ett nytt jobb=eine neue Arbeit|en god soppa=eine leckere Suppe|ett gott vin=ein guter Wein|en liten katt=eine kleine Katze|ett litet barn=ein kleines Kind|små barn=kleine Kinder|den lilla katten=die kleine Katze|en gammal man=ein alter Mann|gamla hus=alte Häuser|Bilen är röd.=Das Auto ist rot.|Äpplet är rött.=Der Apfel ist rot.",
+"fin, finare, finast=schön|kall, kallare, kallast=kalt|varm, varmare, varmast=warm|billig, billigare, billigast=billig|dyr, dyrare, dyrast=teuer|snabb, snabbare, snabbast=schnell|glad, gladare, gladast=froh|stor, större, störst=groß|liten, mindre, minst=klein|ung, yngre, yngst=jung|gammal, äldre, äldst=alt|lång, längre, längst=lang|hög, högre, högst=hoch|låg, lägre, lägst=niedrig|tung, tyngre, tyngst=schwer|bra, bättre, bäst=gut|dålig, sämre, sämst=schlecht|många, fler, flest=viele|mycket, mer, mest=viel|praktisk, mer praktisk, mest praktisk=praktisch",
+"min bil=mein Auto|mitt rum=mein Zimmer|mina skor=meine Schuhe|din tur=du bist dran|ditt namn=dein Name|dina ögon=deine Augen|hans fru=seine Frau|hennes man=ihr Mann|dess färg=seine Farbe (Sache)|vår lärare=unser Lehrer|vårt land=unser Land|våra vänner=unsere Freunde|er lägenhet=eure Wohnung|ert hus=euer Haus|era barn=eure Kinder|deras hund=ihr Hund (mehrere Besitzer)|Han älskar sin fru.=Er liebt seine (eigene) Frau.|Hon säljer sitt hus.=Sie verkauft ihr (eigenes) Haus.|De tar sina väskor.=Sie nehmen ihre Taschen.|Han ser hans bil.=Er sieht das Auto eines anderen.",
+"Jag kan laga mat.=Ich kann kochen.|Kan du hjälpa mig?=Kannst du mir helfen?|Vi kan inte komma.=Wir können nicht kommen.|Jag vill sova.=Ich will schlafen.|Vill du dansa?=Willst du tanzen?|Hon vill ha kaffe.=Sie will Kaffee.|Jag ska gå.=Ich werde gehen.|Du ska vila.=Du sollst dich ausruhen.|Jag måste jobba.=Ich muss arbeiten.|Måste du åka?=Musst du fahren?|Får jag komma in?=Darf ich hereinkommen?|Man får inte röka.=Man darf nicht rauchen.|Du bör sova.=Du solltest schlafen.|Jag borde ringa.=Ich sollte anrufen.|Jag skulle vilja gå.=Ich würde gern gehen.|Kunde du läsa då?=Konntest du damals lesen?|Han ville inte.=Er wollte nicht.|Vi måste börja.=Wir müssen anfangen.|Jag brukar cykla.=Ich fahre gewöhnlich Rad.|Hon behöver inte betala.=Sie braucht nicht zu bezahlen.",
+"Dörren öppnas.=Die Tür wird geöffnet.|Affären stängs.=Der Laden wird geschlossen.|Huset målas.=Das Haus wird gestrichen.|Bilen tvättas.=Das Auto wird gewaschen.|Maten lagas.=Das Essen wird gekocht.|Brevet skickas.=Der Brief wird verschickt.|Bröd säljs här.=Hier wird Brot verkauft.|Frukost serveras.=Frühstück wird serviert.|Lägenhet uthyres.=Wohnung zu vermieten.|Han blev biten.=Er wurde gebissen.|Hon blir intervjuad.=Sie wird interviewt.|Bilen blev stulen.=Das Auto wurde gestohlen.|Jag hoppas det.=Ich hoffe es.|Det finns mjölk.=Es gibt Milch.|Jag trivs här.=Ich fühle mich hier wohl.|Vi ses!=Wir sehen uns!|Vi hörs!=Wir hören voneinander!|Jag minns dig.=Ich erinnere mich an dich.|Det känns bra.=Es fühlt sich gut an.|Hon lyckas alltid.=Es gelingt ihr immer.",
+"Titta!=Schau!|Lyssna!=Hör zu!|Vänta!=Warte!|Öppna fönstret!=Öffne das Fenster!|Börja nu!=Fang jetzt an!|Svara mig!=Antworte mir!|Kom hit!=Komm her!|Gå hem!=Geh heim!|Ring mig!=Ruf mich an!|Stäng dörren!=Schließ die Tür!|Läs texten!=Lies den Text!|Skriv ditt namn!=Schreib deinen Namen!|Ät upp!=Iss auf!|Drick vatten!=Trink Wasser!|Sov gott!=Schlaf gut!|Ha det bra!=Mach’s gut!|Var försiktig!=Sei vorsichtig!|Stå still!=Steh still!|Sitt ner!=Setz dich!|Glöm inte!=Vergiss nicht!"];
+let solved=new Set();
+try{solved=new Set(JSON.parse(localStorage.getItem("sv-gram"))||[])}catch(e){}
+const el=(tag,text,parent)=>{const n=document.createElement(tag);n.textContent=text;parent.append(n);return n};
+function lesson(i){
+  const [,rules,quiz]=G[i],box=$("lesson");box.textContent="";
+  const ul=el("ul","",box);rules.forEach(r=>el("li",r,ul));
+  el("p","20 Beispiele",box);const ol=el("ol","",box);
+  E[i].split("|").forEach(x=>{const [sv,de]=x.split("="),li=el("li","",ol);el("strong",sv,li).lang="sv";li.append(": "+de)});
+  el("p","Übungen",box);
+  quiz.forEach(([q,...a],j)=>{
+    const d=el("div","",box);d.className="q";el("p",q,d);
+    [...a].sort(()=>Math.random()-.5).forEach(o=>{
+      const b=el("button",o,d);
+      b.onclick=()=>{
+        b.className=o===a[0]?"ok":"bad";
+        if(o===a[0]){solved.add(i+"-"+j);try{localStorage.setItem("sv-gram",JSON.stringify([...solved]))}catch(e){}titles()}
+      };
+    });
+  });
+}
+function titles(){
+  G.forEach(([t,,quiz],i)=>{$("chap").options[i].text=`${i+1}. ${t} (${quiz.filter((_,j)=>solved.has(i+"-"+j)).length}/${quiz.length})`});
+}
+G.forEach(()=>el("option","",$("chap")));titles();lesson(0);
+$("chap").onchange=e=>lesson(e.target.selectedIndex);
+for(const [id,g] of [["tabC",false],["tabG",true]])$(id).onclick=()=>{
+  $("gram").hidden=!g;$("cards").hidden=g;
+  $("tabC").setAttribute("aria-pressed",!g);$("tabG").setAttribute("aria-pressed",g);
+};
+
+// Prüfung: [Frage, Erklärung, Antworten (erste ist richtig)]
+const P=[
+["Wie heißt „das Buch“?","Es heißt en bok, also boken.","boken","boket","en boken"],
+["Wie heißt „zwei Häuser“?","Ett-Wörter auf Konsonant bleiben im Plural meist gleich.","två hus","två husar","två huser"],
+["Gestern habe ich gearbeitet (Präteritum).","Das Verb steht an zweiter Stelle: jobbade.","Igår jobbade jag.","Igår jag jobbade.","Igår jobbar jag."],
+["Hon har … ett brev. (geschrieben)","Nach har steht das Supinum: skrivit.","skrivit","skrev","skrivat"],
+["Jag vet att han … kaffe.","Im Nebensatz steht inte vor dem Verb.","inte dricker","dricker inte","inte dricka"],
+["Wie heißt „das große Haus“?","Ett-Wort: det stora huset.","det stora huset","det stort huset","den stora huset"],
+["Erik älskar … fru. (seine eigene)","Gehört es dem Subjekt, steht sin (fru ist ein en-Wort).","sin","hans","sitt"],
+["Wie heißt „Ich will schlafen“?","Nach Modalverben folgt der Infinitiv ohne att.","Jag vill sova.","Jag vill att sova.","Jag vill sover."],
+["Min bror är … än jag. (älter)","gammal, äldre, äldst.","äldre","gamlare","äldst"],
+["Wie heißt „Die Tür wird geöffnet“?","Passiv mit der Endung -s.","Dörren öppnas.","Dörren öppnar.","Dörren öppnat."]];
+let nr=0,points=0,wrong=new Set();
+try{wrong=new Set(JSON.parse(localStorage.getItem("sv-wrong"))||[])}catch(e){}
+const keep=()=>{try{localStorage.setItem("sv-wrong",JSON.stringify([...wrong]))}catch(e){}};
+function review(){
+  const box=$("wrong");box.textContent="";
+  if(!wrong.size){el("p","Gerade gibt es keine Fehler zu üben. Falsche Antworten aus der Prüfung erscheinen hier.",box);return}
+  el("p",`Noch ${wrong.size} zu üben. Richtig beantwortete Fragen verschwinden beim nächsten Öffnen.`,box);
+  wrong.forEach(i=>{
+    const [q,why,...a]=P[i],d=el("div","",box);el("p",q,d);
+    const opts=[...a].sort(()=>Math.random()-.5).map(o=>el("button",o,d));
+    const msg=el("p","",d);msg.setAttribute("role","status");
+    opts.forEach(b=>b.onclick=()=>{
+      if(b.textContent===a[0]){b.className="ok";opts.forEach(x=>x.disabled=true);wrong.delete(i);keep();msg.textContent="Richtig! "+why}
+      else{b.className="bad";msg.textContent="Falsch, versuch es noch einmal."}
+    });
+  });
+}
+function question(){
+  const box=$("exam");box.textContent="";
+  if(nr===P.length){
+    el("p",`Fertig: ${points} von ${P.length} richtig.`,box);
+    el("button","Prüfung neu starten",box).onclick=()=>{nr=points=0;question()};return;
+  }
+  const [q,why,...a]=P[nr];
+  el("p",`Frage ${nr+1} von ${P.length}`,box);el("p",q,box);
+  const buttons=[...a].sort(()=>Math.random()-.5).map(o=>{
+    const b=el("button",o,box);
+    b.onclick=()=>{
+      const right=o===a[0];if(right)points++;else{wrong.add(nr);keep()}
+      buttons.forEach(x=>{x.disabled=true;if(x.textContent===a[0])x.className="ok"});
+      if(!right)b.className="bad";
+      el("p",`${right?"Richtig!":"Falsch. Richtig ist: "+a[0]} ${why}`,box).setAttribute("role","status");
+      el("button","Weiter",box).onclick=()=>{nr++;question()};
+    };
+    return b;
+  });
+}
+question();
+const views={tabC:"cards",tabG:"gram",tabP:"exam",tabF:"wrong",tabV:"voc",tabM:"vmiss",tabU:"drill",tabT:"daily",tabH:"wood",tabS:"dsent"};
+for(const id in views)$(id).onclick=()=>{
+  if(id==="tabF")review();
+  if(id==="tabM")mnext();
+  for(const t in views){$(views[t]).hidden=t!==id;$(t).setAttribute("aria-pressed",t===id)}
+};
+
+// Übungen: je Kapitel Frage|richtig|falsch|falsch
+const U=[
+["das Buch: bok…|boken|boket|bokan","ein Haus: … hus|ett|en|den","der Stuhl|stolen|stolet|en stolen","der Tisch|bordet|borden|ett bordet","der Apfel|äpplet|äpplen|äppleet"],
+["drei Stühle: tre …|stolar|stoler|stolor","zwei Uhren: två …|klockor|klockar|klocker","zwei Kinder: två …|barn|barnar|barner","die Autos|bilarna|bilerna|bilorna","viele Bücher: många …|böcker|bokar|boker"],
+["Hilf mir! Hjälp …!|mig|jag|min","Sie wohnen hier. … bor här.|De|Dem|Deras","Ich kenne sie (eine Frau). Jag känner …|henne|hon|hennes","Er rasiert sich. Han rakar …|sig|honom|sin","Wir treffen euch. Vi träffar …|er|ni|era"],
+["ich arbeite: jag …|jobbar|jobber|jobba","sie schreibt: hon …|skriver|skrivar|skriva","er hat: han …|har|hava|havar","was machst du? Vad … du?|gör|göra|görer","wir schlafen: vi …|sover|sovar|sova"],
+["ich las: jag …|läste|läsde|läsade","sie trank: hon …|drack|drickte|druckit","wir gingen: vi …|gick|gådde|gått","er war: han …|var|är|varit","ich rief an: jag …|ringde|ringte|ringade"],
+["ich habe gegessen: jag har …|ätit|åt|ätat","er hat geschlafen: han har …|sovit|sov|sovat","wir haben gesehen: vi har …|sett|såg|seett","sie hat gearbeitet: hon har …|jobbat|jobbade|jobbit","ich bin gekommen: jag … kommit|har|är|var"],
+["Wir werden uns sehen. Vi … ses.|ska|ska att|blir","Es wird gut gehen. Det kommer … gå bra.|att|till|och","Ich rufe morgen an. Jag … imorgon.|ringer|ringde|ringt","Kommst du mit? … du med?|Ska|Blir|Har","Du wirst es mögen. Du … att gilla det.|kommer|ska|blir"],
+["Jetzt gehe ich.|Nu går jag.|Nu jag går.|Jag nu går.","Sprichst du Schwedisch?|Talar du svenska?|Du talar svenska?|Gör du tala svenska?","Wo wohnst du?|Var bor du?|Var du bor?|Vart du bor?","Wir haben keine Zeit.|Vi har inte tid.|Vi inte har tid.|Vi har tid inte.","Dann essen wir.|Sedan äter vi.|Sedan vi äter.|Vi sedan äter."],
+["…, weil ich nicht kann|eftersom jag inte kan|eftersom jag kan inte|eftersom kan jag inte","…, wenn du willst|om du vill|om vill du|att du vill","als ich klein war|när jag var liten|om jag var liten|när var jag liten","…, dass sie immer liest|att hon alltid läser|att hon läser alltid|att alltid hon läser","Ich weiß, wo er wohnt. Jag vet var …|han bor|bor han|han att bo"],
+["ein neues Haus: ett … hus|nytt|ny|nya","ein kleines Kind: ett … barn|litet|liten|lilla","alte Häuser: … hus|gamla|gammal|gammalt","die kleine Katze: den … katten|lilla|liten|litet","Der Apfel ist rot. Äpplet är …|rött|röd|röda"],
+["größer|större|storare|mer stor","kleiner|mindre|litnare|mer liten","am besten|bäst|bättrast|mest bra","jünger|yngre|ungare|mer ung","mehr Kaffee: … kaffe|mer|fler|mest"],
+["unser Haus: … hus|vårt|vår|våra","deine Augen: … ögon|dina|din|ditt","Sie verkauft ihr eigenes Haus. Hon säljer … hus.|sitt|sin|hennes","ihr Hund (mehrere Besitzer): … hund|deras|sin|dem","mein Zimmer: … rum|mitt|min|mina"],
+["Ich muss arbeiten. Jag … jobba.|måste|får|vill","Man darf nicht rauchen. Man … inte röka.|får|måste att|kan att","Sie will Kaffee. Hon … kaffe.|vill ha|vill|ska att","Du solltest schlafen. Du … sova.|bör|bör att|får att","Kannst du helfen? Kan du …?|hjälpa|hjälper|att hjälpa"],
+["Der Laden wird geschlossen. Affären …|stängs|stänger|stängt","Hier wird Brot verkauft. Bröd … här.|säljs|säljer|sålde","Er wurde gebissen. Han … biten.|blev|var att|har","Wir sehen uns! Vi …!|ses|ser|sett","Ich fühle mich wohl. Jag …|trivs|trivar|triva mig"],
+["Lies!|Läs!|Läsa!|Läser!","Hör zu!|Lyssna!|Lyssn!|Lyssnar!","Geh!|Gå!|Går!|Gåa!","Trink!|Drick!|Dricka!|Dricker!","Vergiss nicht!|Glöm inte!|Inte glömma!|Glömmer inte!"]];
+[["ein Hund: … hund|en|ett|den", "der Hund|hunden|hundet|en hunden", "ein Tisch: … bord|ett|en|det", "der Brief|brevet|breven|ett brevet", "das Kind|barnet|barnen|ett barnet", "ein Mädchen: … flicka|en|ett|det", "das Auto|bilen|bilet|en bilen", "das Zimmer (ett rum)|rummet|rummen|en rummet", "die Tür (en dörr)|dörren|dörret|en dörren", "ein Fenster: … fönster|ett|en|den", "das Fenster|fönstret|fönstren|ett fönstret", "die Straße (en gata)|gatan|gataen|gatat"],
+["zwei Häuser: två …|hus|husar|huser", "drei Katzen: tre …|katter|kattar|kattor", "viele Straßen: många …|gator|gatar|gater", "fünf Äpfel: fem …|äpplen|äpplar|äpple", "zwei Hunde: två …|hundar|hunder|hundor", "die Mädchen (Plural)|flickorna|flickarna|flickan", "die Kinder|barnen|barnarna|barnet", "zwei Städte: två …|städer|stadar|stader", "drei Briefe: tre …|brev|brevar|brever", "die Äpfel|äpplena|äpplen|äpplarna", "vier Zimmer: fyra …|rum|rummar|rummen", "zwei Männer: två …|män|manar|mannar"],
+["Du bist nett. … är snäll.|Du|Dig|Din", "Er ruft uns an. Han ringer …|oss|vi|vår", "Ich sehe dich. Jag ser …|dig|du|din", "Hörst du sie (mehrere)? Hör du …?|dem|de|deras", "Sie liest (eine Frau). … läser.|Hon|Henne|Hennes", "Ihr habt recht. … har rätt.|Ni|Er|Era", "Ich setze mich. Jag sätter …|mig|sig|jag", "Wir waschen uns. Vi tvättar …|oss|sig|vi", "Es (en bil) ist neu. … är ny.|Den|Det|Dem", "Es (ett hus) ist alt. … är gammalt.|Det|Den|Dem", "Ich suche ihn. Jag söker …|honom|han|hans", "Sie setzen sich. De sätter …|sig|dem|oss"],
+["ihr trinkt: ni …|dricker|drickar|dricka", "ich lese: jag …|läser|läsar|läsa", "sie gehen: de …|går|gåer|gå", "er kommt: han …|kommer|kommar|komma", "wir essen: vi …|äter|ätar|äta", "ich kaufe: jag …|köper|köpar|köpa", "du fragst: du …|frågar|fråger|fråga", "sie rufen an: de …|ringer|ringar|ringa", "ich glaube: jag …|tror|troer|tro", "er wartet: han …|väntar|vänter|vänta", "ich sehe: jag …|ser|sear|se", "sie fährt: hon …|åker|åkar|åka"],
+["ich sprach: jag …|talade|talde|talte", "sie hatte: hon …|hade|havde|haft", "wir kamen: vi …|kom|kommade|kommit", "er sah: han …|såg|sedde|sett", "ich aß: jag …|åt|ätte|ätit", "sie schlief: hon …|sov|sovde|sovit", "du wartetest: du …|väntade|väntde|väntat", "wir spielten: vi …|spelade|spelde|spelat", "er glaubte: han …|trodde|troade|trott", "ich fuhr: jag …|åkte|åkde|åkade", "sie machte: hon …|gjorde|görde|gjort", "wir schlossen: vi …|stängde|stängte|stängade"],
+["du hast getrunken: du har …|druckit|drack|drickit", "wir haben gekauft: vi har …|köpt|köpte|köpat", "ich bin gewesen: jag har …|varit|var|varat", "er hat gesagt: han har …|sagt|sade|sägt", "sie haben gewohnt: de har …|bott|bodde|boat", "ich habe gelesen: jag har …|läst|läste|läsit", "sie ist gefahren: hon … åkt|har|är|blir", "wir hatten gegessen: vi … ätit|hade|har|var", "er war gegangen: han … gått|hade|var|är", "du hast gemacht: du har …|gjort|gjorde|görat", "ich habe gehabt: jag har …|haft|hade|havit", "sie hatte vergessen: hon hade …|glömt|glömde|glömmat"],
+["Ich werde dich anrufen. Jag … ringa dig.|ska|har|är", "Der Preis wird steigen. Priset kommer att …|stiga|stiger|steg", "Wir werden verreisen. Vi ska …|resa|reser|rest", "Der Zug fährt um drei. Tåget … klockan tre.|går|gå|gått", "Er wird wütend werden. Han kommer att … arg.|bli|blir|blev", "Sie fängt nächste Woche an. Hon … nästa vecka.|börjar|börja|började", "Was wirst du tun? Vad … du göra?|ska|blir|har", "Ich werde nicht verkaufen. Jag … sälja.|ska inte|inte ska|ska att inte", "Es wird schneien. Det … snöa.|kommer att|kommer på|blir att", "Wir fahren am Freitag. Vi … på fredag.|åker|åkte|åkt", "Sie werden das Haus kaufen. De ska … huset.|köpa|köper|köpt", "Wirst du ihn treffen? … du träffa honom?|Ska|Är|Blir"],
+["Morgen kommt sie.|Imorgon kommer hon.|Imorgon hon kommer.|Hon imorgon kommer.", "Wie heißt du?|Vad heter du?|Vad du heter?|Heter vad du?", "Ich verstehe nicht.|Jag förstår inte.|Jag inte förstår.|Inte jag förstår.", "In Schweden ist es kalt.|I Sverige är det kallt.|I Sverige det är kallt.|Det i Sverige är kallt.", "Hast du Kinder?|Har du barn?|Gör du ha barn?|Har barn du?", "Das weiß ich nicht.|Det vet jag inte.|Det jag vet inte.|Det inte vet jag.", "Wann kommt der Bus?|När kommer bussen?|När bussen kommer?|Kommer när bussen?", "Er isst kein Fleisch.|Han äter inte kött.|Han inte äter kött.|Inte han äter kött.", "Am Montag habe ich frei.|På måndag är jag ledig.|På måndag jag är ledig.|Jag på måndag är ledig.", "Im Sommer reisen wir.|På sommaren reser vi.|På sommaren vi reser.|Vi på sommaren reser.", "Hier wohnen wir.|Här bor vi.|Här vi bor.|Vi här bor.", "Kommst du nicht?|Kommer du inte?|Du inte kommer?|Gör du inte komma?"],
+["bevor du gehst: … du går|innan|medan|eftersom", "während sie liest: … hon läser|medan|innan|tills", "bis du kommst: … du kommer|tills|till|innan", "obwohl es spät ist: … det är sent|fast|för att|om", "…, wenn sie nicht anruft|om hon inte ringer|om hon ringer inte|om inte ringer hon", "das Buch, das ich lese: boken … jag läser|som|att|den", "…, weil es kalt ist|eftersom det är kallt|eftersom är det kallt|eftersom kallt det är", "Ich glaube, dass er schläft. Jag tror … han sover.|att|om|som", "Ich weiß nicht, ob sie kommt. Jag vet inte … hon kommer.|om|att|när", "…, dass wir keine Zeit haben|att vi inte har tid|att vi har inte tid|att har vi inte tid", "Ich weiß, was du willst. Jag vet vad …|du vill|vill du|du att vill", "Wenn es regnet, bleibe ich hier. Om det regnar …|stannar jag här|jag stannar här|jag här stannar"],
+["ein großes Haus: ett … hus|stort|stor|stora", "ein schöner Tag: en … dag|fin|fint|fina", "kleine Kinder: … barn|små|liten|lilla", "das alte Haus: det … huset|gamla|gammalt|gammal", "Das Haus ist groß. Huset är …|stort|stor|stora", "ein guter Wein: ett … vin|gott|god|goda", "die neuen Autos: de … bilarna|nya|ny|nytt", "Die Suppe ist warm. Soppan är …|varm|varmt|varma", "Das Wasser ist kalt. Vattnet är …|kallt|kall|kalla", "eine blaue Tasche: en … väska|blå|blått|blåa", "das kleine Kind: det … barnet|lilla|litet|liten", "Die Blumen sind schön. Blommorna är …|fina|fin|fint"],
+["billiger|billigare|billigre|billigast", "am schönsten|finast|finare|mest fin", "schlechter|sämre|sämst|mer dålig", "länger|längre|långare|längst", "höher|högre|högare|högst", "schwerer (Gewicht)|tyngre|tungare|tyngst", "schneller als du: snabbare … du|än|som|då", "praktischer|mer praktisk|praktiskare|mest praktisk", "am jüngsten|yngst|yngre|ungast", "am ältesten|äldst|äldre|gammalast", "mehr Freunde: … vänner|fler|mer|mest", "am kleinsten|minst|mindre|litenast"],
+["mein Auto: … bil|min|mitt|mina", "dein Name: … namn|ditt|din|dina", "meine Schuhe: … skor|mina|min|mitt", "unsere Freunde: … vänner|våra|vår|vårt", "eure Wohnung: … lägenhet|er|ert|era", "Seine Frau ist Ärztin. … fru är läkare.|Hans|Sin|Hennes", "Er liebt seine eigene Frau. Han älskar … fru.|sin|hans|sitt", "Sie nehmen ihre eigenen Taschen. De tar … väskor.|sina|deras|sin", "ihr Mann (Annas Mann): … man|hennes|sin|hans", "euer Haus: … hus|ert|er|era", "Er sieht das Auto eines anderen Mannes. Han ser … bil.|hans|sin|sitt", "unser Lehrer: … lärare|vår|vårt|våra"],
+["Ich will schlafen. Jag vill …|sova|sover|att sova", "Wir können nicht kommen. Vi … inte komma.|kan|får att|kunna", "Darf ich hereinkommen? … jag komma in?|Får|Måste|Bör", "Er wollte nicht. Han … inte.|ville|vill|velat", "Sie konnte nicht schlafen. Hon … inte sova.|kunde|kan|kunnat", "Du brauchst nicht zu bezahlen. Du … inte betala.|behöver|får|ska", "Ich sollte anrufen. Jag … ringa.|borde|måste|får", "Willst du tanzen? Vill du …?|dansa|dansar|att dansa", "Ich würde gern bestellen. Jag skulle … beställa.|vilja|vill|ville", "Sie muss gehen. Hon måste …|gå|går|att gå", "Wir mussten warten. Vi … vänta.|måste|vill|måstade", "Du darfst hier parken. Du … parkera här.|får|måste|får att"],
+["Das Haus wird gestrichen. Huset …|målas|målar|målat", "Das Essen wird gekocht. Maten …|lagas|lagar|lagat", "Ich erinnere mich an dich. Jag … dig.|minns|minnar|minner", "Der Brief wird verschickt. Brevet …|skickas|skickar|skickat", "Das Auto wurde gestohlen. Bilen … stulen.|blev|har|blivit", "Sie wird interviewt. Hon … intervjuad.|blir|har|gör", "Es fühlt sich gut an. Det … bra.|känns|känner|känt", "Wir hören voneinander! Vi …!|hörs|hör|hört", "Die Tür wurde geöffnet. Dörren …|öppnades|öppnade|öppnat", "Es gab keine Milch. Det … ingen mjölk.|fanns|fann|funnit", "Das Auto wird gewaschen. Bilen …|tvättas|tvättar|tvättat", "Es gelingt ihr immer. Hon … alltid.|lyckas|lyckar|lyckat"],
+["Öffne die Tür!|Öppna dörren!|Öppnar dörren!|Öppn dörren!", "Schließ das Fenster!|Stäng fönstret!|Stänga fönstret!|Stänger fönstret!", "Ruf mich an!|Ring mig!|Ringa mig!|Ringer mig!", "Iss auf!|Ät upp!|Äta upp!|Äter upp!", "Schlaf gut!|Sov gott!|Sova gott!|Sover gott!", "Sei vorsichtig!|Var försiktig!|Är försiktig!|Vara försiktig!", "Setz dich!|Sätt dig!|Sätta dig!|Sätter dig!", "Hilf mir!|Hjälp mig!|Hjälpa mig!|Hjälper mig!", "Kauf Brot!|Köp bröd!|Köpa bröd!|Köper bröd!", "Fang an!|Börja!|Börj!|Börjar!", "Steh auf! (stiga upp)|Stig upp!|Stiga upp!|Stiger upp!", "Rauch nicht!|Rök inte!|Inte röka!|Röker inte!"]].forEach((x,i)=>U[i].push(...x));
+// Eine Runde hat 20 Aufgaben; schon gestellte kommen erst wieder, wenn die übrigen nicht reichen
+const ROUND=20,tasks=[],asked=new Set();
+G.forEach(([,,quiz],i)=>[...quiz,...U[i].map(x=>x.split("|"))].forEach(([q,...a])=>tasks.push({i,q,a})));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let todo=[],un=0,ures=[];
+function ustart(list){
+  if(!Array.isArray(list)){
+    const k=$("uk").value,all=tasks.filter(t=>k==="alle"||+k===t.i);
+    const fresh=shuffle(all.filter(t=>!asked.has(t))),old=shuffle(all.filter(t=>asked.has(t)));
+    if(fresh.length<ROUND)all.forEach(t=>asked.delete(t));
+    list=[...fresh,...old].slice(0,ROUND);list.forEach(t=>asked.add(t));
+  }
+  todo=shuffle([...list]);un=0;ures=[];uask();
+}
+function uresult(box){
+  const n=todo.length,good=ures.filter(r=>r.ok).length,pc=Math.round(good/n*100),bad=ures.filter(r=>!r.ok);
+  el("h2","Auswertung",box);
+  const sc=el("p",`${good} von ${n} richtig (${pc} %)`,box);sc.className="score";
+  const bar=el("div","",box);bar.className="bar";el("span","",bar).style.width=pc+"%";
+  el("p",pc===100?"Alles richtig, stark!":pc>=80?"Sehr gut, das meiste sitzt.":pc>=50?"Gute Grundlage. Schau dir die Fehler unten noch einmal an.":"Das braucht noch Übung. Lies am besten die Regeln unter „Grammatik“ und wiederhole die Fehler.",box);
+  const ch=[...new Set(todo.map(t=>t.i))].map(i=>{const r=ures.filter(x=>x.t.i===i);return [G[i][0],r.filter(x=>x.ok).length,r.length]}).sort((a,b)=>a[1]/a[2]-b[1]/b[2]);
+  if(ch.length>1){
+    el("h3","Nach Kapitel",box);const ul=el("ul","",box);ul.className="res";
+    ch.forEach(([t,g,m])=>{const li=el("li","",ul);el("span",t,li);el("strong",`${g} von ${m}`,li)});
+  }
+  if(bad.length){
+    el("h3","Deine Fehler",box);const ul=el("ul","",box);ul.className="errs";
+    bad.forEach(({t,o})=>{const li=el("li",t.q,ul);el("span","Deine Antwort: "+o,li);el("strong","Richtig: "+t.a[0],li)});
+    el("button",bad.length===1?"Diesen Fehler wiederholen":`Diese ${bad.length} Fehler wiederholen`,box).onclick=()=>{ustart(bad.map(r=>r.t));utop()};
+  }
+  el("button",`Neue Runde mit ${ROUND} Übungen`,box).onclick=()=>{ustart();utop()};
+}
+const utop=()=>{if($("drill").getBoundingClientRect().top<0)$("drill").scrollIntoView({block:"start"})};
+const wheel=x=>`<circle cx="${x}" cy="118" r="17" fill="#14232e" stroke="#fff" stroke-width="3"/><g class="wh"><circle cx="${x}" cy="118" r="9" fill="#dfe6ea"/><path d="M${x-8} 118h16M${x} 110v16" stroke="#14232e" stroke-width="3"/></g>`;
+const DRIVER=paint=>`<svg viewBox="0 0 200 140" aria-hidden="true">
+<g class="puff" fill="#8fa0ab"><circle cx="4" cy="112" r="6"/><circle cx="-8" cy="106" r="4"/></g>
+<g class="body" stroke-linecap="round" stroke-linejoin="round">
+<g class="arm" fill="none"><path d="M84 66 62 38" stroke="#fff" stroke-width="13"/><path d="M84 66 62 38" stroke="#1f5fa8" stroke-width="8"/></g>
+<rect x="78" y="56" width="34" height="42" rx="14" fill="#1f5fa8" stroke="#fff" stroke-width="3"/>
+<circle cx="97" cy="38" r="20" fill="#f6cfa8" stroke="#fff" stroke-width="3"/>
+<path d="M77 33C79 13 115 13 117 33Z" fill="#2e6b3f"/><rect x="75" y="28" width="44" height="8" rx="4" fill="#f2c230"/><circle cx="97" cy="14" r="6" fill="#f2c230"/>
+<path d="M83 60q14 8 28 0" fill="none" stroke="#f2c230" stroke-width="7"/><path d="M84 62 68 70" stroke="#f2c230" stroke-width="7"/>
+<circle cx="94" cy="42" r="2.6" fill="#14232e"/><circle cx="109" cy="42" r="2.6" fill="#14232e"/><path d="M93 48q9 8 17 0" fill="none" stroke="#14232e" stroke-width="2.6"/>
+<path d="M132 82 122 52" stroke="#fff" stroke-width="8"/><path d="M132 82 122 52" stroke="#5b7482" stroke-width="4"/>
+<path d="M16 116V94Q16 82 30 82H136Q172 84 184 98 190 104 188 116Z" fill="${paint}" stroke="#fff" stroke-width="4"/>
+<path d="M72 86V110H120V86" fill="none" stroke="#00000040" stroke-width="2.5"/><path d="M108 94h7" stroke="#fff" stroke-width="3"/>
+<path d="M105 74 120 78" stroke="#1f5fa8" stroke-width="8"/><path d="M118 70 124 84" stroke="#14232e" stroke-width="5"/>
+<circle cx="180" cy="101" r="5" fill="#f2c230"/><rect x="14" y="95" width="6" height="9" rx="2" fill="#f28c28"/>
+</g>${wheel(50)}${wheel(152)}</svg>`;
+let cheerNo=Math.random()*3|0,cheerT;
+function cheer(text){
+  const old=$("cheer");if(old)old.remove();clearTimeout(cheerT);
+  const d=document.createElement("div");d.id="cheer";
+  // Je länger die Antwort, desto länger bleibt das Auto zum Wiederholen stehen
+  const ms=3200+text.length*55;d.style.setProperty("--d",ms+"ms");
+  d.innerHTML='<div class="ride">'+DRIVER(["#b3261e","#e0701a","#2e6b3f"][cheerNo++%3])+"</div>";
+  const say=el("div",text,d.firstChild);say.className="say";say.lang="sv";
+  document.body.append(d);cheerT=setTimeout(()=>d.remove(),ms+50);
+  if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(text);u.lang="sv-SE";u.rate=.85;u.pitch=1.6;speechSynthesis.speak(u)}
+}
+function hush(){
+  const say=document.querySelector("#cheer .say");if(say)say.remove();
+  if(window.speechSynthesis)speechSynthesis.cancel();
+}
+function uask(){
+  const box=$("ubox");box.textContent="";
+  if(un===todo.length){uresult(box);utop();return}
+  const {q,a}=todo[un];
+  el("p",`Aufgabe ${un+1} von ${todo.length}, bisher ${ures.filter(r=>r.ok).length} richtig`,box);el("p",q,box).className="ask";
+  const buttons=shuffle([...a]).map(o=>{
+    const b=el("button",o,box);
+    b.onclick=()=>{
+      const right=o===a[0];ures.push({t:todo[un],o,ok:right});
+      buttons.forEach(x=>{x.disabled=true;if(x.textContent===a[0])x.className="ok"});
+      if(!right)b.className="bad";
+      el("p",right?"Richtig!":"Falsch. Richtig ist: "+a[0],box).setAttribute("role","status");
+      const speak=()=>vsay([a[0]]);
+      speak();if(right)cheer(a[0]);
+      el("button","Noch einmal anhören",box).onclick=speak;
+      el("button",un+1===todo.length?"Zur Auswertung":"Weiter",box).onclick=()=>{hush();un++;uask()};
+    };
+    return b;
+  });
+}
+el("option","Alle Kapitel gemischt",$("uk")).value="alle";
+G.forEach(([t],i)=>el("option",t,$("uk")).value=i);
+$("uk").onchange=()=>{hush();ustart()};ustart();
+
+// Vokabeln: schwedisch=deutsch
+const V={
+"A1: Menschen und Familie":"en man=Mann;en kvinna=Frau;ett barn=Kind;en pojke=Junge;en flicka=Mädchen;en familj=Familie;en mamma=Mama;en pappa=Papa;en förälder=Elternteil;en bror=Bruder;en syster=Schwester;en son=Sohn;en dotter=Tochter;en mormor=Oma (mütterlich);en farmor=Oma (väterlich);en morfar=Opa (mütterlich);en farfar=Opa (väterlich);en vän=Freund;en granne=Nachbar;en kollega=Kollege;ett namn=Name;en ålder=Alter;en person=Person;människor=Menschen;en fru=Ehefrau;en make=Ehemann;en kusin=Cousin;en moster=Tante (mütterlich);en faster=Tante (väterlich);en morbror=Onkel (mütterlich);en farbror=Onkel (väterlich);ett syskon=Geschwister;en baby=Baby;en gäst=Gast;en lärare=Lehrer;en elev=Schüler;en läkare=Arzt;en chef=Chef;gift=verheiratet;ensam=allein",
+"A1: Essen und Trinken":"mat=Essen;bröd=Brot;smör=Butter;ost=Käse;mjölk=Milch;ett ägg=Ei;kött=Fleisch;fisk=Fisch;kyckling=Hähnchen;korv=Wurst;skinka=Schinken;ris=Reis;pasta=Nudeln;potatis=Kartoffel;en tomat=Tomate;en gurka=Gurke;en morot=Karotte;en lök=Zwiebel;sallad=Salat;frukt=Obst;ett äpple=Apfel;en banan=Banane;en apelsin=Orange;en jordgubbe=Erdbeere;socker=Zucker;salt=Salz;peppar=Pfeffer;vatten=Wasser;kaffe=Kaffee;te=Tee;juice=Saft;öl=Bier;vin=Wein;en soppa=Suppe;glass=Eis;en kaka=Keks, Kuchen;godis=Süßigkeiten;frukost=Frühstück;lunch=Mittagessen;middag=Abendessen",
+"A1: Wohnen":"ett hus=Haus;en lägenhet=Wohnung;ett rum=Zimmer;ett kök=Küche;ett badrum=Bad;ett sovrum=Schlafzimmer;ett vardagsrum=Wohnzimmer;en hall=Flur;en balkong=Balkon;en trädgård=Garten;en dörr=Tür;ett fönster=Fenster;en vägg=Wand;ett golv=Boden;ett tak=Dach, Decke;en trappa=Treppe;ett bord=Tisch;en stol=Stuhl;en säng=Bett;en soffa=Sofa;ett skåp=Schrank;en hylla=Regal;en lampa=Lampe;en matta=Teppich;en spegel=Spiegel;en kudde=Kissen;ett täcke=Bettdecke;en handduk=Handtuch;ett kylskåp=Kühlschrank;en spis=Herd;en ugn=Backofen;en tallrik=Teller;ett glas=Glas;en kopp=Tasse;en kniv=Messer;en gaffel=Gabel;en sked=Löffel;en gryta=Topf;en nyckel=Schlüssel;hyra=Miete",
+"A1: Zeit und Wetter":"en dag=Tag;en natt=Nacht;en morgon=Morgen;en kväll=Abend;en vecka=Woche;en månad=Monat;ett år=Jahr;en timme=Stunde;en minut=Minute;en klocka=Uhr;måndag=Montag;tisdag=Dienstag;onsdag=Mittwoch;torsdag=Donnerstag;fredag=Freitag;lördag=Samstag;söndag=Sonntag;januari=Januar;maj=Mai;juli=Juli;en vår=Frühling;en sommar=Sommer;en höst=Herbst;en vinter=Winter;idag=heute;igår=gestern;imorgon=morgen;nu=jetzt;sedan=dann;tidigt=früh;sent=spät;alltid=immer;aldrig=nie;ofta=oft;ibland=manchmal;väder=Wetter;sol=Sonne;regn=Regen;snö=Schnee;vind=Wind",
+"A1: Wichtige Verben":"vara=sein;ha=haben;göra=tun;gå=gehen;komma=kommen;åka=fahren;se=sehen;höra=hören;säga=sagen;prata=reden;fråga=fragen;svara=antworten;läsa=lesen;skriva=schreiben;äta=essen;dricka=trinken;sova=schlafen;vakna=aufwachen;bo=wohnen;leva=leben;arbeta=arbeiten;leka=spielen (Kinder);spela=spielen;köpa=kaufen;sälja=verkaufen;betala=bezahlen;ge=geben;ta=nehmen;få=bekommen;veta=wissen;känna=kennen, fühlen;tro=glauben;tänka=denken;vilja=wollen;kunna=können;måste=müssen;heta=heißen;sitta=sitzen;stå=stehen;ligga=liegen",
+"A2: Stadt und Reisen":"en stad=Stadt;en by=Dorf;en gata=Straße;ett torg=Platz;en bro=Brücke;en kyrka=Kirche;en skola=Schule;ett sjukhus=Krankenhaus;ett apotek=Apotheke;en affär=Geschäft;en bank=Bank;ett bibliotek=Bibliothek;en bil=Auto;en buss=Bus;ett tåg=Zug;en spårvagn=Straßenbahn;tunnelbanan=U-Bahn;en cykel=Fahrrad;ett flygplan=Flugzeug;en flygplats=Flughafen;en båt=Boot;en hållplats=Haltestelle;ett spår=Gleis;en biljett=Fahrkarte;en resa=Reise;en väska=Tasche;en resväska=Koffer;ett hotell=Hotel;en karta=Karte;en väg=Weg;ett hörn=Ecke;en avgång=Abfahrt;en ankomst=Ankunft;en försening=Verspätung;en semester=Urlaub;ett land=Land;en gräns=Grenze;nära=nah;långt=weit;framme=angekommen",
+"A2: Körper und Gesundheit":"en kropp=Körper;ett huvud=Kopf;ett hår=Haar;ett ansikte=Gesicht;ett öga=Auge;ett öra=Ohr;en näsa=Nase;en mun=Mund;en tand=Zahn;en tunga=Zunge;en hals=Hals;en axel=Schulter;en arm=Arm;en hand=Hand;ett finger=Finger;en rygg=Rücken;en mage=Bauch;ett ben=Bein;ett knä=Knie;en fot=Fuß;ett hjärta=Herz;hud=Haut;blod=Blut;frisk=gesund;sjuk=krank;ont=Schmerz;feber=Fieber;hosta=Husten;snuva=Schnupfen;en förkylning=Erkältung;huvudvärk=Kopfschmerzen;en medicin=Medikament;ett recept=Rezept;en tandläkare=Zahnarzt;en sjuksköterska=Krankenpflegerin;en vårdcentral=Ärztehaus;ett sår=Wunde;trött=müde;vila=ausruhen;träna=trainieren",
+"A2: Arbeit und Schule":"ett jobb=Job;ett arbete=Arbeit;ett kontor=Büro;ett möte=Besprechung;en lön=Lohn;ett yrke=Beruf;en kurs=Kurs;en lektion=Unterrichtsstunde;en läxa=Hausaufgabe;ett prov=Test;en fråga=Frage;ett svar=Antwort;ett ord=Wort;en mening=Satz;ett språk=Sprache;en bok=Buch;en penna=Stift;ett papper=Papier;en dator=Computer;en skärm=Bildschirm;ett tangentbord=Tastatur;en mobil=Handy;ett mejl=E-Mail;ett brev=Brief;ett företag=Firma;en kund=Kunde;en anställd=Angestellte;en rast=Pause;ledig=frei;upptagen=beschäftigt;studera=studieren;lära sig=lernen;undervisa=unterrichten;förstå=verstehen;glömma=vergessen;minnas=sich erinnern;räkna=rechnen, zählen;börja=anfangen;sluta=aufhören;öva=üben",
+"A2: Adjektive":"stor=groß;liten=klein;lång=lang;kort=kurz;hög=hoch;låg=niedrig;bred=breit;smal=schmal;tung=schwer;lätt=leicht;ny=neu;gammal=alt;ung=jung;bra=gut;dålig=schlecht;vacker=schön;ful=hässlich;varm=warm;kall=kalt;snabb=schnell;långsam=langsam;dyr=teuer;billig=billig;glad=froh;ledsen=traurig;arg=wütend;rädd=ängstlich;snäll=nett;rolig=lustig;tråkig=langweilig;svår=schwierig;enkel=einfach;viktig=wichtig;ren=sauber;smutsig=schmutzig;full=voll;tom=leer;öppen=offen;stängd=geschlossen;hungrig=hungrig",
+"A2: Natur, Kleidung, Farben":"en skog=Wald;en sjö=See;ett hav=Meer;en ö=Insel;ett berg=Berg;en flod=Fluss;ett träd=Baum;en blomma=Blume;gräs=Gras;en sten=Stein;himlen=Himmel;en stjärna=Stern;ett djur=Tier;en hund=Hund;en katt=Katze;en häst=Pferd;en ko=Kuh;en fågel=Vogel;en älg=Elch;en björn=Bär;en jacka=Jacke;en tröja=Pullover;en skjorta=Hemd;byxor=Hose;en kjol=Rock;en klänning=Kleid;en sko=Schuh;en strumpa=Socke;en mössa=Mütze;en vante=Fausthandschuh;röd=rot;blå=blau;gul=gelb;grön=grün;svart=schwarz;vit=weiß;grå=grau;brun=braun;rosa=rosa;lila=lila"};
+Object.assign(V,{
+"A1: Zahlen":"noll=0;ett=1;två=2;tre=3;fyra=4;fem=5;sex=6;sju=7;åtta=8;nio=9;tio=10;elva=11;tolv=12;tretton=13;fjorton=14;femton=15;sexton=16;sjutton=17;arton=18;nitton=19;tjugo=20;trettio=30;fyrtio=40;femtio=50;sextio=60;sjuttio=70;åttio=80;nittio=90;hundra=100;tusen=1000;första=erste;andra=zweite;tredje=dritte;halv=halb;en kvart=Viertel;ett par=ein Paar;många=viele;få=wenige;alla=alle;ingen=niemand, kein",
+"A1: Kleine Wörter":"vad=was;vem=wer;var=wo;vart=wohin;när=wann;varför=warum;hur=wie;vilken=welcher;och=und;eller=oder;men=aber;för=denn, für;med=mit;utan=ohne;i=in;på=auf;under=unter;över=über;framför=vor (örtlich);bakom=hinter;bredvid=neben;mellan=zwischen;till=nach, zu;från=von, aus;hos=bei;om=um, falls;efter=nach (zeitlich);innan=bevor;här=hier;där=dort;mycket=viel, sehr;lite=ein bisschen;också=auch;bara=nur;redan=schon;ännu=noch;kanske=vielleicht;tillsammans=zusammen;igen=wieder;inte=nicht",
+"A1: Höflich im Alltag":"hej=hallo;hej då=tschüss;god morgon=guten Morgen;god kväll=guten Abend;god natt=gute Nacht;tack=danke;tack så mycket=vielen Dank;varsågod=bitte schön;förlåt=Verzeihung;ursäkta=Entschuldigung;ja=ja;nej=nein;jo=doch;grattis=Glückwunsch;välkommen=willkommen;lycka till=viel Glück;skål=prost;ha det bra=mach's gut;vi ses=bis dann;trevligt att träffas=schön, dich kennenzulernen;ingen fara=kein Problem;det gör inget=das macht nichts;visst=klar;gärna=gern;tyvärr=leider",
+"A1: Einkaufen und Geld":"pengar=Geld;en krona=Krone;ett pris=Preis;ett kvitto=Quittung;ett kort=Karte;kontanter=Bargeld;en kassa=Kasse;en kö=Schlange;en påse=Tüte;en korg=Korb;en rea=Ausverkauf;en storlek=Größe;en färg=Farbe;ett paket=Paket;en flaska=Flasche;en burk=Dose;ett kilo=Kilo;en liter=Liter;en bit=Stück;ett bageri=Bäckerei;ett kafé=Café;en restaurang=Restaurant;en meny=Speisekarte;notan=die Rechnung;dricks=Trinkgeld;beställa=bestellen;prova=anprobieren;byta=umtauschen;kosta=kosten;gratis=kostenlos",
+"A1: Freizeit":"en hobby=Hobby;musik=Musik;en sång=Lied;en film=Film;en bio=Kino;en teater=Theater;ett museum=Museum;en fest=Party;en present=Geschenk;en födelsedag=Geburtstag;jul=Weihnachten;påsk=Ostern;midsommar=Mittsommer;fotboll=Fußball;en boll=Ball;ett lag=Mannschaft;simma=schwimmen;springa=laufen;cykla=Rad fahren;dansa=tanzen;sjunga=singen;måla=malen;baka=backen;laga mat=kochen;promenera=spazieren;resa=reisen;fiska=angeln;vandra=wandern;fotografera=fotografieren;träffa=treffen",
+"A2: Mehr Verben":"behöva=brauchen;bruka=pflegen zu;böra=sollen;försöka=versuchen;hjälpa=helfen;visa=zeigen;leta=suchen;hitta=finden;tappa=verlieren (Ding);vänta=warten;stänga=schließen;öppna=öffnen;tända=anmachen;släcka=ausmachen;städa=aufräumen;diska=abwaschen;tvätta=waschen;duscha=duschen;klä på sig=sich anziehen;flytta=umziehen;hyra=mieten;låna=leihen;skicka=schicken;hämta=holen, abholen;lämna=verlassen, abgeben;stanna=anhalten, bleiben;bli=werden;hända=geschehen;tycka=finden, meinen;gilla=mögen;älska=lieben;hata=hassen;skratta=lachen;gråta=weinen;le=lächeln;berätta=erzählen;lyssna=zuhören;bestämma=entscheiden;välja=wählen;lova=versprechen",
+"A2: Gefühle und Charakter":"en känsla=Gefühl;glädje=Freude;sorg=Trauer;kärlek=Liebe;oro=Sorge;nervös=nervös;lugn=ruhig;nöjd=zufrieden;besviken=enttäuscht;förvånad=überrascht;stolt=stolz;blyg=schüchtern;modig=mutig;lat=faul;flitig=fleißig;klok=klug;dum=dumm;trevlig=nett, angenehm;otrevlig=unfreundlich;ärlig=ehrlich;generös=großzügig;snål=geizig;artig=höflich;kär=verliebt;sur=sauer, beleidigt",
+"A2: Gesellschaft und Medien":"en tidning=Zeitung;en nyhet=Nachricht;radio=Radio;en tv=Fernseher;internet=Internet;en hemsida=Webseite;ett lösenord=Passwort;en app=App;en regering=Regierung;ett val=Wahl;en lag=Gesetz;polisen=die Polizei;en kommun=Gemeinde;en myndighet=Behörde;en blankett=Formular;en ansökan=Antrag;en försäkring=Versicherung;skatt=Steuer;posten=die Post;ett frimärke=Briefmarke;en adress=Adresse;ett nummer=Nummer;ett samhälle=Gesellschaft;miljö=Umwelt;sopor=Müll"});
+Object.assign(V,{
+"A1: Alltagsdinge":"en sak=Sache;en plånbok=Geldbeutel;ett paraply=Regenschirm;glasögon=Brille;en ryggsäck=Rucksack;en laddare=Ladegerät;en kam=Kamm;en borste=Bürste;en tandborste=Zahnbürste;tandkräm=Zahnpasta;tvål=Seife;schampo=Shampoo;en sax=Schere;en tejp=Klebeband;ett lim=Klebstoff;ett kuvert=Umschlag;en anteckningsbok=Notizbuch;en kalender=Kalender;ett batteri=Batterie;en sladd=Kabel;en hörlur=Kopfhörer;en kamera=Kamera;ett foto=Foto;en leksak=Spielzeug;en docka=Puppe;en filt=Decke;en hink=Eimer;en kvast=Besen;en dammsugare=Staubsauger;en tvättmaskin=Waschmaschine;en diskmaskin=Spülmaschine;en kastrull=Kochtopf;en stekpanna=Bratpfanne;en skål=Schüssel;en flasköppnare=Flaschenöffner;ett ljus=Kerze, Licht;en tändsticka=Streichholz;en vas=Vase;en tavla=Bild;en gardin=Vorhang",
+"A2: Mehr Essen":"grönsaker=Gemüse;en paprika=Paprika;kål=Kohl;en blomkål=Blumenkohl;spenat=Spinat;en ärta=Erbse;en böna=Bohne;en svamp=Pilz;vitlök=Knoblauch;en citron=Zitrone;ett päron=Birne;en vindruva=Weintraube;en persika=Pfirsich;ett plommon=Pflaume;ett körsbär=Kirsche;ett hallon=Himbeere;ett blåbär=Blaubeere;lingon=Preiselbeeren;en nöt=Nuss;mjöl=Mehl;olja=Öl;vinäger=Essig;honung=Honig;sylt=Marmelade;grädde=Sahne;fil=Dickmilch;köttbullar=Fleischbällchen;lax=Lachs;sill=Hering;räkor=Garnelen;en smörgås=belegtes Brot;gröt=Brei;en bulle=Hefeschnecke;en tårta=Torte;en paj=Kuchen (Pie);en krydda=Gewürz;söt=süß;salt mat=salziges Essen;god=lecker;mätt=satt",
+"A2: Unterkunft und Verkehr":"en reception=Rezeption;ett enkelrum=Einzelzimmer;ett dubbelrum=Doppelzimmer;boka=buchen;en bokning=Buchung;ett vandrarhem=Jugendherberge;en stuga=Hütte;ett tält=Zelt;en camping=Campingplatz;ett pass=Reisepass;tullen=der Zoll;bagage=Gepäck;en perrong=Bahnsteig;en tidtabell=Fahrplan;en färja=Fähre;en hamn=Hafen;en motorväg=Autobahn;en korsning=Kreuzung;ett trafikljus=Ampel;en parkering=Parkplatz;bensin=Benzin;en mack=Tankstelle;ett körkort=Führerschein;en olycka=Unfall;en kö på vägen=Stau;köra=fahren (lenken);svänga=abbiegen;byta tåg=umsteigen;stiga på=einsteigen;stiga av=aussteigen;packa=packen;besöka=besuchen;en sevärdhet=Sehenswürdigkeit;en utsikt=Aussicht;en strand=Strand;norr=Norden;söder=Süden;öster=Osten;väster=Westen;utomlands=im Ausland",
+"A2: Weitere Verben":"sitta ner=sich hinsetzen;lägga=legen;ställa=stellen;sätta=setzen;hänga=hängen;bära=tragen;dra=ziehen;trycka=drücken;kasta=werfen;fånga=fangen;falla=fallen;lyfta=heben;hålla=halten;skära=schneiden;koka=kochen (Wasser);steka=braten;blanda=mischen;hälla=gießen;smaka=schmecken;lukta=riechen;röra=rühren;laga=reparieren;bygga=bauen;växa=wachsen;dö=sterben;födas=geboren werden;gifta sig=heiraten;skilja sig=sich scheiden lassen;brinna=brennen;frysa=frieren;svettas=schwitzen;andas=atmen;nysa=niesen;blunda=Augen schließen;gunga=schaukeln;klättra=klettern;hoppa=springen;krama=umarmen;pussa=küssen;vinka=winken",
+"A2: Zeit und Denken":"förr=früher;snart=bald;genast=sofort;plötsligt=plötzlich;äntligen=endlich;först=zuerst;sist=zuletzt;i förrgår=vorgestern;i övermorgon=übermorgen;en helg=Wochenende;en vardag=Werktag;ett århundrade=Jahrhundert;en framtid=Zukunft;en idé=Idee;en dröm=Traum;ett problem=Problem;en lösning=Lösung;ett exempel=Beispiel;en orsak=Ursache;ett förslag=Vorschlag;en åsikt=Meinung;rätt=richtig;fel=falsch;sant=wahr;möjlig=möglich;omöjlig=unmöglich;säker=sicher;farlig=gefährlich;konstig=seltsam;vanlig=gewöhnlich"});
+Object.assign(V,{
+"A2: Berufe":"en snickare=Tischler;en elektriker=Elektriker;en rörmokare=Klempner;en målare=Maler;en mekaniker=Mechaniker;en kock=Koch;en servitör=Kellner;en bagare=Bäcker;en frisör=Friseur;en säljare=Verkäufer;en förare=Fahrer;en pilot=Pilot;en polis=Polizist;en brandman=Feuerwehrmann;en bonde=Bauer;en ingenjör=Ingenieur;en advokat=Anwalt;en forskare=Forscher;en författare=Autor;en konstnär=Künstler;en musiker=Musiker;en skådespelare=Schauspieler;en journalist=Journalist;en tolk=Dolmetscher;en städare=Reinigungskraft;en trädgårdsmästare=Gärtner;en veterinär=Tierarzt;en pensionär=Rentner;en student=Student;arbetslös=arbeitslos",
+"A2: Mehr Tiere und Natur":"ett får=Schaf;en gris=Schwein;en get=Ziege;en höna=Huhn;en anka=Ente;en gås=Gans;en kanin=Kaninchen;en mus=Maus;en råtta=Ratte;en räv=Fuchs;en varg=Wolf;en ren=Rentier;ett rådjur=Reh;en ekorre=Eichhörnchen;en igelkott=Igel;en groda=Frosch;en orm=Schlange (Tier);en spindel=Spinne;en mygga=Mücke;en fluga=Fliege;ett bi=Biene;en fjäril=Schmetterling;en myra=Ameise;en val i havet=Wal;en säl=Robbe;en äng=Wiese;en åker=Acker;en kulle=Hügel;en dal=Tal;en kust=Küste;en våg=Welle;is=Eis (gefroren);dimma=Nebel;ett moln=Wolke;åska=Gewitter;en blixt=Blitz;en regnbåge=Regenbogen;luft=Luft;jord=Erde;eld=Feuer",
+"A2: Formen, Material, Maße":"trä=Holz;metall=Metall;plast=Plastik;tyg=Stoff;läder=Leder;ull=Wolle;bomull=Baumwolle;guld=Gold;silver=Silber;järn=Eisen;rund=rund;fyrkantig=viereckig;rak=gerade;sned=schief;tjock=dick;tunn=dünn;hård=hart;mjuk=weich;våt=nass;torr=trocken;djup=tief;grund=flach (Wasser);vass=scharf;slö=stumpf;mörk=dunkel;ljus färg=helle Farbe;stark=stark;svag=schwach;tyst=leise;högljudd=laut;en meter=Meter;en centimeter=Zentimeter;en kilometer=Kilometer;ett gram=Gramm;en hälft=Hälfte;en del=Teil;hela=das Ganze;en rad=Reihe;en form=Form;en vikt=Gewicht",
+"A2: Orte und Richtungen":"en plats=Ort;en mitt=Mitte;en kant=Rand;en sida=Seite;upp=hinauf;ner=hinunter;in=hinein;ut=hinaus;hem=nach Hause;hemma=zu Hause;borta=weg;framme vid=angekommen bei;inne=drinnen;ute=draußen;uppe=oben;nere=unten;överallt=überall;ingenstans=nirgends;någonstans=irgendwo;genom=durch;längs=entlang;runt=um herum;mot=gegen, in Richtung;förbi=vorbei;mittemot=gegenüber;en ingång=Eingang;en utgång=Ausgang;en hiss=Aufzug;en våning=Stockwerk;en källare=Keller;en vind på huset=Dachboden;ett garage=Garage;ett staket=Zaun;en gård=Hof;en park=Park;en lekplats=Spielplatz;en simhall=Schwimmbad;en idrottsplats=Sportplatz;en fabrik=Fabrik;ett slott=Schloss;en staty=Statue;en fontän=Brunnen;ett torn=Turm;en mur=Mauer;en grind=Gartentor;en stig=Pfad;en backe=Hang"});
+// Holzhandwerk: Fachwörter, auch als Themen im Vokabeltraining
+const H={
+"Handwerkzeuge":"en hammare=Hammer;en klubba=Holzhammer, Klüpfel;en såg=Säge;en fogsvans=Fuchsschwanz;en ryggsåg=Rückensäge;en lövsåg=Laubsäge;en hyvel=Hobel;en hyvelbänk=Hobelbank;ett stämjärn=Stechbeitel, Stemmeisen;ett skölpjärn=Hohleisen;en täljkniv=Schnitzmesser;en yxa=Axt;en rasp=Raspel;en fil=Feile;en sickel=Ziehklinge;en skruvmejsel=Schraubendreher;en insexnyckel=Inbusschlüssel;en tång=Zange;en hovtång=Kneifzange;en tving=Zwinge;ett skruvstäd=Schraubstock;en kofot=Brecheisen;ett bryne=Wetzstein, Abziehstein",
+"Messen und Anzeichnen":"mäta=messen;märka ut=anzeichnen;ett mått=Maß;ett måttband=Maßband;en tumstock=Zollstock, Meterstab;ett vattenpass=Wasserwaage;en vinkel=Winkel;en vinkelhake=Anschlagwinkel;en smygvinkel=Schmiege;ett skjutmått=Messschieber;ett strykmått=Streichmaß;en linjal=Lineal;en passare=Zirkel;en snickarpenna=Zimmermannsbleistift;en ritning=Zeichnung, Bauplan;en mall=Schablone;längd=Länge;bredd=Breite;höjd=Höhe;tjocklek=Dicke",
+"Maschinen":"en maskin=Maschine;en borrmaskin=Bohrmaschine;ett borr=Bohrer;en skruvdragare=Akkuschrauber;en cirkelsåg=Kreissäge;en bordssåg=Tischkreissäge;en justersåg=Formatkreissäge;en kapsåg=Kappsäge;en sticksåg=Stichsäge;en bandsåg=Bandsäge;en tigersåg=Säbelsäge;en motorsåg=Motorsäge, Kettensäge;ett sågblad=Sägeblatt;en rikthyvel=Abrichthobel;en planhyvel=Dickenhobel;en handöverfräs=Oberfräse;en slipmaskin=Schleifmaschine;en excenterslip=Exzenterschleifer;en bandslip=Bandschleifer;en svarv=Drechselbank, Drehbank;en spånsug=Späneabsaugung",
+"Holzarten":"lövträ=Laubholz;barrträ=Nadelholz;tall=Kiefer;furu=Kiefernholz;gran=Fichte;lärk=Lärche;en en=Wacholder;björk=Birke;ek=Eiche;bok=Buche;ask=Esche;lönn=Ahorn;al=Erle;asp=Espe;lind=Linde;alm=Ulme;valnöt=Walnuss, Nussbaum;körsbärsträ=Kirschholz;teak=Teak;mahogny=Mahagoni",
+"Holz und Werkstoffe":"virke=Bauholz, Schnittholz;massivträ=Massivholz;en stock=Baumstamm;en bräda=Brett;en planka=Bohle;en regel=Kantholz;en list=Leiste;plywood=Sperrholz;en spånskiva=Spanplatte;en MDF-skiva=MDF-Platte;limträ=Brettschichtholz;faner=Furnier;bark=Rinde;en kvist=Ast;en årsring=Jahresring;ådring=Maserung;fiberriktning=Faserrichtung;kärnved=Kernholz;splintved=Splintholz;ändträ=Hirnholz;en spricka=Riss;fukt=Feuchtigkeit;spån=Späne;sågspån=Sägespäne, Sägemehl;en sticka=Splitter",
+"Verbindungen und Beschläge":"en spik=Nagel;en skruv=Schraube;en mutter=Mutter (Schraube);en bricka=Unterlegscheibe;en plugg=Dübel (Wand);en träplugg=Holzdübel;trälim=Holzleim;ett hål=Loch;en fog=Fuge, Verbindung;en tapp=Zapfen;ett tapphål=Zapfenloch;en laxstjärt=Schwalbenschwanz;en gering=Gehrung;en not=Nut;not och spont=Nut und Feder;en fals=Falz;en kil=Keil;ett beslag=Beschlag;ett gångjärn=Scharnier;ett vinkeljärn=Winkeleisen;ett handtag=Griff;ett lås=Schloss (Tür)",
+"Tätigkeiten":"såga=sägen;kapa=ablängen;klyva=spalten;hyvla=hobeln;borra=bohren;fräsa=fräsen;svarva=drechseln;tälja=schnitzen;fila=feilen;slipa=schleifen;putsa=fein schleifen;vässa=schärfen;skruva=schrauben;spika=nageln;limma=leimen;spänna fast=einspannen;foga ihop=zusammenfügen;montera=montieren;böja=biegen;torka=trocknen;betsa=beizen;lacka=lackieren;olja in=einölen;vaxa=wachsen (mit Wachs);renovera=renovieren",
+"Oberfläche":"sandpapper=Schleifpapier;kornstorlek=Körnung;lack=Lack;bets=Beize;linolja=Leinöl;vax=Wachs;såpa=Schmierseife;grundfärg=Grundierung;spackel=Spachtelmasse;en pensel=Pinsel;en roller=Farbrolle;slät=glatt;sträv=rau;ojämn=uneben",
+"Werkstatt und Arbeitsschutz":"en verkstad=Werkstatt;ett snickeri=Tischlerei;en möbelsnickare=Möbeltischler;en timmerman=Zimmermann;en lärling=Lehrling;en gesäll=Geselle;en mästare=Meister;damm=Staub;skyddsglasögon=Schutzbrille;hörselskydd=Gehörschutz;andningsskydd=Atemschutz;arbetshandskar=Arbeitshandschuhe;skyddsskor=Sicherheitsschuhe"};
+for(const k in H)V["Holz: "+k]=H[k];
+// Beispielsätze in derselben Reihenfolge wie die Vokabeln
+const S={
+"A1: Menschen und Familie":"En man väntar där.=Ein Mann wartet dort.|En kvinna läser tidningen.=Eine Frau liest die Zeitung.|Vi har ett barn.=Wir haben ein Kind.|En pojke spelar fotboll.=Ein Junge spielt Fußball.|En flicka sjunger.=Ein Mädchen singt.|Jag har en stor familj.=Ich habe eine große Familie.|Min mamma lagar mat.=Meine Mama kocht.|Min pappa jobbar idag.=Mein Papa arbeitet heute.|En förälder följer med.=Ein Elternteil kommt mit.|Min bror bor i Lund.=Mein Bruder wohnt in Lund.|Min syster är äldre än jag.=Meine Schwester ist älter als ich.|Deras son går i skolan.=Ihr Sohn geht zur Schule.|Deras dotter heter Anna.=Ihre Tochter heißt Anna.|Min mormor bakar bullar.=Meine Oma backt Hefeschnecken.|Min farmor bor på landet.=Meine Oma wohnt auf dem Land.|Min morfar är pensionär.=Mein Opa ist Rentner.|Min farfar berättar en historia.=Mein Opa erzählt eine Geschichte.|Han är en god vän.=Er ist ein guter Freund.|Vår granne har en hund.=Unser Nachbar hat einen Hund.|Jag äter lunch med en kollega.=Ich esse mit einem Kollegen zu Mittag.|Det är ett vackert namn.=Das ist ein schöner Name.|Skriv namn och ålder här.=Schreib hier Name und Alter hin.|Det finns plats för en person.=Es gibt Platz für eine Person.|Det är många människor här.=Hier sind viele Menschen.|Hans fru är läkare.=Seine Ehefrau ist Ärztin.|Hennes make kommer från Tyskland.=Ihr Ehemann kommt aus Deutschland.|Min kusin bor i Malmö.=Mein Cousin wohnt in Malmö.|Min moster är mammas syster.=Meine Tante ist Mamas Schwester.|Min faster är pappas syster.=Meine Tante ist Papas Schwester.|Min morbror är mammas bror.=Mein Onkel ist Mamas Bruder.|Min farbror är pappas bror.=Mein Onkel ist Papas Bruder.|Har du syskon?=Hast du Geschwister?|De har en liten baby.=Sie haben ein kleines Baby.|Vi har en gäst ikväll.=Wir haben heute Abend einen Gast.|Min lärare är snäll.=Mein Lehrer ist nett.|Varje elev har en dator.=Jeder Schüler hat einen Computer.|Jag behöver en läkare.=Ich brauche einen Arzt.|Min chef är på semester.=Mein Chef ist im Urlaub.|Är du gift?=Bist du verheiratet?|Jag är ensam hemma.=Ich bin allein zu Hause.",
+"A1: Essen und Trinken":"Maten är god.=Das Essen ist lecker.|Jag köper bröd varje dag.=Ich kaufe jeden Tag Brot.|Vill du ha smör på brödet?=Willst du Butter auf das Brot?|Jag äter ost till frukost.=Ich esse Käse zum Frühstück.|Barnen dricker mjölk.=Die Kinder trinken Milch.|Jag äter ett ägg på morgonen.=Ich esse morgens ein Ei.|Hon äter inte kött.=Sie isst kein Fleisch.|Vi äter fisk på fredagar.=Freitags essen wir Fisch.|Vi äter kyckling med ris.=Wir essen Hähnchen mit Reis.|Barnen gillar korv.=Die Kinder mögen Wurst.|Jag vill ha en smörgås med skinka.=Ich möchte ein Brot mit Schinken.|Ris är billigt.=Reis ist billig.|Vi lagar pasta ikväll.=Wir kochen heute Abend Nudeln.|Vi äter fisk och potatis.=Wir essen Fisch und Kartoffeln.|Jag skär en tomat.=Ich schneide eine Tomate.|Jag köper en gurka.=Ich kaufe eine Gurke.|Hästen äter en morot.=Das Pferd isst eine Karotte.|Hacka en lök.=Hacke eine Zwiebel.|Jag tar en sallad till lunch.=Ich nehme mittags einen Salat.|Frukt är nyttigt.=Obst ist gesund.|Jag äter ett äpple om dagen.=Ich esse einen Apfel am Tag.|Vill du ha en banan?=Willst du eine Banane?|Hon skalar en apelsin.=Sie schält eine Orange.|Där är en röd jordgubbe.=Da ist eine rote Erdbeere.|Tar du socker i kaffet?=Nimmst du Zucker in den Kaffee?|Soppan behöver salt.=Die Suppe braucht Salz.|Jag tar lite peppar.=Ich nehme etwas Pfeffer.|Jag dricker mycket vatten.=Ich trinke viel Wasser.|Vill du ha kaffe?=Möchtest du Kaffee?|Hon dricker te på kvällen.=Sie trinkt abends Tee.|Ett glas juice, tack.=Ein Glas Saft, bitte.|Han dricker en öl.=Er trinkt ein Bier.|Vi dricker vin till maten.=Wir trinken Wein zum Essen.|Jag lagar en varm soppa.=Ich koche eine warme Suppe.|Barnen vill ha glass.=Die Kinder wollen Eis.|Jag tar en kaka till kaffet.=Ich nehme einen Keks zum Kaffee.|Barnen får godis på lördag.=Die Kinder bekommen am Samstag Süßigkeiten.|Vi äter frukost klockan sju.=Wir frühstücken um sieben Uhr.|Vi äter lunch klockan tolv.=Wir essen um zwölf Uhr zu Mittag.|Middagen är klar.=Das Abendessen ist fertig.",
+"A1: Wohnen":"De köper ett hus.=Sie kaufen ein Haus.|Jag hyr en lägenhet i stan.=Ich miete eine Wohnung in der Stadt.|Jag söker ett rum.=Ich suche ein Zimmer.|Vi har ett litet kök.=Wir haben eine kleine Küche.|Lägenheten har ett badrum.=Die Wohnung hat ein Bad.|Huset har ett sovrum.=Das Haus hat ein Schlafzimmer.|Vi har ett ljust vardagsrum.=Wir haben ein helles Wohnzimmer.|Skorna står i en hall.=Die Schuhe stehen in einem Flur.|Vi har en balkong mot söder.=Wir haben einen Balkon nach Süden.|Barnen leker i en trädgård.=Die Kinder spielen in einem Garten.|En dörr är öppen.=Eine Tür ist offen.|Jag öppnar ett fönster.=Ich öffne ein Fenster.|Han målar en vägg.=Er streicht eine Wand.|Köket har ett nytt golv.=Die Küche hat einen neuen Boden.|Huset har ett rött tak.=Das Haus hat ein rotes Dach.|Där är en trappa.=Dort ist eine Treppe.|Vi vill ha ett bord för två.=Wir möchten einen Tisch für zwei.|Ta en stol.=Nimm einen Stuhl.|Jag köper en ny säng.=Ich kaufe ein neues Bett.|Katten sover på en soffa.=Die Katze schläft auf einem Sofa.|Tallrikarna står i ett skåp.=Die Teller stehen in einem Schrank.|Boken står på en hylla.=Das Buch steht in einem Regal.|Kan du tända en lampa?=Kannst du eine Lampe anmachen?|Det ligger en matta på golvet.=Auf dem Boden liegt ein Teppich.|Det hänger en spegel i hallen.=Im Flur hängt ein Spiegel.|Jag sover med en mjuk kudde.=Ich schlafe mit einem weichen Kissen.|Jag behöver ett varmt täcke.=Ich brauche eine warme Bettdecke.|Kan jag få en handduk?=Kann ich ein Handtuch haben?|Vi behöver ett nytt kylskåp.=Wir brauchen einen neuen Kühlschrank.|Köket har en spis.=Die Küche hat einen Herd.|Brödet står i en varm ugn.=Das Brot steht in einem warmen Backofen.|Ta en tallrik till.=Nimm noch einen Teller.|Jag vill ha ett glas vatten.=Ich möchte ein Glas Wasser.|Jag dricker en kopp kaffe.=Ich trinke eine Tasse Kaffee.|Jag skär brödet med en kniv.=Ich schneide das Brot mit einem Messer.|Jag behöver en gaffel.=Ich brauche eine Gabel.|Barnet äter med en sked.=Das Kind isst mit einem Löffel.|Soppan kokar i en gryta.=Die Suppe kocht in einem Topf.|Har du en nyckel?=Hast du einen Schlüssel?|Jag betalar hyra varje månad.=Ich zahle jeden Monat Miete.",
+"A1: Zeit und Wetter":"Det är en fin dag.=Es ist ein schöner Tag.|Vi stannar en natt.=Wir bleiben eine Nacht.|Det är en kall morgon.=Es ist ein kalter Morgen.|Vi ses en kväll.=Wir sehen uns an einem Abend.|Jag är ledig en vecka.=Ich habe eine Woche frei.|Kursen tar en månad.=Der Kurs dauert einen Monat.|Jag har bott här i ett år.=Ich wohne seit einem Jahr hier.|Resan tar en timme.=Die Reise dauert eine Stunde.|Vänta en minut!=Warte eine Minute!|Det hänger en klocka på väggen.=An der Wand hängt eine Uhr.|Jag börjar på måndag.=Ich fange am Montag an.|På tisdag har jag kurs.=Am Dienstag habe ich Kurs.|Vi ses på onsdag.=Wir sehen uns am Mittwoch.|På torsdag äter vi ärtsoppa.=Am Donnerstag essen wir Erbsensuppe.|På fredag går vi ut.=Am Freitag gehen wir aus.|Affären är öppen på lördag.=Der Laden ist am Samstag offen.|På söndag vilar jag.=Am Sonntag ruhe ich mich aus.|I januari är det kallt.=Im Januar ist es kalt.|I maj blommar träden.=Im Mai blühen die Bäume.|I juli har vi semester.=Im Juli haben wir Urlaub.|Det är en tidig vår i år.=Es ist dieses Jahr ein früher Frühling.|Det var en varm sommar.=Es war ein warmer Sommer.|Det blir en blöt höst.=Es wird ein nasser Herbst.|Vi hade en lång vinter.=Wir hatten einen langen Winter.|Idag är jag trött.=Heute bin ich müde.|Igår regnade det.=Gestern regnete es.|Vi ses imorgon!=Wir sehen uns morgen!|Nu går vi hem.=Jetzt gehen wir nach Hause.|Först äter vi, sedan går vi.=Erst essen wir, dann gehen wir.|Jag vaknar tidigt.=Ich wache früh auf.|Han kommer ofta sent.=Er kommt oft spät.|Hon är alltid glad.=Sie ist immer froh.|Jag röker aldrig.=Ich rauche nie.|Vi äter ofta fisk.=Wir essen oft Fisch.|Ibland cyklar jag till jobbet.=Manchmal fahre ich mit dem Rad zur Arbeit.|Vilket fint väder!=Was für ein schönes Wetter!|Idag blir det sol.=Heute gibt es Sonne.|Det blir regn imorgon.=Morgen gibt es Regen.|Det ligger snö på taket.=Auf dem Dach liegt Schnee.|Det är stark vind idag.=Heute ist starker Wind.",
+"A1: Wichtige Verben":"Jag vill vara hemma.=Ich will zu Hause sein.|Kan jag få ha den?=Darf ich ihn haben?|Vad ska vi göra?=Was sollen wir tun?|Jag måste gå nu.=Ich muss jetzt gehen.|Kan du komma hit?=Kannst du herkommen?|Vi ska åka tåg.=Wir werden mit dem Zug fahren.|Jag kan inte se dig.=Ich kann dich nicht sehen.|Kan du höra mig?=Kannst du mich hören?|Vad vill du säga?=Was willst du sagen?|Vi måste prata.=Wir müssen reden.|Får jag fråga något?=Darf ich etwas fragen?|Kan du svara på frågan?=Kannst du auf die Frage antworten?|Jag tycker om att läsa.=Ich lese gern.|Kan du skriva ditt namn?=Kannst du deinen Namen schreiben?|Vad vill du äta?=Was willst du essen?|Vill du dricka något?=Willst du etwas trinken?|Jag vill sova.=Ich will schlafen.|Jag brukar vakna klockan sex.=Ich wache meistens um sechs auf.|Jag vill bo vid havet.=Ich will am Meer wohnen.|Man kan leva gott här.=Man kann hier gut leben.|Jag ska arbeta imorgon.=Ich werde morgen arbeiten.|Barnen vill leka ute.=Die Kinder wollen draußen spielen.|Ska vi spela kort?=Wollen wir Karten spielen?|Jag ska köpa mjölk.=Ich werde Milch kaufen.|De vill sälja bilen.=Sie wollen das Auto verkaufen.|Kan jag betala med kort?=Kann ich mit Karte bezahlen?|Jag vill ge dig en present.=Ich will dir ein Geschenk geben.|Kan du ta väskan?=Kannst du die Tasche nehmen?|Kan jag få en kopp te?=Kann ich eine Tasse Tee bekommen?|Jag vill veta mer.=Ich will mehr wissen.|Jag vill lära känna dig.=Ich will dich kennenlernen.|Du måste tro på dig själv.=Du musst an dich glauben.|Jag måste tänka först.=Ich muss erst denken.|Jag skulle vilja boka ett bord.=Ich würde gern einen Tisch reservieren.|Jag vill kunna tala svenska.=Ich will Schwedisch sprechen können.|Jag måste sova nu.=Ich muss jetzt schlafen.|Vad ska barnet heta?=Wie soll das Kind heißen?|Vill du sitta här?=Willst du hier sitzen?|Vi måste stå på bussen.=Wir müssen im Bus stehen.|Jag vill ligga i soffan.=Ich will auf dem Sofa liegen.",
+"A1: Zahlen":"Det är noll grader ute.=Draußen sind es null Grad.|Rum ett är ledigt.=Zimmer eins ist frei.|Jag har två barn.=Ich habe zwei Kinder.|Vi är tre personer.=Wir sind drei Personen.|Bordet har fyra ben.=Der Tisch hat vier Beine.|Klockan är fem.=Es ist fünf Uhr.|Jag köper sex ägg.=Ich kaufe sechs Eier.|En vecka har sju dagar.=Eine Woche hat sieben Tage.|Jag jobbar åtta timmar.=Ich arbeite acht Stunden.|Affären öppnar klockan nio.=Der Laden öffnet um neun Uhr.|Jag övar tio ord om dagen.=Ich übe zehn Wörter am Tag.|Hon är elva år.=Sie ist elf Jahre alt.|Ett år har tolv månader.=Ein Jahr hat zwölf Monate.|Han är tretton år.=Er ist dreizehn Jahre alt.|Vi reser om fjorton dagar.=Wir verreisen in vierzehn Tagen.|Jag väntar femton minuter.=Ich warte fünfzehn Minuten.|Boken har sexton kapitel.=Das Buch hat sechzehn Kapitel.|Det är sjutton grader varmt.=Es sind siebzehn Grad.|Hon fyller arton år.=Sie wird achtzehn Jahre alt.|Det sitter nitton personer här.=Hier sitzen neunzehn Personen.|Det kostar tjugo kronor.=Das kostet zwanzig Kronen.|Han är trettio år.=Er ist dreißig Jahre alt.|Jag arbetar fyrtio timmar i veckan.=Ich arbeite vierzig Stunden in der Woche.|Glassen kostar femtio kronor.=Das Eis kostet fünfzig Kronen.|En timme har sextio minuter.=Eine Stunde hat sechzig Minuten.|Min mormor är sjuttio år.=Meine Oma ist siebzig Jahre alt.|Bilen kör åttio kilometer i timmen.=Das Auto fährt achtzig Kilometer pro Stunde.|Filmen är nittio minuter lång.=Der Film ist neunzig Minuten lang.|Boken har hundra sidor.=Das Buch hat hundert Seiten.|Resan kostar tusen kronor.=Die Reise kostet tausend Kronen.|Det är min första dag.=Das ist mein erster Tag.|Ta den andra gatan till höger.=Nimm die zweite Straße rechts.|Jag bor på tredje våningen.=Ich wohne im dritten Stock.|Jag äter en halv smörgås.=Ich esse ein halbes Brot.|Bussen går om en kvart.=Der Bus fährt in einer Viertelstunde.|Jag köper ett par skor.=Ich kaufe ein Paar Schuhe.|Hon har många vänner.=Sie hat viele Freunde.|Det är få bilar på vägen.=Es sind wenige Autos auf der Straße.|Alla är här.=Alle sind hier.|Ingen vet svaret.=Niemand weiß die Antwort.",
+"A1: Kleine Wörter":"Vad heter du?=Wie heißt du?|Vem är det?=Wer ist das?|Var är toaletten?=Wo ist die Toilette?|Vart ska du?=Wohin gehst du?|När kommer bussen?=Wann kommt der Bus?|Varför skrattar du?=Warum lachst du?|Hur mår du?=Wie geht es dir?|Vilken färg gillar du?=Welche Farbe magst du?|Jag vill ha kaffe och bulle.=Ich möchte Kaffee und eine Hefeschnecke.|Vill du ha te eller kaffe?=Möchtest du Tee oder Kaffee?|Jag är trött men glad.=Ich bin müde, aber froh.|Jag har en present för dig.=Ich habe ein Geschenk für dich.|Jag bor med min bror.=Ich wohne mit meinem Bruder.|Kaffe utan mjölk, tack.=Kaffee ohne Milch, bitte.|Jag bor i Sverige.=Ich wohne in Schweden.|Boken ligger på bordet.=Das Buch liegt auf dem Tisch.|Katten sover under bordet.=Die Katze schläft unter dem Tisch.|Lampan hänger över bordet.=Die Lampe hängt über dem Tisch.|Bilen står framför huset.=Das Auto steht vor dem Haus.|Trädgården ligger bakom huset.=Der Garten liegt hinter dem Haus.|Sitt bredvid mig!=Setz dich neben mich!|Banken ligger mellan två affärer.=Die Bank liegt zwischen zwei Läden.|Vi åker till Stockholm.=Wir fahren nach Stockholm.|Jag kommer från Tyskland.=Ich komme aus Deutschland.|Jag bor hos min syster.=Ich wohne bei meiner Schwester.|Ring mig om du har tid.=Ruf mich an, falls du Zeit hast.|Vi ses efter jobbet.=Wir sehen uns nach der Arbeit.|Tvätta händerna innan du äter.=Wasch dir die Hände, bevor du isst.|Jag bor här.=Ich wohne hier.|Skolan ligger där.=Die Schule liegt dort.|Det är mycket kallt.=Es ist sehr kalt.|Jag talar lite svenska.=Ich spreche ein bisschen Schwedisch.|Jag vill också följa med.=Ich will auch mitkommen.|Jag har bara tio kronor.=Ich habe nur zehn Kronen.|Är du redan klar?=Bist du schon fertig?|Han har ännu inte kommit.=Er ist noch nicht gekommen.|Kanske regnar det imorgon.=Vielleicht regnet es morgen.|Vi äter tillsammans.=Wir essen zusammen.|Kan du säga det igen?=Kannst du das wieder sagen?|Jag vet inte.=Ich weiß es nicht.",
+"A1: Höflich im Alltag":"Hej, vad heter du?=Hallo, wie heißt du?|Hej då, vi ses imorgon!=Tschüss, wir sehen uns morgen!|God morgon, har du sovit gott?=Guten Morgen, hast du gut geschlafen?|God kväll och välkomna!=Guten Abend und willkommen!|God natt, sov gott!=Gute Nacht, schlaf gut!|Ja tack, gärna.=Ja, danke, gern.|Tack så mycket för hjälpen!=Vielen Dank für die Hilfe!|Varsågod, här är kaffet.=Bitte schön, hier ist der Kaffee.|Förlåt, det var mitt fel.=Verzeihung, das war mein Fehler.|Ursäkta, var är stationen?=Entschuldigung, wo ist der Bahnhof?|Ja, det stämmer.=Ja, das stimmt.|Nej, jag har inte tid.=Nein, ich habe keine Zeit.|Kommer du inte? Jo, jag kommer!=Kommst du nicht? Doch, ich komme!|Grattis på födelsedagen!=Herzlichen Glückwunsch zum Geburtstag!|Välkommen till Sverige!=Willkommen in Schweden!|Lycka till på provet!=Viel Glück beim Test!|Skål för dig!=Prost, auf dich!|Ha det bra, vi hörs!=Mach's gut, wir hören uns!|Vi ses på lördag!=Bis Samstag!|Hej, trevligt att träffas!=Hallo, schön, dich kennenzulernen!|Ingen fara, jag kan vänta.=Kein Problem, ich kann warten.|Det gör inget, vi har tid.=Das macht nichts, wir haben Zeit.|Visst, det går bra.=Klar, das geht.|Jag hjälper dig gärna.=Ich helfe dir gern.|Tyvärr kan jag inte komma.=Leider kann ich nicht kommen.",
+"A1: Einkaufen und Geld":"Jag har inga pengar.=Ich habe kein Geld.|Det kostar bara en krona.=Das kostet nur eine Krone.|Det är ett bra pris.=Das ist ein guter Preis.|Vill du ha ett kvitto?=Möchtest du eine Quittung?|Har du ett kort?=Hast du eine Karte?|Vi tar inte kontanter.=Wir nehmen kein Bargeld.|Det finns en kassa där borta.=Dort drüben ist eine Kasse.|Det är en lång kö.=Da ist eine lange Schlange.|Jag behöver en påse.=Ich brauche eine Tüte.|Ta en korg vid ingången.=Nimm einen Korb am Eingang.|Affären har en stor rea.=Der Laden hat einen großen Ausverkauf.|Har ni en större storlek?=Haben Sie eine größere Größe?|Blå är en fin färg.=Blau ist eine schöne Farbe.|Jag ska hämta ett paket.=Ich werde ein Paket abholen.|Vi köper en flaska vin.=Wir kaufen eine Flasche Wein.|Jag öppnar en burk tomater.=Ich öffne eine Dose Tomaten.|Jag vill ha ett kilo potatis.=Ich möchte ein Kilo Kartoffeln.|Köp en liter mjölk.=Kauf einen Liter Milch.|Jag tar en bit tårta.=Ich nehme ein Stück Torte.|Det finns ett bageri på hörnet.=An der Ecke gibt es eine Bäckerei.|Vi träffas på ett kafé.=Wir treffen uns in einem Café.|Vi äter på en restaurang.=Wir essen in einem Restaurant.|Kan vi få en meny?=Können wir eine Speisekarte bekommen?|Kan vi få notan?=Können wir die Rechnung bekommen?|Vi lämnar lite dricks.=Wir geben etwas Trinkgeld.|Får vi beställa?=Dürfen wir bestellen?|Kan jag prova byxorna?=Kann ich die Hose anprobieren?|Jag vill byta tröjan.=Ich möchte den Pullover umtauschen.|Vad får det kosta?=Was darf es kosten?|Museet är gratis idag.=Das Museum ist heute kostenlos.",
+"A1: Freizeit":"Att måla är en rolig hobby.=Malen ist ein schönes Hobby.|Jag lyssnar på musik.=Ich höre Musik.|Hon sjunger en sång.=Sie singt ein Lied.|Vi ser en film ikväll.=Wir sehen heute Abend einen Film.|Det finns en bio i stan.=In der Stadt gibt es ein Kino.|Staden har en gammal teater.=Die Stadt hat ein altes Theater.|Vi besöker ett museum.=Wir besuchen ein Museum.|Vi har en fest på lördag.=Wir haben am Samstag eine Party.|Jag köper en present till mamma.=Ich kaufe ein Geschenk für Mama.|Vi firar en födelsedag.=Wir feiern einen Geburtstag.|Vi firar jul hemma.=Wir feiern Weihnachten zu Hause.|Barnen målar ägg till påsk.=Die Kinder bemalen zu Ostern Eier.|Vi dansar på midsommar.=An Mittsommer tanzen wir.|Han spelar fotboll varje vecka.=Er spielt jede Woche Fußball.|Hunden leker med en boll.=Der Hund spielt mit einem Ball.|Vi har ett bra lag.=Wir haben eine gute Mannschaft.|Barnen lär sig att simma.=Die Kinder lernen schwimmen.|Jag brukar springa i skogen.=Ich laufe meistens im Wald.|Jag brukar cykla till jobbet.=Ich fahre meistens mit dem Rad zur Arbeit.|Vill du dansa med mig?=Willst du mit mir tanzen?|Hon älskar att sjunga.=Sie liebt es zu singen.|Barnen vill måla.=Die Kinder wollen malen.|Vi ska baka bullar.=Wir werden Hefeschnecken backen.|Jag ska laga mat nu.=Ich werde jetzt kochen.|Vi brukar promenera i parken.=Wir spazieren oft im Park.|De vill resa till Italien.=Sie wollen nach Italien reisen.|Vi ska fiska i sjön.=Wir werden im See angeln.|Vi ska vandra i fjällen.=Wir werden im Gebirge wandern.|Jag tycker om att fotografera.=Ich fotografiere gern.|Jag ska träffa en vän.=Ich werde einen Freund treffen.",
+"A1: Alltagsdinge":"Jag glömde en sak.=Ich habe eine Sache vergessen.|Jag har hittat en plånbok.=Ich habe einen Geldbeutel gefunden.|Ta med ett paraply!=Nimm einen Regenschirm mit!|Jag behöver glasögon när jag läser.=Zum Lesen brauche ich eine Brille.|Hon bär en tung ryggsäck.=Sie trägt einen schweren Rucksack.|Har du en laddare?=Hast du ein Ladegerät?|Har du en kam?=Hast du einen Kamm?|Jag rengör skorna med en borste.=Ich reinige die Schuhe mit einer Bürste.|Jag behöver en ny tandborste.=Ich brauche eine neue Zahnbürste.|Vi har ingen tandkräm.=Wir haben keine Zahnpasta.|Tvätta händerna med tvål.=Wasch dir die Hände mit Seife.|Jag måste köpa schampo.=Ich muss Shampoo kaufen.|Jag klipper papper med en sax.=Ich schneide Papier mit einer Schere.|Jag behöver en tejp till paketet.=Ich brauche ein Klebeband für das Paket.|Det är ett starkt lim.=Das ist ein starker Klebstoff.|Lägg brevet i ett kuvert.=Leg den Brief in einen Umschlag.|Hon skriver i en anteckningsbok.=Sie schreibt in ein Notizbuch.|Det hänger en kalender i köket.=In der Küche hängt ein Kalender.|Klockan behöver ett nytt batteri.=Die Uhr braucht eine neue Batterie.|Jag behöver en längre sladd.=Ich brauche ein längeres Kabel.|Jag har tappat en hörlur.=Ich habe einen Kopfhörer verloren.|Han köper en ny kamera.=Er kauft eine neue Kamera.|Kan du ta ett foto?=Kannst du ein Foto machen?|Barnet får en leksak.=Das Kind bekommt ein Spielzeug.|Flickan leker med en docka.=Das Mädchen spielt mit einer Puppe.|Jag fryser, har du en filt?=Mir ist kalt, hast du eine Decke?|Fyll en hink med vatten.=Fülle einen Eimer mit Wasser.|Jag sopar golvet med en kvast.=Ich fege den Boden mit einem Besen.|Vi har köpt en dammsugare.=Wir haben einen Staubsauger gekauft.|Huset har en gemensam tvättmaskin.=Das Haus hat eine gemeinsame Waschmaschine.|Vi har ingen diskmaskin.=Wir haben keine Spülmaschine.|Koka ägget i en kastrull.=Koche das Ei in einem Kochtopf.|Fisken ligger i en stekpanna.=Der Fisch liegt in einer Bratpfanne.|Salladen ligger i en skål.=Der Salat ist in einer Schüssel.|Har du en flasköppnare?=Hast du einen Flaschenöffner?|Vi tänder ett ljus.=Wir zünden eine Kerze an.|Jag behöver en tändsticka.=Ich brauche ein Streichholz.|Blommorna står i en vas.=Die Blumen stehen in einer Vase.|Jag hänger upp en tavla.=Ich hänge ein Bild auf.|Rummet behöver en gardin.=Das Zimmer braucht einen Vorhang.",
+"A2: Stadt und Reisen":"Göteborg är en stor stad.=Göteborg ist eine große Stadt.|De bor i en liten by.=Sie wohnen in einem kleinen Dorf.|Det är en lugn gata.=Das ist eine ruhige Straße.|Staden har ett stort torg.=Die Stadt hat einen großen Platz.|Vi går över en bro.=Wir gehen über eine Brücke.|Byn har en vit kyrka.=Das Dorf hat eine weiße Kirche.|Det finns en skola i närheten.=In der Nähe gibt es eine Schule.|Hon arbetar på ett sjukhus.=Sie arbeitet in einem Krankenhaus.|Finns det ett apotek här?=Gibt es hier eine Apotheke?|Han äger en affär.=Er besitzt ein Geschäft.|Jag söker en bank.=Ich suche eine Bank.|Vi läser på ett bibliotek.=Wir lesen in einer Bibliothek.|Vi hyr en bil.=Wir mieten ein Auto.|Det kommer en buss om fem minuter.=In fünf Minuten kommt ein Bus.|Jag tar ett tidigt tåg.=Ich nehme einen frühen Zug.|Där kommer en spårvagn.=Da kommt eine Straßenbahn.|Vi tar tunnelbanan till centrum.=Wir nehmen die U-Bahn ins Zentrum.|Jag har en gammal cykel.=Ich habe ein altes Fahrrad.|Jag ser ett flygplan.=Ich sehe ein Flugzeug.|Staden har en liten flygplats.=Die Stadt hat einen kleinen Flughafen.|De har en båt.=Sie haben ein Boot.|Finns det en hållplats här?=Gibt es hier eine Haltestelle?|Tåget går från ett annat spår.=Der Zug fährt von einem anderen Gleis.|Jag vill köpa en biljett.=Ich möchte eine Fahrkarte kaufen.|Det var en lång resa.=Es war eine lange Reise.|Hon har en röd väska.=Sie hat eine rote Tasche.|Jag packar en resväska.=Ich packe einen Koffer.|Vi bor på ett hotell.=Wir wohnen in einem Hotel.|Har du en karta?=Hast du eine Karte?|Det är en smal väg.=Das ist ein schmaler Weg.|Stolen står i ett hörn.=Der Stuhl steht in einer Ecke.|Det finns en avgång klockan åtta.=Es gibt eine Abfahrt um acht Uhr.|Vi räknar med en sen ankomst.=Wir rechnen mit einer späten Ankunft.|Tåget har en försening.=Der Zug hat eine Verspätung.|Jag behöver en semester.=Ich brauche einen Urlaub.|Sverige är ett stort land.=Schweden ist ein großes Land.|Där går en gräns.=Dort verläuft eine Grenze.|Affären ligger nära stationen.=Der Laden liegt nah am Bahnhof.|Är det långt till havet?=Ist es weit bis zum Meer?|Nu är vi framme!=Jetzt sind wir angekommen!",
+"A2: Körper und Gesundheit":"En kropp behöver sömn.=Ein Körper braucht Schlaf.|Hunden har ett stort huvud.=Der Hund hat einen großen Kopf.|Hon har långt hår.=Sie hat langes Haar.|Barnet har ett runt ansikte.=Das Kind hat ein rundes Gesicht.|Jag har ont i ett öga.=Mir tut ein Auge weh.|Han hör bara på ett öra.=Er hört nur auf einem Ohr.|Han har en stor näsa.=Er hat eine große Nase.|En mun har många tänder.=Ein Mund hat viele Zähne.|Barnet har tappat en tand.=Das Kind hat einen Zahn verloren.|Katten har en rosa tunga.=Die Katze hat eine rosa Zunge.|Giraffen har en lång hals.=Die Giraffe hat einen langen Hals.|Jag har ont i en axel.=Mir tut eine Schulter weh.|Han har brutit en arm.=Er hat sich einen Arm gebrochen.|Ge mig en hand!=Gib mir eine Hand!|Jag skar mig i ett finger.=Ich habe mir in einen Finger geschnitten.|Hon har en stark rygg.=Sie hat einen starken Rücken.|Barnet har ont i magen.=Das Kind hat Bauchschmerzen.|Hunden har skadat ett ben.=Der Hund hat sich ein Bein verletzt.|Han har skadat ett knä.=Er hat sich ein Knie verletzt.|Hon står på en fot.=Sie steht auf einem Fuß.|Han har ett gott hjärta.=Er hat ein gutes Herz.|Barnet har mjuk hud.=Das Kind hat weiche Haut.|Han ger blod.=Er spendet Blut.|Nu är jag frisk igen.=Jetzt bin ich wieder gesund.|Jag är sjuk idag.=Ich bin heute krank.|Jag har ont i halsen.=Ich habe Halsschmerzen.|Barnet har feber.=Das Kind hat Fieber.|Han har hosta och feber.=Er hat Husten und Fieber.|Jag har snuva.=Ich habe Schnupfen.|Jag har fått en förkylning.=Ich habe eine Erkältung bekommen.|Hon har huvudvärk.=Sie hat Kopfschmerzen.|Jag tar en medicin varje dag.=Ich nehme jeden Tag ein Medikament.|Läkaren skriver ett recept.=Der Arzt schreibt ein Rezept.|Jag måste gå till en tandläkare.=Ich muss zu einem Zahnarzt gehen.|En sjuksköterska hjälper mig.=Eine Krankenpflegerin hilft mir.|Jag ringer till en vårdcentral.=Ich rufe in einem Ärztehaus an.|Han har ett sår på handen.=Er hat eine Wunde an der Hand.|Jag är trött efter jobbet.=Ich bin nach der Arbeit müde.|Du måste vila idag.=Du musst dich heute ausruhen.|Jag brukar träna på måndagar.=Ich trainiere meistens montags.",
+"A2: Arbeit und Schule":"Jag söker ett jobb.=Ich suche einen Job.|Det är ett svårt arbete.=Das ist eine schwierige Arbeit.|Hon sitter på ett kontor.=Sie sitzt in einem Büro.|Vi har ett möte klockan tio.=Wir haben um zehn Uhr eine Besprechung.|Hon har en bra lön.=Sie hat einen guten Lohn.|Snickare är ett fint yrke.=Tischler ist ein schöner Beruf.|Jag går en kurs i svenska.=Ich besuche einen Schwedischkurs.|Vi har en lektion till.=Wir haben noch eine Unterrichtsstunde.|Vi har en läxa till imorgon.=Wir haben eine Hausaufgabe für morgen.|Vi har ett prov på fredag.=Wir haben am Freitag einen Test.|Jag har en fråga.=Ich habe eine Frage.|Jag väntar på ett svar.=Ich warte auf eine Antwort.|Det är ett nytt ord för mig.=Das ist ein neues Wort für mich.|Skriv en mening på svenska.=Schreib einen Satz auf Schwedisch.|Svenska är ett vackert språk.=Schwedisch ist eine schöne Sprache.|Jag läser en bok.=Ich lese ein Buch.|Kan jag låna en penna?=Kann ich mir einen Stift leihen?|Jag behöver ett papper.=Ich brauche ein Papier.|Jag arbetar vid en dator.=Ich arbeite an einem Computer.|Datorn har en stor skärm.=Der Computer hat einen großen Bildschirm.|Jag köper ett nytt tangentbord.=Ich kaufe eine neue Tastatur.|Barnet vill ha en mobil.=Das Kind will ein Handy.|Jag skickar ett mejl.=Ich schicke eine E-Mail.|Hon skriver ett brev.=Sie schreibt einen Brief.|Han har ett eget företag.=Er hat eine eigene Firma.|Jag pratar med en kund.=Ich spreche mit einem Kunden.|Företaget har bara en anställd.=Die Firma hat nur eine Angestellte.|Nu tar vi en rast.=Jetzt machen wir eine Pause.|Jag är ledig imorgon.=Ich habe morgen frei.|Chefen är upptagen just nu.=Der Chef ist gerade beschäftigt.|Hon vill studera i Uppsala.=Sie will in Uppsala studieren.|Det är roligt att lära sig svenska.=Es macht Spaß, Schwedisch zu lernen.|Han ska undervisa i musik.=Er wird Musik unterrichten.|Jag kan förstå dig.=Ich kann dich verstehen.|Du får inte glömma nyckeln.=Du darfst den Schlüssel nicht vergessen.|Jag kan inte minnas hans namn.=Ich kann mich nicht an seinen Namen erinnern.|Barnet kan räkna till tio.=Das Kind kann bis zehn zählen.|Vi kan börja nu.=Wir können jetzt anfangen.|Han vill sluta röka.=Er will mit dem Rauchen aufhören.|Du måste öva varje dag.=Du musst jeden Tag üben.",
+"A2: Adjektive":"Hunden är stor.=Der Hund ist groß.|Katten är liten.=Die Katze ist klein.|Vägen är lång.=Der Weg ist lang.|Filmen är kort.=Der Film ist kurz.|Trappan är hög.=Die Treppe ist hoch.|Stolen är för låg.=Der Stuhl ist zu niedrig.|Floden är bred.=Der Fluss ist breit.|Gatan är smal.=Die Straße ist schmal.|Väskan är tung.=Die Tasche ist schwer.|Väskan är lätt.=Die Tasche ist leicht.|Min telefon är ny.=Mein Telefon ist neu.|Bilen är gammal.=Das Auto ist alt.|Hon är ung.=Sie ist jung.|Boken är bra.=Das Buch ist gut.|Filmen var dålig.=Der Film war schlecht.|Utsikten är vacker.=Die Aussicht ist schön.|Mattan är ful.=Der Teppich ist hässlich.|Soppan är varm.=Die Suppe ist warm.|Ölen är kall.=Das Bier ist kalt.|Bilen är snabb.=Das Auto ist schnell.|Bussen är långsam.=Der Bus ist langsam.|Klockan är dyr.=Die Uhr ist teuer.|Biljetten är billig.=Die Fahrkarte ist billig.|Jag är glad idag.=Ich bin heute froh.|Varför är du ledsen?=Warum bist du traurig?|Han är arg på mig.=Er ist wütend auf mich.|Barnet är lite rädd.=Das Kind ist ein bisschen ängstlich.|Min granne är snäll.=Mein Nachbar ist nett.|Läraren är rolig.=Der Lehrer ist lustig.|Boken är tråkig.=Das Buch ist langweilig.|Frågan är svår.=Die Frage ist schwierig.|Uppgiften är enkel.=Die Aufgabe ist einfach.|Din hjälp är viktig.=Deine Hilfe ist wichtig.|Skjortan är ren.=Das Hemd ist sauber.|Tröjan är smutsig.=Der Pullover ist schmutzig.|Flaskan är full.=Die Flasche ist voll.|Flaskan är tom.=Die Flasche ist leer.|Dörren är öppen.=Die Tür ist offen.|Affären är stängd.=Das Geschäft ist geschlossen.|Är du hungrig?=Bist du hungrig?",
+"A2: Natur, Kleidung, Farben":"Huset ligger vid en skog.=Das Haus liegt an einem Wald.|Vi badar i en sjö.=Wir baden in einem See.|Östersjön är ett hav.=Die Ostsee ist ein Meer.|Gotland är en ö.=Gotland ist eine Insel.|Vi går upp på ett berg.=Wir gehen auf einen Berg.|Det rinner en flod genom staden.=Durch die Stadt fließt ein Fluss.|Fågeln sitter i ett träd.=Der Vogel sitzt in einem Baum.|Hon får en blomma.=Sie bekommt eine Blume.|Kor äter gräs.=Kühe fressen Gras.|Jag hittade en vacker sten.=Ich habe einen schönen Stein gefunden.|Himlen är blå.=Der Himmel ist blau.|Jag ser en stjärna.=Ich sehe einen Stern.|Älgen är ett stort djur.=Der Elch ist ein großes Tier.|Vi har en snäll hund.=Wir haben einen lieben Hund.|Hon har en svart katt.=Sie hat eine schwarze Katze.|Hon rider på en häst.=Sie reitet auf einem Pferd.|En ko ger mjölk.=Eine Kuh gibt Milch.|En fågel sjunger.=Ein Vogel singt.|Vi såg en älg på vägen.=Wir haben auf der Straße einen Elch gesehen.|Det bor en björn i skogen.=Im Wald lebt ein Bär.|Ta på dig en jacka!=Zieh dir eine Jacke an!|Jag köper en varm tröja.=Ich kaufe einen warmen Pullover.|Han har en vit skjorta.=Er hat ein weißes Hemd.|Jag behöver nya byxor.=Ich brauche eine neue Hose.|Hon har en kort kjol.=Sie hat einen kurzen Rock.|Hon köper en klänning.=Sie kauft ein Kleid.|Jag hittar bara en sko.=Ich finde nur einen Schuh.|Det är hål i en strumpa.=In einer Socke ist ein Loch.|Det är kallt, ta en mössa.=Es ist kalt, nimm eine Mütze.|Barnet har tappat en vante.=Das Kind hat einen Fausthandschuh verloren.|Stugan är röd.=Die Hütte ist rot.|Himlen är blå idag.=Der Himmel ist heute blau.|Solen är gul.=Die Sonne ist gelb.|Skogen är grön.=Der Wald ist grün.|Katten är svart.=Die Katze ist schwarz.|Kyrkan är vit.=Die Kirche ist weiß.|Himlen är grå.=Der Himmel ist grau.|Björnen är brun.=Der Bär ist braun.|Blomman är rosa.=Die Blume ist rosa.|Tröjan är lila.=Der Pullover ist lila.",
+"A2: Mehr Verben":"Du kommer att behöva en jacka.=Du wirst eine Jacke brauchen.|Vi brukar äta klockan sex.=Wir essen gewöhnlich um sechs Uhr.|Du bör vila idag.=Du solltest dich heute ausruhen.|Jag ska försöka igen.=Ich werde es wieder versuchen.|Kan du hjälpa mig?=Kannst du mir helfen?|Kan du visa mig vägen?=Kannst du mir den Weg zeigen?|Jag måste leta efter nyckeln.=Ich muss den Schlüssel suchen.|Jag kan inte hitta mobilen.=Ich kann das Handy nicht finden.|Du får inte tappa biljetten.=Du darfst die Fahrkarte nicht verlieren.|Kan du vänta på mig?=Kannst du auf mich warten?|Kan du stänga dörren?=Kannst du die Tür schließen?|Kan du öppna fönstret?=Kannst du das Fenster öffnen?|Kan du tända ljuset?=Kannst du das Licht anmachen?|Glöm inte att släcka lampan!=Vergiss nicht, die Lampe auszumachen!|Jag måste städa köket.=Ich muss die Küche aufräumen.|Vem ska diska idag?=Wer wird heute abwaschen?|Jag ska tvätta kläderna.=Ich werde die Kleidung waschen.|Jag vill duscha först.=Ich will zuerst duschen.|Barnet kan klä på sig själv.=Das Kind kann sich selbst anziehen.|Vi ska flytta till Sverige.=Wir werden nach Schweden umziehen.|Vi vill hyra en stuga.=Wir wollen eine Hütte mieten.|Får jag låna din cykel?=Darf ich mir dein Fahrrad leihen?|Jag ska skicka ett paket.=Ich werde ein Paket schicken.|Jag ska hämta barnen.=Ich werde die Kinder abholen.|Jag måste lämna landet.=Ich muss das Land verlassen.|Bussen kan stanna här.=Der Bus kann hier anhalten.|Hon vill bli läkare.=Sie will Ärztin werden.|Vad kan hända?=Was kann geschehen?|Du får tycka vad du vill.=Du darfst meinen, was du willst.|Du kommer att gilla maten.=Du wirst das Essen mögen.|Det är lätt att älska Sverige.=Es ist leicht, Schweden zu lieben.|Man ska inte hata någon.=Man soll niemanden hassen.|Han får mig att skratta.=Er bringt mich zum Lachen.|Filmen fick mig att gråta.=Der Film brachte mich zum Weinen.|Barnet börjar le.=Das Kind fängt an zu lächeln.|Kan du berätta mer?=Kannst du mehr erzählen?|Jag vill lyssna på dig.=Ich will dir zuhören.|Du får bestämma.=Du darfst entscheiden.|Du kan välja en färg.=Du kannst eine Farbe wählen.|Jag kan inte lova något.=Ich kann nichts versprechen.",
+"A2: Gefühle und Charakter":"Det är en skön känsla.=Das ist ein schönes Gefühl.|Hon gråter av glädje.=Sie weint vor Freude.|De känner stor sorg.=Sie empfinden große Trauer.|Sången handlar om kärlek.=Das Lied handelt von Liebe.|Jag känner oro för honom.=Ich mache mir Sorgen um ihn.|Jag är nervös inför provet.=Ich bin vor dem Test nervös.|Sjön är lugn idag.=Der See ist heute ruhig.|Jag är nöjd med jobbet.=Ich bin mit der Arbeit zufrieden.|Han är besviken på laget.=Er ist von der Mannschaft enttäuscht.|Hon blev mycket förvånad.=Sie war sehr überrascht.|Jag är stolt över dig.=Ich bin stolz auf dich.|Pojken är lite blyg.=Der Junge ist etwas schüchtern.|Du är modig!=Du bist mutig!|Katten är lat.=Die Katze ist faul.|Hon är en flitig elev.=Sie ist eine fleißige Schülerin.|Min mormor är klok.=Meine Oma ist klug.|Det var en dum idé.=Das war eine dumme Idee.|Det var en trevlig kväll.=Es war ein netter Abend.|Mannen i kassan var otrevlig.=Der Mann an der Kasse war unfreundlich.|Var ärlig mot mig!=Sei ehrlich zu mir!|Hon är generös mot alla.=Sie ist zu allen großzügig.|Han är snål med pengar.=Er ist geizig mit Geld.|Var artig mot gästerna!=Sei höflich zu den Gästen!|Han är kär i henne.=Er ist in sie verliebt.|Är du sur på mig?=Bist du sauer auf mich?",
+"A2: Gesellschaft und Medien":"Jag köper en tidning.=Ich kaufe eine Zeitung.|Det är en god nyhet.=Das ist eine gute Nachricht.|Vi lyssnar på radio.=Wir hören Radio.|De köper en ny tv.=Sie kaufen einen neuen Fernseher.|Har ni internet här?=Habt ihr hier Internet?|Företaget har en ny hemsida.=Die Firma hat eine neue Webseite.|Välj ett säkert lösenord.=Wähle ein sicheres Passwort.|Jag övar med en app.=Ich übe mit einer App.|Landet får en ny regering.=Das Land bekommt eine neue Regierung.|Det är ett viktigt val.=Das ist eine wichtige Wahl.|Det finns en ny lag.=Es gibt ein neues Gesetz.|Vi måste ringa polisen.=Wir müssen die Polizei rufen.|Vi bor i en liten kommun.=Wir wohnen in einer kleinen Gemeinde.|Hon arbetar på en myndighet.=Sie arbeitet bei einer Behörde.|Du måste fylla i en blankett.=Du musst ein Formular ausfüllen.|Jag skickar in en ansökan.=Ich reiche einen Antrag ein.|Bilen behöver en försäkring.=Das Auto braucht eine Versicherung.|Alla betalar skatt.=Alle zahlen Steuern.|Paketet kommer med posten.=Das Paket kommt mit der Post.|Brevet behöver ett frimärke.=Der Brief braucht eine Briefmarke.|Jag har en ny adress.=Ich habe eine neue Adresse.|Du har fått ett nytt nummer.=Du hast eine neue Nummer bekommen.|Vi lever i ett modernt samhälle.=Wir leben in einer modernen Gesellschaft.|Vi måste tänka på vår miljö.=Wir müssen an unsere Umwelt denken.|Kan du gå ut med sopor?=Kannst du Müll rausbringen?",
+"A2: Mehr Essen":"Barnen äter för lite grönsaker.=Die Kinder essen zu wenig Gemüse.|Jag skär en röd paprika.=Ich schneide eine rote Paprika.|Vi äter kål på vintern.=Im Winter essen wir Kohl.|Jag kokar en blomkål.=Ich koche einen Blumenkohl.|Hon lagar soppa med spenat.=Sie kocht Suppe mit Spinat.|En ärta är liten och grön.=Eine Erbse ist klein und grün.|En böna växer snabbt.=Eine Bohne wächst schnell.|Jag hittade en svamp i skogen.=Ich habe im Wald einen Pilz gefunden.|Såsen smakar vitlök.=Die Soße schmeckt nach Knoblauch.|Jag behöver en citron till fisken.=Ich brauche eine Zitrone zum Fisch.|Han äter ett moget päron.=Er isst eine reife Birne.|Vill du smaka en vindruva?=Willst du eine Weintraube probieren?|Hon äter en söt persika.=Sie isst einen süßen Pfirsich.|Jag plockar ett plommon.=Ich pflücke eine Pflaume.|Det ligger ett körsbär på tårtan.=Auf der Torte liegt eine Kirsche.|Fågeln tar ett hallon.=Der Vogel nimmt eine Himbeere.|Ett blåbär är litet och blått.=Eine Blaubeere ist klein und blau.|Vi äter köttbullar med lingon.=Wir essen Fleischbällchen mit Preiselbeeren.|Ekorren äter en nöt.=Das Eichhörnchen frisst eine Nuss.|Vi behöver mjöl till brödet.=Wir brauchen Mehl für das Brot.|Stek löken i olja.=Brate die Zwiebel in Öl.|Jag tar vinäger på salladen.=Ich nehme Essig für den Salat.|Hon har honung i teet.=Sie nimmt Honig in den Tee.|Jag vill ha sylt på pannkakan.=Ich möchte Marmelade auf den Pfannkuchen.|Vi äter jordgubbar med grädde.=Wir essen Erdbeeren mit Sahne.|Jag äter fil till frukost.=Ich esse Dickmilch zum Frühstück.|Köttbullar är svensk husmanskost.=Fleischbällchen sind schwedische Hausmannskost.|Vi grillar lax.=Wir grillen Lachs.|Vi äter sill på midsommar.=An Mittsommer essen wir Hering.|Jag vill ha räkor på smörgåsen.=Ich möchte Garnelen auf dem Brot.|Jag tar med en smörgås.=Ich nehme ein belegtes Brot mit.|Barnen äter gröt på morgonen.=Die Kinder essen morgens Brei.|Jag tar en bulle till kaffet.=Ich nehme eine Hefeschnecke zum Kaffee.|Vi bakar en tårta.=Wir backen eine Torte.|Hon bakar en paj med äpplen.=Sie backt einen Kuchen mit Äpfeln.|Kanel är en krydda.=Zimt ist ein Gewürz.|Kakan är för söt.=Der Kuchen ist zu süß.|Man blir törstig av salt mat.=Von salzigem Essen wird man durstig.|Soppan är mycket god.=Die Suppe ist sehr lecker.|Nej tack, jag är mätt.=Nein danke, ich bin satt.",
+"A2: Unterkunft und Verkehr":"Hotellet har en liten reception.=Das Hotel hat eine kleine Rezeption.|Jag vill ha ett enkelrum.=Ich möchte ein Einzelzimmer.|Vi bokar ett dubbelrum.=Wir buchen ein Doppelzimmer.|Jag vill boka ett rum.=Ich möchte ein Zimmer buchen.|Jag har en bokning.=Ich habe eine Buchung.|Vi sover på ett vandrarhem.=Wir schlafen in einer Jugendherberge.|De har en stuga vid sjön.=Sie haben eine Hütte am See.|Vi sover i ett tält.=Wir schlafen in einem Zelt.|Det finns en camping vid stranden.=Am Strand gibt es einen Campingplatz.|Du behöver ett pass.=Du brauchst einen Reisepass.|Tullen öppnar väskan.=Der Zoll öffnet die Tasche.|Jag har mycket bagage.=Ich habe viel Gepäck.|Vi väntar på en perrong.=Wir warten auf einem Bahnsteig.|Finns det en tidtabell?=Gibt es einen Fahrplan?|Vi tar en färja till Gotland.=Wir nehmen eine Fähre nach Gotland.|Båten ligger i en hamn.=Das Boot liegt in einem Hafen.|Vi kör på en motorväg.=Wir fahren auf einer Autobahn.|Sväng vänster vid en korsning.=Bieg an einer Kreuzung links ab.|Bilen stannar vid ett trafikljus.=Das Auto hält an einer Ampel.|Vi letar efter en parkering.=Wir suchen einen Parkplatz.|Bilen behöver bensin.=Das Auto braucht Benzin.|Finns det en mack i närheten?=Gibt es in der Nähe eine Tankstelle?|Har du ett körkort?=Hast du einen Führerschein?|Det har hänt en olycka.=Es ist ein Unfall passiert.|Det är en lång kö på vägen.=Auf der Straße ist ein langer Stau.|Kan du köra bil?=Kannst du Auto fahren?|Du ska svänga till höger.=Du musst rechts abbiegen.|Vi måste byta tåg i Lund.=Wir müssen in Lund umsteigen.|Du kan stiga på här.=Du kannst hier einsteigen.|Jag ska stiga av vid nästa station.=Ich werde an der nächsten Station aussteigen.|Jag måste packa ikväll.=Ich muss heute Abend packen.|Vi ska besöka farmor.=Wir werden Oma besuchen.|Slottet är en känd sevärdhet.=Das Schloss ist eine bekannte Sehenswürdigkeit.|Rummet har en fin utsikt.=Das Zimmer hat eine schöne Aussicht.|Vi hittade en tom strand.=Wir haben einen leeren Strand gefunden.|Det är kallare i norr.=Im Norden ist es kälter.|Malmö ligger i söder.=Malmö liegt im Süden.|Solen går upp i öster.=Die Sonne geht im Osten auf.|Solen går ner i väster.=Die Sonne geht im Westen unter.|Hon arbetar utomlands.=Sie arbeitet im Ausland.",
+"A2: Weitere Verben":"Du kan sitta ner här.=Du kannst dich hier hinsetzen.|Kan du lägga boken på bordet?=Kannst du das Buch auf den Tisch legen?|Du kan ställa väskan där.=Du kannst die Tasche dort hinstellen.|Kan du sätta stolen här?=Kannst du den Stuhl hierher setzen?|Du kan hänga jackan i hallen.=Du kannst die Jacke in den Flur hängen.|Kan du bära väskan?=Kannst du die Tasche tragen?|Du måste dra i dörren.=Du musst an der Tür ziehen.|Du ska trycka på knappen.=Du musst auf den Knopf drücken.|Kan du kasta bollen?=Kannst du den Ball werfen?|Hunden kan fånga bollen.=Der Hund kann den Ball fangen.|Akta, du kan falla!=Vorsicht, du kannst fallen!|Jag kan inte lyfta lådan.=Ich kann die Kiste nicht heben.|Kan du hålla min väska?=Kannst du meine Tasche halten?|Kan du skära brödet?=Kannst du das Brot schneiden?|Jag ska koka vatten.=Ich werde Wasser kochen.|Jag ska steka fisken.=Ich werde den Fisch braten.|Du ska blanda mjöl och socker.=Du musst Mehl und Zucker mischen.|Kan du hälla upp kaffet?=Kannst du den Kaffee eingießen?|Det kommer att smaka gott.=Es wird gut schmecken.|Det börjar lukta mat.=Es fängt an, nach Essen zu riechen.|Du måste röra i grytan.=Du musst im Topf rühren.|Kan du laga cykeln?=Kannst du das Fahrrad reparieren?|De vill bygga ett hus.=Sie wollen ein Haus bauen.|Trädet kommer att växa.=Der Baum wird wachsen.|Blommorna kommer att dö utan vatten.=Die Blumen werden ohne Wasser sterben.|Barnet ska födas i maj.=Das Kind soll im Mai geboren werden.|De ska gifta sig i sommar.=Sie werden im Sommer heiraten.|De vill skilja sig.=Sie wollen sich scheiden lassen.|Torrt trä kan brinna snabbt.=Trockenes Holz kann schnell brennen.|Ta en jacka, annars kommer du att frysa.=Nimm eine Jacke, sonst wirst du frieren.|Man börjar svettas i solen.=In der Sonne fängt man an zu schwitzen.|Du måste andas lugnt.=Du musst ruhig atmen.|Peppar får mig att nysa.=Pfeffer bringt mich zum Niesen.|Du måste blunda nu!=Du musst jetzt die Augen schließen!|Barnen vill gunga.=Die Kinder wollen schaukeln.|Katten kan klättra i träd.=Die Katze kann auf Bäume klettern.|Barnen vill hoppa i vattnet.=Die Kinder wollen ins Wasser springen.|Får jag krama dig?=Darf ich dich umarmen?|Hon vill pussa barnet.=Sie will das Kind küssen.|Barnen brukar vinka till tåget.=Die Kinder winken oft dem Zug.",
+"A2: Zeit und Denken":"Förr bodde vi på landet.=Früher wohnten wir auf dem Land.|Vi ses snart!=Wir sehen uns bald!|Kom genast hit!=Komm sofort her!|Plötsligt började det regna.=Plötzlich fing es an zu regnen.|Äntligen är det fredag!=Endlich ist Freitag!|Först äter vi frukost.=Zuerst frühstücken wir.|Han kom sist.=Er kam zuletzt.|I förrgår var jag sjuk.=Vorgestern war ich krank.|Vi reser i övermorgon.=Wir reisen übermorgen.|Det var en lugn helg.=Es war ein ruhiges Wochenende.|Idag är det en vanlig vardag.=Heute ist ein normaler Werktag.|Huset är ett århundrade gammalt.=Das Haus ist ein Jahrhundert alt.|Barnen har en ljus framtid.=Die Kinder haben eine gute Zukunft.|Det är en bra idé!=Das ist eine gute Idee!|Jag hade en konstig dröm.=Ich hatte einen seltsamen Traum.|Vi har ett problem.=Wir haben ein Problem.|Vi hittar en lösning.=Wir finden eine Lösung.|Kan du ge ett exempel?=Kannst du ein Beispiel geben?|Det finns en orsak till det.=Dafür gibt es eine Ursache.|Jag har ett förslag.=Ich habe einen Vorschlag.|Alla får ha en åsikt.=Jeder darf eine Meinung haben.|Svaret är rätt.=Die Antwort ist richtig.|Svaret är fel.=Die Antwort ist falsch.|Är det sant?=Ist das wahr?|En annan lösning är möjlig.=Eine andere Lösung ist möglich.|Uppgiften är omöjlig.=Die Aufgabe ist unmöglich.|Är du säker?=Bist du sicher?|Vägen är farlig.=Die Straße ist gefährlich.|Det var en konstig film.=Das war ein seltsamer Film.|Det är en vanlig fråga.=Das ist eine gewöhnliche Frage.",
+"A2: Berufe":"En snickare bygger ett bord.=Ein Tischler baut einen Tisch.|En elektriker lagar lampan.=Ein Elektriker repariert die Lampe.|Vi måste ringa en rörmokare.=Wir müssen einen Klempner anrufen.|En målare målar huset.=Ein Maler streicht das Haus.|En mekaniker lagar bilen.=Ein Mechaniker repariert das Auto.|Han är kock på ett hotell.=Er ist Koch in einem Hotel.|En servitör kommer med menyn.=Ein Kellner kommt mit der Speisekarte.|En bagare börjar tidigt.=Ein Bäcker fängt früh an.|En frisör klipper håret.=Ein Friseur schneidet die Haare.|En säljare visar bilen.=Ein Verkäufer zeigt das Auto.|Bussen behöver en förare.=Der Bus braucht einen Fahrer.|Hennes bror är pilot.=Ihr Bruder ist Pilot.|En polis stoppar bilen.=Ein Polizist stoppt das Auto.|En brandman släcker elden.=Ein Feuerwehrmann löscht das Feuer.|En bonde har många djur.=Ein Bauer hat viele Tiere.|Min syster är ingenjör.=Meine Schwester ist Ingenieurin.|Jag behöver prata med en advokat.=Ich muss mit einem Anwalt sprechen.|En forskare söker svar.=Ein Forscher sucht Antworten.|Han är en känd författare.=Er ist ein bekannter Autor.|En konstnär målar en tavla.=Ein Künstler malt ein Bild.|En musiker spelar på torget.=Ein Musiker spielt auf dem Platz.|Hon är en bra skådespelare.=Sie ist eine gute Schauspielerin.|En journalist skriver om olyckan.=Ein Journalist schreibt über den Unfall.|Vi behöver en tolk på mötet.=Wir brauchen bei der Besprechung einen Dolmetscher.|En städare kommer på kvällen.=Abends kommt eine Reinigungskraft.|En trädgårdsmästare planterar blommor.=Ein Gärtner pflanzt Blumen.|Hunden måste till en veterinär.=Der Hund muss zu einem Tierarzt.|Min granne är pensionär.=Mein Nachbar ist Rentner.|Hon är student i Lund.=Sie ist Studentin in Lund.|Han är arbetslös just nu.=Er ist gerade arbeitslos.",
+"A2: Mehr Tiere und Natur":"Ett får äter gräs.=Ein Schaf frisst Gras.|En gris äter nästan allt.=Ein Schwein frisst fast alles.|Bonden har en get.=Der Bauer hat eine Ziege.|En höna lägger ägg.=Ein Huhn legt Eier.|En anka simmar i sjön.=Eine Ente schwimmt im See.|En gås kan flyga långt.=Eine Gans kann weit fliegen.|Barnen vill ha en kanin.=Die Kinder wollen ein Kaninchen.|Katten jagar en mus.=Die Katze jagt eine Maus.|Jag såg en råtta i källaren.=Ich habe im Keller eine Ratte gesehen.|En räv springer över vägen.=Ein Fuchs läuft über die Straße.|En varg lever i skogen.=Ein Wolf lebt im Wald.|En ren äter lavar.=Ein Rentier frisst Flechten.|Ett rådjur står på ängen.=Ein Reh steht auf der Wiese.|En ekorre klättrar i trädet.=Ein Eichhörnchen klettert auf den Baum.|Det bor en igelkott i trädgården.=Im Garten wohnt ein Igel.|En groda sitter vid vattnet.=Ein Frosch sitzt am Wasser.|En orm ligger i solen.=Eine Schlange liegt in der Sonne.|Det sitter en spindel i hörnet.=In der Ecke sitzt eine Spinne.|En mygga har bitit mig.=Eine Mücke hat mich gestochen.|Det är en fluga i soppan.=In der Suppe ist eine Fliege.|Ett bi flyger till blomman.=Eine Biene fliegt zur Blume.|En fjäril sitter på blomman.=Ein Schmetterling sitzt auf der Blume.|En myra är stark.=Eine Ameise ist stark.|Vi såg en val i havet.=Wir haben im Meer einen Wal gesehen.|En säl ligger på stenen.=Eine Robbe liegt auf dem Stein.|Hästarna står på en äng.=Die Pferde stehen auf einer Wiese.|Bonden arbetar på en åker.=Der Bauer arbeitet auf einem Acker.|Huset står på en kulle.=Das Haus steht auf einem Hügel.|Byn ligger i en dal.=Das Dorf liegt in einem Tal.|Sverige har en lång kust.=Schweden hat eine lange Küste.|Det kommer en stor våg.=Es kommt eine große Welle.|Det är is på sjön.=Auf dem See ist Eis.|Det är tät dimma idag.=Heute ist dichter Nebel.|Jag ser ett moln på himlen.=Ich sehe eine Wolke am Himmel.|Det blir åska ikväll.=Heute Abend gibt es Gewitter.|Jag såg en blixt.=Ich habe einen Blitz gesehen.|Titta, en regnbåge!=Schau, ein Regenbogen!|Jag behöver frisk luft.=Ich brauche frische Luft.|Blommorna behöver ny jord.=Die Blumen brauchen neue Erde.|Vi gör upp eld.=Wir machen Feuer.",
+"A2: Formen, Material, Maße":"Bordet är av trä.=Der Tisch ist aus Holz.|Dörren är av metall.=Die Tür ist aus Metall.|Flaskan är av plast.=Die Flasche ist aus Plastik.|Hon köper tyg till en kjol.=Sie kauft Stoff für einen Rock.|Väskan är av läder.=Die Tasche ist aus Leder.|Tröjan är av ull.=Der Pullover ist aus Wolle.|Skjortan är av bomull.=Das Hemd ist aus Baumwolle.|Ringen är av guld.=Der Ring ist aus Gold.|Skeden är av silver.=Der Löffel ist aus Silber.|Grinden är av järn.=Das Gartentor ist aus Eisen.|Mattan är rund.=Der Teppich ist rund.|Rutan är fyrkantig.=Die Scheibe ist viereckig.|Vägen är rak.=Die Straße ist gerade.|Tavlan hänger sned.=Das Bild hängt schief.|Boken är tjock.=Das Buch ist dick.|Jackan är för tunn.=Die Jacke ist zu dünn.|Sängen är för hård.=Das Bett ist zu hart.|Kudden är mjuk.=Das Kissen ist weich.|Hunden är våt.=Der Hund ist nass.|Handduken är torr.=Das Handtuch ist trocken.|Sjön är djup.=Der See ist tief.|Sjön är grund här.=Der See ist hier flach.|Kniven är vass.=Das Messer ist scharf.|Saxen är slö.=Die Schere ist stumpf.|Natten är mörk.=Die Nacht ist dunkel.|Jag vill ha en ljus färg.=Ich möchte eine helle Farbe.|Han är stark.=Er ist stark.|Jag är svag efter sjukdomen.=Ich bin nach der Krankheit schwach.|Prata tyst, barnet sover.=Sprich leise, das Kind schläft.|Musiken är för högljudd.=Die Musik ist zu laut.|Bordet är en meter brett.=Der Tisch ist einen Meter breit.|Det fattas en centimeter.=Es fehlt ein Zentimeter.|Det är en kilometer till stationen.=Es ist ein Kilometer bis zum Bahnhof.|Ett gram är väldigt lite.=Ein Gramm ist sehr wenig.|Du får en hälft och jag en.=Du bekommst eine Hälfte und ich eine.|Det är bara en del av problemet.=Das ist nur ein Teil des Problems.|Vill du ha hela?=Willst du das Ganze?|Stolarna står i en rad.=Die Stühle stehen in einer Reihe.|Kakan har en rund form.=Der Kuchen hat eine runde Form.|Paketet har en vikt på två kilo.=Das Paket hat ein Gewicht von zwei Kilo.",
+"A2: Orte und Richtungen":"Det här är en fin plats.=Das hier ist ein schöner Ort.|Varje cirkel har en mitt.=Jeder Kreis hat eine Mitte.|Bordet har en vass kant.=Der Tisch hat einen scharfen Rand.|Jag har läst en sida.=Ich habe eine Seite gelesen.|Vi går upp på berget.=Wir gehen auf den Berg hinauf.|Kom ner från trädet!=Komm vom Baum herunter!|Kom in!=Komm herein!|Vi går ut nu.=Wir gehen jetzt hinaus.|Jag vill gå hem.=Ich will nach Hause gehen.|Är du hemma ikväll?=Bist du heute Abend zu Hause?|Min plånbok är borta.=Mein Geldbeutel ist weg.|Snart är vi framme vid hotellet.=Bald sind wir am Hotel angekommen.|Det är varmt inne.=Drinnen ist es warm.|Barnen leker ute.=Die Kinder spielen draußen.|Sovrummet ligger där uppe.=Das Schlafzimmer liegt dort oben.|Köket ligger där nere.=Die Küche liegt dort unten.|Det ligger snö överallt.=Überall liegt Schnee.|Jag hittar ingenstans att sitta.=Ich finde nirgends einen Platz zum Sitzen.|Nyckeln måste ligga någonstans.=Der Schlüssel muss irgendwo liegen.|Vi går genom parken.=Wir gehen durch den Park.|Vi promenerar längs stranden.=Wir spazieren am Strand entlang.|Vi går runt sjön.=Wir gehen um den See herum.|Tåget kör mot Malmö.=Der Zug fährt in Richtung Malmö.|Bussen körde förbi.=Der Bus fuhr vorbei.|Banken ligger mittemot kyrkan.=Die Bank liegt gegenüber der Kirche.|Huset har bara en ingång.=Das Haus hat nur einen Eingang.|Finns det en utgång här?=Gibt es hier einen Ausgang?|Huset har en hiss.=Das Haus hat einen Aufzug.|Vi bor en våning upp.=Wir wohnen ein Stockwerk höher.|Huset har en källare.=Das Haus hat einen Keller.|Det finns en vind på huset.=Das Haus hat einen Dachboden.|Bilen står i ett garage.=Das Auto steht in einer Garage.|Han bygger ett staket.=Er baut einen Zaun.|Barnen leker på en gård.=Die Kinder spielen auf einem Hof.|Vi vilar i en park.=Wir ruhen uns in einem Park aus.|Det finns en lekplats i parken.=Im Park gibt es einen Spielplatz.|Staden har en ny simhall.=Die Stadt hat ein neues Schwimmbad.|Skolan har en idrottsplats.=Die Schule hat einen Sportplatz.|Han arbetar i en fabrik.=Er arbeitet in einer Fabrik.|Kungen bor i ett slott.=Der König wohnt in einem Schloss.|Det står en staty på torget.=Auf dem Platz steht eine Statue.|Det finns en fontän i parken.=Im Park gibt es einen Brunnen.|Kyrkan har ett högt torn.=Die Kirche hat einen hohen Turm.|Runt staden går en gammal mur.=Um die Stadt verläuft eine alte Mauer.|Staketet har en grind.=Der Zaun hat ein Gartentor.|Vi följer en stig i skogen.=Wir folgen einem Pfad im Wald.|Barnen åker pulka i en backe.=Die Kinder rodeln an einem Hang.",
+"Holz: Handwerkzeuge":"Jag slår i spiken med en hammare.=Ich schlage den Nagel mit einem Hammer ein.|Slå på stämjärnet med en klubba.=Schlag mit einem Holzhammer auf den Stechbeitel.|Jag kapar brädan med en såg.=Ich säge das Brett mit einer Säge ab.|En fogsvans passar till grova bräder.=Ein Fuchsschwanz eignet sich für grobe Bretter.|En ryggsåg ger ett rakt snitt.=Eine Rückensäge macht einen geraden Schnitt.|Barnen sågar figurer med en lövsåg.=Die Kinder sägen Figuren mit einer Laubsäge.|Jag jämnar till kanten med en hyvel.=Ich glätte die Kante mit einem Hobel.|Verkstaden har en gammal hyvelbänk.=Die Werkstatt hat eine alte Hobelbank.|Han hugger ut hålet med ett stämjärn.=Er stemmt das Loch mit einem Stechbeitel aus.|Till skålen behöver du ett skölpjärn.=Für die Schale brauchst du ein Hohleisen.|Hon täljer en sked med en täljkniv.=Sie schnitzt mit einem Schnitzmesser einen Löffel.|Han klyver ved med en yxa.=Er spaltet Brennholz mit einer Axt.|Jag rundar kanten med en rasp.=Ich runde die Kante mit einer Raspel ab.|Använd en fil till metallen.=Nimm für das Metall eine Feile.|Med en sickel blir ytan slät.=Mit einer Ziehklinge wird die Oberfläche glatt.|Kan du ge mig en skruvmejsel?=Kannst du mir einen Schraubendreher geben?|Du behöver en insexnyckel till skruven.=Für die Schraube brauchst du einen Inbusschlüssel.|Håll fast muttern med en tång.=Halte die Mutter mit einer Zange fest.|Dra ut spiken med en hovtång.=Zieh den Nagel mit einer Kneifzange heraus.|Spänn ihop delarna med en tving.=Spann die Teile mit einer Zwinge zusammen.|Biten sitter i ett skruvstäd.=Das Stück sitzt in einem Schraubstock.|Han bänder loss brädan med en kofot.=Er hebelt das Brett mit einem Brecheisen los.|Vässa kniven med ett bryne.=Schärfe das Messer mit einem Wetzstein.",
+"Holz: Messen und Anzeichnen":"Du måste mäta två gånger.=Du musst zweimal messen.|Du ska märka ut hålen först.=Du musst zuerst die Löcher anzeichnen.|Jag behöver ett exakt mått.=Ich brauche ein genaues Maß.|Mät rummet med ett måttband.=Miss das Zimmer mit einem Maßband.|Han har alltid en tumstock i fickan.=Er hat immer einen Zollstock in der Tasche.|Kontrollera hyllan med ett vattenpass.=Prüfe das Regal mit einer Wasserwaage.|Hörnet har en vinkel på nittio grader.=Die Ecke hat einen Winkel von neunzig Grad.|Rita linjen med en vinkelhake.=Zeichne die Linie mit einem Anschlagwinkel.|Med en smygvinkel mäter man sneda vinklar.=Mit einer Schmiege misst man schräge Winkel.|Mät tjockleken med ett skjutmått.=Miss die Dicke mit einem Messschieber.|Med ett strykmått drar man parallella linjer.=Mit einem Streichmaß zieht man parallele Linien.|Dra strecket längs en linjal.=Zieh den Strich an einem Lineal entlang.|Jag ritar cirkeln med en passare.=Ich zeichne den Kreis mit einem Zirkel.|Jag markerar med en snickarpenna.=Ich markiere mit einem Zimmermannsbleistift.|Vi bygger efter en ritning.=Wir bauen nach einer Zeichnung.|Gör en mall av papp först.=Mach zuerst eine Schablone aus Pappe.|Brädans längd är två meter.=Die Länge des Brettes ist zwei Meter.|Mät dörrens bredd.=Miss die Breite der Tür.|Bordets höjd är 75 centimeter.=Die Höhe des Tisches ist 75 Zentimeter.|Skivans tjocklek är 18 millimeter.=Die Dicke der Platte ist 18 Millimeter.",
+"Holz: Maschinen":"Stäng av en maskin innan du rengör den.=Schalte eine Maschine aus, bevor du sie reinigst.|Jag borrar hålet med en borrmaskin.=Ich bohre das Loch mit einer Bohrmaschine.|Du behöver ett borr på åtta millimeter.=Du brauchst einen Bohrer mit acht Millimetern.|Med en skruvdragare går det snabbt.=Mit einem Akkuschrauber geht es schnell.|Han sågar skivan med en cirkelsåg.=Er sägt die Platte mit einer Kreissäge.|Verkstaden har köpt en bordssåg.=Die Werkstatt hat eine Tischkreissäge gekauft.|Stora skivor sågar vi i en justersåg.=Große Platten sägen wir auf einer Formatkreissäge.|Listerna kapar jag med en kapsåg.=Die Leisten säge ich mit einer Kappsäge ab.|Med en sticksåg kan man såga kurvor.=Mit einer Stichsäge kann man Kurven sägen.|En bandsåg klarar tjockt virke.=Eine Bandsäge schafft dickes Schnittholz.|En tigersåg är bra vid rivning.=Eine Säbelsäge ist gut für den Abriss.|Han fäller trädet med en motorsåg.=Er fällt den Baum mit einer Motorsäge.|Sågen behöver ett nytt sågblad.=Die Säge braucht ein neues Sägeblatt.|En rikthyvel gör brädan rak.=Ein Abrichthobel macht das Brett gerade.|En planhyvel ger jämn tjocklek.=Ein Dickenhobel gibt eine gleichmäßige Dicke.|Spåret gör jag med en handöverfräs.=Die Nut mache ich mit einer Oberfräse.|Använd en slipmaskin till bordsskivan.=Nimm für die Tischplatte eine Schleifmaschine.|En excenterslip ger en fin yta.=Ein Exzenterschleifer gibt eine feine Oberfläche.|En bandslip tar bort mycket trä.=Ein Bandschleifer trägt viel Holz ab.|Hon gör skålar i en svarv.=Sie macht Schalen auf einer Drechselbank.|Maskinen är kopplad till en spånsug.=Die Maschine ist an eine Späneabsaugung angeschlossen.",
+"Holz: Holzarten":"Ek och björk är lövträ.=Eiche und Birke sind Laubholz.|Gran och tall är barrträ.=Fichte und Kiefer sind Nadelholz.|Golvet är av tall.=Der Boden ist aus Kiefer.|Bordet är av massiv furu.=Der Tisch ist aus massivem Kiefernholz.|Taket är byggt av gran.=Das Dach ist aus Fichte gebaut.|Lärk klarar väder och vind.=Lärche hält Wind und Wetter stand.|Det växer en en vid stugan.=An der Hütte wächst ein Wacholder.|Skeden är av björk.=Der Löffel ist aus Birke.|Ek är ett hårt träslag.=Eiche ist eine harte Holzart.|Hyvelbänken är av bok.=Die Hobelbank ist aus Buche.|Skaftet är av ask.=Der Stiel ist aus Esche.|Lönn är ljust och hårt.=Ahorn ist hell und hart.|Möbeln är av al.=Das Möbelstück ist aus Erle.|Bastun har bänkar av asp.=Die Sauna hat Bänke aus Espe.|Lind är lätt att snida i.=Linde lässt sich leicht schnitzen.|Alm har en vacker ådring.=Ulme hat eine schöne Maserung.|Skåpet är av valnöt.=Der Schrank ist aus Nussbaum.|Körsbärsträ blir mörkare med tiden.=Kirschholz wird mit der Zeit dunkler.|Trädgårdsbordet är av teak.=Der Gartentisch ist aus Teak.|Den gamla båten är av mahogny.=Das alte Boot ist aus Mahagoni.",
+"Holz: Holz und Werkstoffe":"Vi köper virke till altanen.=Wir kaufen Holz für die Terrasse.|Bordet är av massivträ.=Der Tisch ist aus Massivholz.|De sågar en stock till plankor.=Sie sägen einen Baumstamm zu Bohlen.|Jag behöver en bräda till hyllan.=Ich brauche ein Brett für das Regal.|En planka är tjockare än en bräda.=Eine Bohle ist dicker als ein Brett.|Skruva fast skivan i en regel.=Schraub die Platte an einem Kantholz fest.|Vi sätter en list längs golvet.=Wir bringen am Boden eine Leiste an.|Lådan är gjord av plywood.=Die Kiste ist aus Sperrholz.|Hyllan är gjord av en spånskiva.=Das Regal ist aus einer Spanplatte.|Jag målar en MDF-skiva.=Ich streiche eine MDF-Platte.|Balken är av limträ.=Der Balken ist aus Brettschichtholz.|Dörren har faner av ek.=Die Tür hat ein Furnier aus Eiche.|Björken har vit bark.=Die Birke hat weiße Rinde.|Det sitter en kvist i brädan.=In dem Brett ist ein Ast.|Varje år får trädet en årsring.=Jedes Jahr bekommt der Baum einen Jahresring.|Träet har en vacker ådring.=Das Holz hat eine schöne Maserung.|Hyvla i träets fiberriktning.=Hobele in Faserrichtung des Holzes.|Kärnved håller längre utomhus.=Kernholz hält draußen länger.|Splintved är ljusare än kärnved.=Splintholz ist heller als Kernholz.|Ändträ suger upp mycket färg.=Hirnholz saugt viel Farbe auf.|Det är en spricka i brädan.=In dem Brett ist ein Riss.|Trä rör sig av fukt.=Holz arbeitet durch Feuchtigkeit.|Golvet är fullt av spån.=Der Boden ist voller Späne.|Sopa ihop allt sågspån.=Feg das ganze Sägemehl zusammen.|Jag har fått en sticka i fingret.=Ich habe einen Splitter im Finger.",
+"Holz: Verbindungen und Beschläge":"Slå i en spik här.=Schlag hier einen Nagel ein.|Det fattas en skruv.=Es fehlt eine Schraube.|Skruven behöver en mutter.=Die Schraube braucht eine Mutter.|Lägg en bricka under muttern.=Leg eine Unterlegscheibe unter die Mutter.|I betongväggen behövs en plugg.=In der Betonwand braucht man einen Dübel.|Delarna hålls ihop av en träplugg.=Die Teile werden von einem Holzdübel zusammengehalten.|Stryk trälim på båda ytorna.=Streich Holzleim auf beide Flächen.|Borra ett hål i mitten.=Bohr ein Loch in die Mitte.|Det finns en fog mellan bräderna.=Zwischen den Brettern ist eine Fuge.|Benet har en tapp längst upp.=Das Bein hat ganz oben einen Zapfen.|Tappen passar i ett tapphål.=Der Zapfen passt in ein Zapfenloch.|Lådan har fogar med laxstjärt.=Die Schublade hat Verbindungen mit Schwalbenschwanz.|Ramens hörn har en gering.=Die Ecken des Rahmens haben eine Gehrung.|Fräs en not i kanten.=Fräs eine Nut in die Kante.|Golvbräderna har not och spont.=Die Bodendielen haben Nut und Feder.|Glaset ligger i en fals.=Das Glas liegt in einem Falz.|Slå in en kil under dörren.=Schlag einen Keil unter die Tür.|Skåpet har ett beslag av mässing.=Der Schrank hat einen Beschlag aus Messing.|Dörren har ett trasigt gångjärn.=Die Tür hat ein kaputtes Scharnier.|Fäst hyllan med ett vinkeljärn.=Befestige das Regal mit einem Winkeleisen.|Lådan behöver ett handtag.=Die Schublade braucht einen Griff.|Dörren har ett nytt lås.=Die Tür hat ein neues Schloss.",
+"Holz: Tätigkeiten":"Vi ska såga brädorna.=Wir werden die Bretter sägen.|Du kan kapa listen här.=Du kannst die Leiste hier ablängen.|Jag ska klyva veden.=Ich werde das Brennholz spalten.|Du måste hyvla brädan slät.=Du musst das Brett glatt hobeln.|Vi måste borra fyra hål.=Wir müssen vier Löcher bohren.|Jag ska fräsa ett spår.=Ich werde eine Nut fräsen.|Hon lär sig att svarva skålar.=Sie lernt, Schalen zu drechseln.|Han brukar tälja skedar.=Er schnitzt oft Löffel.|Du kan fila kanten lite.=Du kannst die Kante etwas feilen.|Vi måste slipa golvet.=Wir müssen den Boden schleifen.|Jag ska putsa ytan före lackningen.=Ich werde die Fläche vor dem Lackieren fein schleifen.|Du måste vässa stämjärnet.=Du musst den Stechbeitel schärfen.|Vi ska skruva ihop skåpet.=Wir werden den Schrank zusammenschrauben.|Jag ska spika fast listen.=Ich werde die Leiste festnageln.|Vi ska limma ihop delarna.=Wir werden die Teile zusammenleimen.|Du måste spänna fast biten.=Du musst das Stück einspannen.|Nu ska vi foga ihop delarna.=Jetzt werden wir die Teile zusammenfügen.|Vi ska montera köket imorgon.=Wir werden morgen die Küche montieren.|Man kan böja trä med ånga.=Man kann Holz mit Dampf biegen.|Limmet måste torka.=Der Leim muss trocknen.|Jag vill betsa bordet mörkt.=Ich will den Tisch dunkel beizen.|Vi ska lacka golvet två gånger.=Wir werden den Boden zweimal lackieren.|Du ska olja in skärbrädan.=Du musst das Schneidebrett einölen.|Man kan vaxa en gammal möbel.=Man kann ein altes Möbelstück wachsen.|De vill renovera huset.=Sie wollen das Haus renovieren.",
+"Holz: Oberfläche":"Använd fint sandpapper till sist.=Nimm zum Schluss feines Schleifpapier.|Vilken kornstorlek behöver jag?=Welche Körnung brauche ich?|Golvet behöver ny lack.=Der Boden braucht neuen Lack.|Vi provar en mörk bets.=Wir probieren eine dunkle Beize.|Linolja skyddar träet.=Leinöl schützt das Holz.|Stryk på vax med en trasa.=Trag Wachs mit einem Lappen auf.|Trägolv kan man tvätta med såpa.=Holzböden kann man mit Schmierseife waschen.|Måla med grundfärg först.=Streich zuerst mit Grundierung.|Fyll hålet med spackel.=Füll das Loch mit Spachtelmasse.|Jag målar listen med en pensel.=Ich streiche die Leiste mit einem Pinsel.|Väggen målar vi med en roller.=Die Wand streichen wir mit einer Farbrolle.|Ytan är slät.=Die Oberfläche ist glatt.|Brädan är fortfarande sträv.=Das Brett ist noch rau.|Väggen är ojämn.=Die Wand ist uneben.",
+"Holz: Werkstatt und Arbeitsschutz":"Vi arbetar i en verkstad.=Wir arbeiten in einer Werkstatt.|Han driver ett snickeri.=Er betreibt eine Tischlerei.|En möbelsnickare gör stolar.=Ein Möbeltischler macht Stühle.|En timmerman bygger taket.=Ein Zimmermann baut das Dach.|Snickeriet söker en lärling.=Die Tischlerei sucht einen Lehrling.|Efter provet är hon gesäll.=Nach der Prüfung ist sie Gesellin.|En mästare visar hur man gör.=Ein Meister zeigt, wie man es macht.|Det är mycket damm i luften.=In der Luft ist viel Staub.|Använd skyddsglasögon när du sågar.=Trag beim Sägen eine Schutzbrille.|Vid maskinen behövs hörselskydd.=An der Maschine braucht man Gehörschutz.|Använd andningsskydd när du slipar.=Trag beim Schleifen Atemschutz.|Jag har arbetshandskar när jag bär virke.=Ich trage Arbeitshandschuhe, wenn ich Holz trage.|Alla måste ha skyddsskor.=Alle müssen Sicherheitsschuhe tragen."};
+const SENT=new Map();
+for(const k in V)V[k].split(";").forEach((w,i)=>SENT.set(w,S[k].split("|")[i].split("=")));
+let voc=new Set(),vc,vstate="",vde=false;
+try{voc=new Set(JSON.parse(localStorage.getItem("sv-voc"))||[])}catch(e){}
+const words=()=>V[$("vt").value].split(";").map(x=>x.split("="));
+function vdraw(){
+  const [sv,de]=vc,all=words();
+  const c=$("vcard"),pair=SENT.get(sv+"="+de);c.textContent="";
+  const line=(cls,text,lang)=>{const n=el("span",text,c);n.className=cls;n.lang=lang};
+  line("vw",vde?de:sv,vde?"de":"sv");
+  line("vs",pair[vde?1:0],vde?"de":"sv");
+  if(vstate)line("vt2",pair[vde?0:1],vde?"sv":"de");
+  $("vlab").textContent=vde?"Schwedische Übersetzung":"Deutsche Übersetzung";
+  if(!vstate)$("vin").value="";
+  $("vin").readOnly=!!vstate;$("vin").lang=vde?"sv":"de";
+  $("vring").hidden=!vde||!!vstate;
+  $("vmsg").textContent=vstate?`${vstate==="ok"?"Richtig!":"Falsch."} ${sv} = ${de}`:"";
+  $("vgo").textContent=vstate?"Weiter":"Prüfen";
+  $("vno").hidden=!!vstate;
+  $("vok").hidden=!(vstate==="no"&&$("vin").value.trim());
+  $("vsay").disabled=vde&&!vstate;
+  $("vstat").textContent=`${all.filter(w=>voc.has(w[0])).length} von ${all.length} Wörtern sitzen.`;
+}
+function vnext(){
+  const all=words(),left=all.filter(w=>!voc.has(w[0]));
+  let pool=left.length?left:all;
+  if(vc&&pool.length>1)pool=pool.filter(w=>w[0]!==vc[0]);
+  vc=pool[Math.random()*pool.length|0];vstate="";vdraw();
+}
+for(const k in V)el("option",k,$("vt"));
+$("vt").onchange=vnext;
+let cnt={good:0,bad:0};
+try{cnt=JSON.parse(localStorage.getItem("sv-count"))||cnt}catch(e){}
+function vcount(){
+  $("vgood").textContent="Richtig: "+cnt.good;$("vbad").textContent="Falsch: "+cnt.bad;
+  $("vzero").disabled=!cnt.good&&!cnt.bad;
+  try{localStorage.setItem("sv-count",JSON.stringify(cnt))}catch(e){}
+}
+$("vzero").onclick=()=>{cnt={good:0,bad:0};vcount()};
+vcount();
+function vgrade(ok){
+  if(vstate==="no"&&ok&&cnt.bad)cnt.bad--;
+  ok?cnt.good++:cnt.bad++;vcount();
+  ok?voc.add(vc[0]):voc.delete(vc[0]);
+  ok?missed.delete(vc[0]):missed.set(vc[0],vc[1]);mkeep();
+  try{localStorage.setItem("sv-voc",JSON.stringify([...voc]))}catch(e){}
+  vstate=ok?"ok":"no";vdraw();
+}
+// Schwedische Antwort: Artikel darf fehlen, aber nicht falsch sein
+function fitsSv(input,[sv,de]){
+  const p=t=>t.toLowerCase().normalize("NFC").replace(/[^a-zåäöé ]/g,"").replace(/\s+/g," ").trim(),t=p(input);
+  return Object.values(V).flatMap(v=>v.split(";").map(x=>x.split("="))).filter(w=>w[1]===de||w[0]===sv)
+    .some(w=>t===p(w[0])||t&&t===p(w[0]).replace(/^(en|ett) (?=.)/,""));
+}
+$("vform").onsubmit=e=>{
+  e.preventDefault();
+  if(vstate){vnext();auto();$("vin").focus();return}
+  const t=$("vin").value.trim();
+  if(!t){$("vmsg").textContent="Schreib erst die Übersetzung in das Feld.";$("vin").focus();return}
+  vgrade(vde?fitsSv(t,vc):fits(t,vc));if(vde)auto();
+};
+$("vno").onclick=()=>{$("vin").value="";vgrade(false)};
+$("vok").onclick=()=>vgrade(true);
+$("vring").onclick=()=>{const i=$("vin");i.setRangeText("å",i.selectionStart,i.selectionEnd,"end");i.focus()};
+$("vdir").onclick=()=>{vde=!vde;vstate="";vdraw();$("vin").focus()};
+$("vsay").onclick=()=>vsay([vc[0],SENT.get(vc.join("="))[0]]);
+let missed=new Map(),mc,mopen=false;
+try{missed=new Map(JSON.parse(localStorage.getItem("sv-vmiss"))||[])}catch(e){}
+function mkeep(){try{localStorage.setItem("sv-vmiss",JSON.stringify([...missed]))}catch(e){}}
+function mdraw(){
+  $("mbox").hidden=!mc;
+  $("mstat").textContent=mc?`${missed.size} Vokabeln zu üben. Karte antippen zum Umdrehen.`:"Gerade gibt es nichts zu üben. Wörter, die du im Vokabeltraining nicht weißt, erscheinen hier.";
+  if(mc)$("mcard").textContent=mopen?`${mc[0]} = ${mc[1]}`:mc[0];
+}
+function mnext(){
+  let pool=[...missed];
+  if(mc&&pool.length>1)pool=pool.filter(w=>w[0]!==mc[0]);
+  mc=pool[Math.random()*pool.length|0];mopen=false;mdraw();
+}
+$("mcard").onclick=()=>{mopen=!mopen;mdraw()};
+$("mno").onclick=mnext;
+$("myes").onclick=()=>{missed.delete(mc[0]);voc.add(mc[0]);mkeep();try{localStorage.setItem("sv-voc",JSON.stringify([...voc]))}catch(e){}mnext()};
+function auto(){
+  let w;
+  if(!$("voc").hidden&&(!vde||vstate))w=vc[0];
+  else if(!$("vmiss").hidden&&mc&&!mopen)w=mc[0];
+  if(!w||!window.speechSynthesis)return;
+  vsay($("voc").hidden?[w]:[w,SENT.get(vc.join("="))[0]]);
+}
+function vsay(list){
+  if(!window.speechSynthesis)return;
+  speechSynthesis.cancel();
+  list.forEach(t=>{const u=new SpeechSynthesisUtterance(t);u.lang="sv-SE";u.rate=.85;speechSynthesis.speak(u)});
+}
+for(const id of ["tabV","tabM","vcard","vno","vdir","mcard","mno","myes"])$(id).addEventListener("click",auto);
+$("vt").addEventListener("change",auto);
+// Auf iPhone und iPad: Tastatur erst auf Tippen öffnen, dann Karte und Feld zusammen zeigen
+const touch=matchMedia("(pointer:coarse)").matches;
+$("tabV").addEventListener("click",()=>{if(!touch)$("vin").focus()});
+if(touch)for(const [i,c] of [["vin","vcard"],["din","dcard"]])$(i).addEventListener("focus",()=>setTimeout(()=>$(c).scrollIntoView({block:"start"}),350));
+// Täglich 20 Vokabeln: feste Tagesrunde, bis zu 5 davon aus den Vokabelfehlern
+const dkey=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString("sv-SE")};
+let day=null,streak={last:"",n:0},dc=null,dstate="",dadded=false;
+const DCOUNT=20;
+try{day=JSON.parse(localStorage.getItem("sv-day"));streak=JSON.parse(localStorage.getItem("sv-streak"))||streak}catch(e){}
+const dkeep=()=>{try{localStorage.setItem("sv-day",JSON.stringify(day));localStorage.setItem("sv-streak",JSON.stringify(streak));localStorage.setItem("sv-voc",JSON.stringify([...voc]))}catch(e){}mkeep()};
+const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function dnew(base){
+  const level=l=>Object.keys(V).filter(k=>k.startsWith(l)).flatMap(k=>V[k].split(";").map(x=>x.split("=")));
+  const fresh=l=>mix(level(l).filter(w=>!voc.has(w[0])&&!missed.has(w[0])));
+  const list=new Map(base?base.words:mix([...missed]).slice(0,5));
+  for(const w of [...fresh("A1"),...fresh("A2"),...mix([...missed]),...mix([...level("A1"),...level("A2")])]){
+    if(list.size>=DCOUNT)break;
+    if(!list.has(w[0]))list.set(w[0],w[1]);
+  }
+  if(base){
+    const more=[...list].filter(w=>!base.words.some(x=>x[0]===w[0]));
+    base.words.push(...more);base.left.push(...more.map(w=>w[0]));base.round=base.words.map(w=>w[0]);base.bad={};
+  }else{
+    const words=mix([...list]);day={date:dkey(0),words,left:words.map(w=>w[0]),round:words.map(w=>w[0]),bad:{}};
+  }
+  dkeep();
+}
+// Schweden-Bilder für „Täglich“, selbst gezeichnet (320 x 180)
+const grad=(id,...c)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${c.map((k,i)=>`<stop offset="${i/(c.length-1)}" stop-color="${k}"/>`).join("")}</linearGradient>`;
+const spruce=(x,y,h,c)=>`<path d="M${x} ${y-h}l${h*.2} ${h*.4}h${-h*.08}l${h*.17} ${h*.3}h${-h*.08}l${h*.15} ${h*.3}h${-h*.72}l${h*.15} ${-h*.3}h${-h*.08}l${h*.17} ${-h*.3}h${-h*.08}Z" fill="${c}"/>`;
+const trees=(list,c)=>list.map(([x,y,h])=>spruce(x,y,h,c)).join("");
+const birch=(x,y,h)=>`<path d="M${x} ${y}V${y-h}" stroke="#f3f1ea" stroke-width="5"/><path d="M${x-2} ${y-h*.2}h3M${x} ${y-h*.4}h3M${x-2} ${y-h*.55}h3" stroke="#333" stroke-width="1.5"/><g fill="#7fae4a"><circle cx="${x}" cy="${y-h}" r="${h*.28}"/><circle cx="${x-h*.2}" cy="${y-h*.8}" r="${h*.2}"/><circle cx="${x+h*.2}" cy="${y-h*.78}" r="${h*.21}"/></g>`;
+const cottage=(x,y,s,roof="#3b3f45")=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M52-52V-68h9V-46Z" fill="#8a4a3a"/><path d="M0-34H80V0H0Z" fill="#a8321f"/><path d="M-6-32 12-58H68L86-32Z" fill="${roof}"/><path d="M1.5-32V0M78.5-32V0M0-1.5H80" stroke="#fff" stroke-width="3"/><path d="M34-24H46V0H34Z" fill="#fff"/><path d="M36.500-22H43.500V-1H36.500Z" fill="#2f5d50"/><g fill="#ffe7a3" stroke="#fff" stroke-width="2.500"><path d="M11-24H25V-10H11ZM55-24H69V-10H55Z"/><path d="M18-24V-10M62-24V-10M11-17H25M55-17H69" stroke-width="1.500"/></g></g>`;
+const flag=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0V-60" stroke="#fff" stroke-width="2.500"/><path d="M1-59H33V-39H1Z" fill="#1f5fa8"/><path d="M12-59V-39M1-49H33" stroke="#f7cb2d" stroke-width="4"/></g>`;
+const SCENES=[
+["En röd stuga vid sjön","Ein rotes Häuschen am See",`<defs>${grad("a1","#8cc7ee","#d9effa")}${grad("a2","#6fa9cf","#3d7ba6")}</defs><path d="M0 0H320V180H0Z" fill="url(#a1)"/><circle cx="262" cy="34" r="15" fill="#ffe27a"/><path d="M60 38q8-12 20-6 14-10 24 4 12 0 12 8H56q-4-4 4-6Z" fill="#fff"/><path d="M0 92Q80 72 160 88T320 80V130H0Z" fill="#5d8f5a"/>${trees([[18,112,48],[40,114,60],[64,112,44],[262,110,52],[286,112,64],[308,110,46]],"#2c5a3f")}<path d="M0 112Q160 98 320 110V136H0Z" fill="#8bbf5b"/>${cottage(112,118,1)}${flag(222,118,.95)}${birch(92,118,42)}<path d="M0 130Q160 122 320 130V180H0Z" fill="url(#a2)"/><path d="M116 132H188V136H116Z" fill="#a8321f" opacity=".35"/><path d="M196 126 236 152 230 156 188 128Z" fill="#a9825a"/><path d="M232 154v10M212 142v10" stroke="#7b5b3c" stroke-width="3"/><path d="M52 152H98L90 163H60Z" fill="#fff"/><path d="M52 152H98" stroke="#a8321f" stroke-width="3"/><path d="M20 146h26M120 158h34M250 168h40" stroke="#fff" stroke-width="1.500" opacity=".6"/>`],
+["Norrsken i Lappland","Nordlicht in Lappland",`<defs>${grad("b1","#07142f","#12355a","#1d5470")}${grad("b2","#7dffb200","#5df2a0","#5df2a000")}${grad("b3","#c58bff00","#a77bff","#5df2a000")}</defs><path d="M0 0H320V180H0Z" fill="url(#b1)"/><g fill="#fff"><circle cx="22" cy="22" r="1.200"/><circle cx="58" cy="52" r="1"/><circle cx="104" cy="14" r="1.400"/><circle cx="150" cy="30" r="1"/><circle cx="208" cy="12" r="1.200"/><circle cx="252" cy="44" r="1"/><circle cx="296" cy="20" r="1.500"/><circle cx="276" cy="74" r="1"/></g><path d="M-10 70Q50 6 110 44T220 30T340 10V74Q270 88 214 92T106 104T-10 122Z" fill="url(#b2)" opacity=".75"/><path d="M-10 66Q90-14 170 26T330 0V40Q260 60 190 66T-10 104Z" fill="url(#b3)" opacity=".6"/><path d="M0 128 48 92 84 118 138 80 196 124 240 98 320 132V180H0Z" fill="#dbe8f2"/><path d="M48 92 84 118 70 128 52 112 34 122ZM138 80 196 124 170 124 146 104 124 118Z" fill="#a9c0d4"/><path d="M0 138Q160 122 320 140V180H0Z" fill="#eef5fa"/>${trees([[20,156,44],[44,160,56],[278,158,58],[302,156,42]],"#0f2f35")}${cottage(136,158,.62,"#f4f8fb")}<path d="M171 118q-6-6 0-12t0-12" stroke="#dfe8ee" stroke-width="3" fill="none" opacity=".7"/>`],
+["Gamla stan i Stockholm","Die Altstadt von Stockholm",`<defs>${grad("c1","#f8cf9a","#fbe9cf")}${grad("c2","#5e93b5","#386c90")}</defs><path d="M0 0H320V180H0Z" fill="url(#c1)"/><path d="M150 56V30l7-24 7 24V56Z" fill="#7a5a48"/><path d="M147 32h20" stroke="#5b4336" stroke-width="3"/>${[[6,44,"#d98a3a",62],[50,40,"#e8b84f",50],[90,46,"#b5533a",58],[136,42,"#e9d3a4",48],[178,46,"#c96f3b",56],[224,40,"#dba24a",46],[264,50,"#a9462f",60]].map(([x,w,c,y])=>`<path d="M${x} 138V${y+14}h${w*.18}V${y+4}h${w*.16}l${w*.16}-14 ${w*.16} 14h${w*.16}v10H${x+w}V138Z" fill="${c}"/><g fill="#fff8e6">${[0,1,2].map(r=>[.18,.44,.7].map(k=>`<path d="M${x+w*k} ${y+22+r*18}h${w*.14}v10h${-w*.14}Z"/>`).join("")).join("")}</g><path d="M${x+w*.42} 138V126h${w*.18}V138Z" fill="#4a352b"/>`).join("")}<path d="M0 136H320V146H0Z" fill="#a59a8c"/><path d="M0 146H320V180H0Z" fill="url(#c2)"/><path d="M196 160H262L254 172H206Z" fill="#fff"/><path d="M208 152H248V160H208Z" fill="#f3efe4"/><path d="M214 155h28" stroke="#386c90" stroke-width="3"/><path d="M226 144H234V152H226Z" fill="#f7cb2d"/><path d="M18 158h40M90 166h50M280 162h26" stroke="#fff" stroke-width="1.500" opacity=".6"/>`],
+["En älg i skogen","Ein Elch im Wald",`<defs>${grad("d1","#ffe9b8","#cfe3c0")}</defs><path d="M0 0H320V180H0Z" fill="url(#d1)"/>${trees([[10,130,86],[48,128,72],[86,130,92],[236,128,80],[272,130,96],[312,130,78]],"#8fb394")}${trees([[-4,148,108],[34,150,90],[290,150,112],[326,150,96]],"#3f6d4e")}<path d="M0 142Q160 126 320 142V180H0Z" fill="#6f9a48"/><g fill="#5b3d2a"><path d="M108 92Q112 72 138 74L166 78Q186 74 196 86L198 112Q176 122 150 116L122 118Q106 112 108 92Z"/><path d="M112 106 108 156h8L124 112ZM126 110 128 156h8L138 112ZM170 110 168 156h8L182 110ZM184 104 190 156h8L196 100Z"/><path d="M184 84 206 54Q216 46 226 54L244 68Q250 78 240 82L222 78 200 100Z"/><path d="M212 80q2 12-4 18-4-8-2-18Z"/><path d="M206 54 196 48 208 46Z"/></g><path d="M112 128 108 156h8L118 128ZM128 128 128 156h8L136 128ZM170 128 168 156h8L178 128ZM188 128 190 156h8L195 128Z" fill="#cbb79f"/><path d="M212 50Q196 44 186 26 194 30 197 24 200 32 206 24 208 34 214 30 214 42 218 48ZM220 50Q224 34 240 22 240 30 247 26 245 34 253 32 246 44 226 53Z" fill="#c9a878"/><circle cx="222" cy="61" r="2" fill="#111"/><circle cx="242" cy="75" r="1.600" fill="#111"/><g fill="#c9342b"><circle cx="60" cy="158" r="2.500"/><circle cx="66" cy="163" r="2.500"/><circle cx="246" cy="160" r="2.500"/><circle cx="253" cy="164" r="2.500"/></g><path d="M80 168v-7M75 161h10q-1-7-5-7t-5 7Z" stroke="#eadfc8" stroke-width="2.500" fill="#b9772f"/>`],
+["Midsommar","Mittsommer",`<defs>${grad("e1","#9ad4f4","#e5f5fc")}</defs><path d="M0 0H320V180H0Z" fill="url(#e1)"/><circle cx="40" cy="34" r="16" fill="#ffe27a"/><path d="M0 108Q90 86 180 102T320 94V180H0Z" fill="#7cb356"/>${cottage(20,116,.6)}${birch(284,118,54)}${birch(256,116,40)}<path d="M0 130Q160 112 320 130V180H0Z" fill="#95c965"/><path d="M160 150V22M112 52H208" stroke="#4d8a3a" stroke-width="7" stroke-linecap="round"/><g fill="none" stroke="#4d8a3a" stroke-width="6"><circle cx="122" cy="72" r="14"/><circle cx="198" cy="72" r="14"/></g>${[[160,22],[140,52],[180,52],[112,52],[208,52],[160,74],[160,98],[160,122],[122,58],[108,74],[136,76],[122,86],[198,58],[184,76],[212,74],[198,86]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="3.500" fill="${["#fff","#f7cb2d","#e5587a","#4d7fd0"][i%4]}"/>`).join("")}${[[64,"#1f5fa8"],[98,"#e5587a"],[222,"#f28c28"],[256,"#fff"]].map(([x,c],i)=>`<g><path d="M${x} 134 ${x-11} 160H${x+11}Z" fill="${c}"/><path d="M${x-15} ${i%2?138:132} ${x} 139 ${x+15} ${i%2?132:138}" stroke="#f0c49c" stroke-width="3.500" fill="none"/><path d="M${x-4} 160v7M${x+4} 160v7" stroke="#f0c49c" stroke-width="3"/><circle cx="${x}" cy="127" r="7" fill="#f6cfa8"/><path d="M${x-7} 124q7-8 14 0" stroke="#4d8a3a" stroke-width="3.500" fill="none"/><circle cx="${x}" cy="120" r="2" fill="#fff"/></g>`).join("")}<g fill="#fff"><circle cx="20" cy="160" r="2.500"/><circle cx="36" cy="170" r="2.500"/><circle cx="140" cy="170" r="2.500"/><circle cx="184" cy="168" r="2.500"/><circle cx="296" cy="166" r="2.500"/></g>`],
+["Skärgården","Die Schären",`<defs>${grad("f1","#7fc3ec","#d6eefa")}${grad("f2","#4a94c0","#235f8b")}</defs><path d="M0 0H320V180H0Z" fill="url(#f1)"/><path d="M196 30q8-10 18-5 12-8 20 4 10 0 10 7H192q-3-4 4-6Z" fill="#fff"/><path d="M0 92Q40 80 90 92H0ZM230 92Q280 76 320 90V94H230Z" fill="#6f9a86"/><path d="M0 92H320V180H0Z" fill="url(#f2)"/><path d="M200 116Q214 94 246 92 288 88 306 106L320 118H200Z" fill="#b9a79b"/><path d="M214 108Q240 96 268 100" stroke="#d8c9be" stroke-width="3" fill="none"/>${trees([[292,102,26],[304,108,22]],"#2c5a3f")}<path d="M236 94 240 44H258L262 94Z" fill="#fff"/><path d="M239 58H259L260 72H238Z" fill="#c9342b"/><path d="M237 84H261L262 94H236Z" fill="#c9342b"/><path d="M236 44H262" stroke="#14232e" stroke-width="3"/><path d="M242 32H256V43H242Z" fill="#ffe27a" stroke="#14232e" stroke-width="2"/><path d="M239 32 249 23 259 32Z" fill="#14232e"/><path d="M0 146Q20 122 56 124 86 124 100 146Z" fill="#a8958a"/><path d="M16 136Q40 126 68 132" stroke="#cdbdb2" stroke-width="3" fill="none"/>${cottage(26,126,.42)}${flag(72,126,.55)}<path d="M126 142H182L172 156H138Z" fill="#a9703c"/><path d="M154 142V62" stroke="#5b4336" stroke-width="3"/><path d="M151 66V136H120Q144 108 151 66Z" fill="#fff"/><path d="M157 72V136H180Q172 104 157 72Z" fill="#f4f0e4"/><path d="M20 164h40M196 150h44M100 170h50M262 164h36" stroke="#fff" stroke-width="1.600" opacity=".6"/><path d="M104 44q6-7 11 0 5-7 11 0M136 32q5-6 9 0 4-6 9 0" stroke="#14232e" stroke-width="2" fill="none"/>`],
+["En dalahäst","Ein Dalapferd",`<path d="M0 0H320V180H0Z" fill="#e9dcc3"/><path d="M0 138H320V180H0Z" fill="#b98a57"/><path d="M0 150H320M0 166H320" stroke="#a3764a" stroke-width="2"/><g fill="none" stroke="#1f5fa8" stroke-width="2.500" opacity=".35"><path d="M24 96q20-40 44 0M24 60q20-30 40 0M252 60q20-30 40 0M252 96q20-40 44 0"/></g><ellipse cx="160" cy="147" rx="76" ry="6" fill="#8b6237"/><path d="M96 146V96Q96 66 126 66H172L186 34Q192 22 204 26L208 18 214 28Q236 38 236 56 232 66 218 64L210 62 212 96Q214 110 212 146H186V116Q160 126 124 116V146Z" fill="#cf3b22"/><path d="M184 40Q176 54 172 68" stroke="#14232e" stroke-width="5" fill="none"/><path d="M96 88Q82 96 90 118" stroke="#14232e" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="212" cy="42" r="3" fill="#14232e"/><path d="M134 66Q152 94 176 66Z" fill="#1f5fa8"/><path d="M138 68Q153 86 171 68" stroke="#f7cb2d" stroke-width="3" fill="none"/><path d="M188 52Q200 72 212 60M192 80Q202 92 212 84" stroke="#fff" stroke-width="3" fill="none"/><g fill="#f7cb2d"><circle cx="112" cy="92" r="4"/><circle cx="201" cy="100" r="3.500"/><circle cx="155" cy="101" r="3"/></g><g fill="none" stroke="#fff" stroke-width="2.500"><circle cx="112" cy="92" r="8"/><path d="M100 132h20M190 132h18"/></g><g fill="none" stroke="#3f8a55" stroke-width="3" stroke-linecap="round"><path d="M124 100q8 8 18 4M170 104q10 2 14-6"/></g>`],
+["Fika med kanelbulle","Kaffeepause mit Zimtschnecke",`<path d="M0 0H320V180H0Z" fill="#dfe9ec"/><path d="M22 0H140V96H22Z" fill="#a9d6ee" stroke="#fff" stroke-width="7"/><path d="M25 72Q80 54 137 74V93H25Z" fill="#7cb356"/>${trees([[44,84,34],[118,86,38]],"#2c5a3f")}<path d="M81 0V96M22 44H140" stroke="#fff" stroke-width="5"/><path d="M0 116H320V180H0Z" fill="#c99a66"/><path d="M0 134H320M0 156H320" stroke="#b78753" stroke-width="2"/><ellipse cx="214" cy="146" rx="76" ry="17" fill="#fff"/><ellipse cx="214" cy="143" rx="58" ry="11" fill="#e4edf1"/>${[[186,130],[240,130],[213,108]].map(([x,y])=>`<g><ellipse cx="${x}" cy="${y}" rx="30" ry="20" fill="#b8712f"/><path d="M${x} ${y}q5-5 9 0t-9 7-15-7 15-13 21 12-20 14" stroke="#7a4218" stroke-width="3.500" fill="none"/><path d="M${x-20} ${y-7}q14-13 34-8" stroke="#dc9c56" stroke-width="3" fill="none"/>${[[-14,-6],[-4,-13],[8,-10],[16,-2],[-18,4],[12,9],[-6,12]].map(([a,b])=>`<path d="M${x+a-1.500} ${y+b-1.500}h3.500v3.500h-3.500Z" fill="#fff"/>`).join("")}</g>`).join("")}<ellipse cx="78" cy="156" rx="50" ry="10" fill="#fff"/><path d="M44 104H108V128Q108 154 76 154T44 128Z" fill="#1f5fa8"/><path d="M108 112q20-2 18 14t-22 12" stroke="#1f5fa8" stroke-width="7" fill="none"/><ellipse cx="76" cy="104" rx="32" ry="8" fill="#fff"/><ellipse cx="76" cy="105" rx="27" ry="6" fill="#4a2a18"/><path d="M44 128H108" stroke="#f7cb2d" stroke-width="5"/><path d="M64 92q-7-8 0-16t0-16M84 92q-7-8 0-16t0-16" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"/>`],
+["Öresundsbron","Die Öresundbrücke",`<defs>${grad("i1","#f7a072","#fcd9a0","#fdeccb")}${grad("i2","#e0a184","#5e86a5")}</defs><path d="M0 0H320V180H0Z" fill="url(#i1)"/><circle cx="246" cy="84" r="20" fill="#fff3c4"/><path d="M0 110H320V180H0Z" fill="url(#i2)"/><path d="M0 110Q30 102 70 110Z" fill="#7b7f8f"/><g stroke="#3b4a5c" stroke-width="1.300">${[0,1,2,3,4,5].map(i=>`<path d="M118 ${22+i*8} ${40+i*12} 92M118 ${22+i*8} ${156-i*6} 92M202 ${22+i*8} ${164+i*6} 92M202 ${22+i*8} ${280-i*12} 92"/>`).join("")}</g><path d="M118 122V14M202 122V14" stroke="#3b4a5c" stroke-width="7"/><path d="M0 92H320" stroke="#2f3d4d" stroke-width="5"/><path d="M0 102H320" stroke="#2f3d4d" stroke-width="3"/><path d="M0 102 ${Array.from({length:20},(_,i)=>`${i*16+8} 93 ${i*16+16} 102`).join(" ")}" stroke="#2f3d4d" stroke-width="1.800" fill="none"/><path d="M20 102V118M62 102V118M258 102V118M300 102V118" stroke="#3b4a5c" stroke-width="6"/><path d="M104 122h28M188 122h28" stroke="#3b4a5c" stroke-width="7"/><path d="M136 84H156V90H136Z" fill="#c9342b"/><path d="M176 85H188V90H176Z" fill="#fff"/><path d="M140 146H188L180 156H150Z" fill="#fff"/><path d="M162 144V126L178 144Z" fill="#fff"/><path d="M226 130h40M20 142h46M90 166h50M230 160h52" stroke="#fff" stroke-width="1.700" opacity=".6"/>`],
+["Midnattssol i fjällen","Mitternachtssonne im Gebirge",`<defs>${grad("j1","#6f6fb0","#f08c6c","#ffd58a")}${grad("j2","#f2b27c","#5d6fa0")}</defs><path d="M0 0H320V180H0Z" fill="url(#j1)"/><circle cx="160" cy="80" r="46" fill="#ffe9a8" opacity=".35"/><circle cx="160" cy="80" r="24" fill="#fff0b8"/><path d="M0 96 34 62 66 88 104 44Q124 78 144 98H0ZM176 98Q206 90 226 56L262 86 290 58 320 84V98Z" fill="#54588c"/><path d="M104 44 90 60 98 64 104 58 112 66 117 62ZM226 56 214 72 222 70 228 76 240 68ZM290 58 280 68 290 70 300 67Z" fill="#fff"/><path d="M0 96H320V146H0Z" fill="url(#j2)"/><path d="M148 100h24M142 108h36M150 116h20M154 124h12" stroke="#fff0b8" stroke-width="3" opacity=".9"/><path d="M0 124Q80 112 140 130T320 124V180H0Z" fill="#3e5a45"/><path d="M0 146Q120 132 320 150V180H0Z" fill="#2e4637"/><path d="M222 148 244 112 266 148Z" fill="#f28c28"/><path d="M244 112 266 148 274 144Z" fill="#c96a16"/><path d="M238 148 244 128 250 148Z" fill="#7a3f0e"/><g fill="#2a2320"><path d="M70 122q14-6 28 0l3 9-3 3H72l-4-4Z"/><path d="M73 130v20h3l2-18ZM81 131v19h3v-18ZM90 131v19h3v-18ZM96 128l2 22h3l-1-22Z"/><path d="M96 124 106 110 118 114 117 119 108 120 101 130Z"/></g><path d="M106 111Q92 104 94 88M95 97l-7-5M97 102l-9 1M109 110Q104 98 112 86M108 98l8-4M108 103l8 1" stroke="#2a2320" stroke-width="2.200" fill="none"/>`]];
+// Zur richtigen Antwort das nächste Bild; jeden Tag beginnt die Reihe woanders
+function dscene(){
+  const n=Math.floor(new Date(day.date).getTime()/864e5)*3+day.words.length-day.left.length;
+  const [sv,de,art]=SCENES[n%SCENES.length],f=$("dpic");
+  f.innerHTML=`<svg viewBox="0 0 320 180" role="img" aria-label="${de}">${art}</svg><figcaption><strong lang="sv">${sv}</strong> ${de}</figcaption>`;
+}
+function dspeak(){
+  if(!dc||!window.speechSynthesis)return;
+  speechSynthesis.cancel();
+  [[dc[0],"sv-SE"],[dc[1],"de-DE"]].slice(0,dstate?2:1).forEach(([t,l])=>{const u=new SpeechSynthesisUtterance(t);u.lang=l;u.rate=.85;speechSynthesis.speak(u)});
+}
+function dshow(opened){
+  if(!day||day.date!==dkey(0))dnew();else if(!day.round)dnew(day);
+  dadded=false;dc=day.words.find(w=>w[0]===day.left[0])||null;dstate="";ddraw();dspeak();if(dc&&!(opened&&touch))$("din").focus();
+}
+function ddraw(){
+  const run=streak.last===dkey(0)||streak.last===dkey(-1)?streak.n:0;
+  $("dplay").hidden=!dc;$("dend").hidden=!!dc;
+  const n=day.round.length,wrongs=day.round.filter(w=>w in day.bad);
+  $("dstat").textContent=dc?`${n-day.left.length} von ${n} Vokabeln geschafft`:`Fertig! ${n-wrongs.length} von ${n} beim ersten Versuch richtig.`;
+  $("dbar").firstChild.style.width=(n-day.left.length)/n*100+"%";
+  $("dgood").textContent="Richtig: "+day.round.filter(w=>!(w in day.bad)&&!day.left.includes(w)).length;
+  $("dbad").textContent="Falsch: "+wrongs.length;
+  $("dtotal").textContent=run?`${run===1?"1 Tag":run+" Tage"} in Folge geübt`:"";
+  tsync();
+  if(dc){
+    $("dcard").hidden=dstate==="ok";$("dpic").hidden=dstate!=="ok";if(dstate==="ok")dscene();
+    $("dcard").textContent=dc[0];$("dcard").lang="sv";
+    if(!dstate)$("din").value="";
+    $("din").readOnly=!!dstate;
+    $("dmsg").textContent=!dstate?"":dstate==="ok"?`Richtig! ${dc[0]} = ${dc[1]}`:`Falsch. ${dc[0]} = ${dc[1]}`;
+    $("dgo").textContent=dstate?"Weiter":"Prüfen";
+    $("dno").hidden=!!dstate;
+    $("dok").hidden=!(dstate==="no"&&$("din").value.trim());
+    return;
+  }
+  const box=$("dlist"),de=new Map(day.words);box.textContent="";
+  if(sday&&sday.first&&day.first)el("p",`Dein Tag ist geschafft! Sätze: ${sday.first[0]} von ${sday.first[1]}, Vokabeln: ${day.first[0]} von ${day.first[1]} beim ersten Versuch richtig.`,box).className="sum";
+  const row=(w,bad)=>{
+    const b=el("button","",box);el("strong",w,b).lang="sv";el("span",de.get(w),b);
+    if(bad)el("span",day.bad[w]?"Deine Antwort: "+day.bad[w]:"Nicht gewusst",b).className="mine";
+    b.onclick=()=>vsay([w]);
+  };
+  if(wrongs.length){
+    el("h2",wrongs.length===1?"Diese Vokabel war falsch":`Diese ${wrongs.length} Vokabeln waren falsch`,box);
+    wrongs.forEach(w=>row(w,true));
+    const b=el("button",wrongs.length===1?"Diese Vokabel noch einmal üben":`Diese ${wrongs.length} Vokabeln noch einmal üben`,box);b.className="redo";
+    b.onclick=()=>dround(wrongs);
+  }else el("p","Keine Fehler, stark!",box);
+  const good=day.round.filter(w=>!(w in day.bad));
+  if(good.length){el("h2","Richtig",box);good.forEach(w=>row(w))}
+  el("p","Tippe auf eine Vokabel, um sie zu hören. Morgen gibt es neue Sätze und Vokabeln.",box);
+}
+$("dcard").onclick=dspeak;
+$("dsay").onclick=dspeak;
+const NUM="null eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf dreizehn vierzehn fünfzehn sechzehn siebzehn achtzehn neunzehn zwanzig".split(" ");
+"dreißig vierzig fünfzig sechzig siebzig achtzig neunzig hundert".split(" ").forEach((w,i)=>NUM[30+i*10]=w);NUM[1000]="tausend";
+const plain=t=>{
+  t=t.toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ").trim();
+  return t.replace(/^(der|die|das|ein|eine|einen|sich) (?=.)/,"").replace(/^ein(?=hundert$|tausend$)/,"");
+};
+function fits(input,[sv,de]){
+  const good=new Set(),add=t=>{good.add(plain(t));good.add(plain(t.replace(/\(.*?\)/g,"")))};
+  const all=[de,...Object.values(V).flatMap(v=>v.split(";").map(x=>x.split("="))).filter(w=>w[0]===sv).map(w=>w[1])];
+  all.forEach(d=>{add(d);if(sv.split(" ").length<3)d.split(",").forEach(add);if(NUM[d])add(NUM[d])});
+  return good.has(plain(input))||input.split(",").every(t=>plain(t)&&good.has(plain(t)));
+}
+function dright(){
+  if(dstate==="no"&&dadded)delete day.bad[dc[0]];
+  voc.add(dc[0]);if(!(dc[0] in day.bad))missed.delete(dc[0]);
+  day.left=day.left.filter(w=>w!==dc[0]);
+  if(!day.left.length&&!day.first)day.first=[day.round.filter(w=>!(w in day.bad)).length,day.round.length];
+  if(!day.left.length&&streak.last!==dkey(0))streak={last:dkey(0),n:streak.last===dkey(-1)?streak.n+1:1};
+  dstate="ok";dkeep();ddraw();
+}
+function dwrong(){
+  voc.delete(dc[0]);missed.set(dc[0],dc[1]);day.left.push(day.left.shift());
+  dadded=!(dc[0] in day.bad);if(dadded)day.bad[dc[0]]=$("din").value.trim();
+  dstate="no";dkeep();ddraw();
+}
+$("dform").onsubmit=e=>{
+  e.preventDefault();
+  if(dstate){dshow();return}
+  const t=$("din").value.trim();
+  if(!t){$("dmsg").textContent="Schreib erst die Übersetzung in das Feld.";$("din").focus();return}
+  fits(t,dc)?dright():dwrong();dspeak();
+};
+$("dno").onclick=()=>{$("din").value="";dwrong();dspeak()};
+$("dok").onclick=dright;
+function dround(list){day.round=mix([...list]);day.left=[...day.round];day.bad={};dkeep();dshow();$("daily").scrollIntoView({block:"start"})}
+$("dagain").onclick=()=>dround(day.words.map(w=>w[0]));
+// Ablauf im Reiter „Täglich“: Teil 2 wird frei, sobald die 15 Sätze einmal geschafft sind
+let step=1;
+const spassed=()=>!!sday&&sday.date===dkey(0)&&!!sday.round&&(!!sday.first||!sday.left.length);
+function tshow(k){
+  step=k;$("dslot").append($("spart"));
+  $("dslot").hidden=k!==1;$("dpart").hidden=k!==2;
+  if(window.speechSynthesis)speechSynthesis.cancel();
+  k===1?sshow(true):dshow(true);tsync();
+}
+function tsync(){
+  if($("daily").hidden)return;
+  const now=dkey(0),dn=day&&day.date===now&&day.round?day.round.length-day.left.length+"/"+day.round.length:"0/"+DCOUNT;
+  $("st1").textContent=`1. Sätze: ${sday.round.length-sday.left.length}/${sday.round.length}`;
+  $("st2").textContent="2. Vokabeln: "+dn;
+  $("st1").setAttribute("aria-pressed",step===1);$("st2").setAttribute("aria-pressed",step===2);
+  $("st2").disabled=!spassed();$("dnext").hidden=!(step===1&&spassed()&&!sday.left.length&&!sc);
+}
+$("st1").onclick=()=>tshow(1);
+$("st2").onclick=()=>tshow(2);
+$("dnext").onclick=()=>{tshow(2);$("daily").scrollIntoView({block:"start"})};
+$("tabT").addEventListener("click",()=>tshow(spassed()&&!sday.left.length?2:1));
+function wood(){
+  const box=$("wlist"),q=$("wq").value.trim().toLowerCase();let n=0;box.textContent="";
+  for(const k in H){
+    const hits=H[k].split(";").map(x=>x.split("=")).filter(w=>!q||w.join(" ").toLowerCase().includes(q));
+    if(!hits.length)continue;
+    n+=hits.length;el("h2",k,box);
+    hits.forEach(([sv,de])=>{
+      const b=el("button","",box);b.className="w";el("strong",sv,b).lang="sv";el("span",de,b);
+      b.onclick=()=>{
+        if(!window.speechSynthesis)return;
+        const u=new SpeechSynthesisUtterance(sv);u.lang="sv-SE";u.rate=.85;
+        speechSynthesis.cancel();speechSynthesis.speak(u);
+      };
+    });
+    if(!q)el("button",`${k} üben`,box).onclick=()=>{$("vt").value="Holz: "+k;vnext();$("tabV").click();scrollTo(0,0)};
+  }
+  $("wstat").textContent=n?`${n} Wörter. Antippen zum Anhören.`:"Kein Wort gefunden. Versuch einen kürzeren Suchbegriff.";
+}
+$("wq").oninput=wood;wood();
+vnext();
+
+// Täglich 15 Sätze: Deutsch lesen, Schwedisch schreiben
+let sday=null,sdone=new Set(),smiss=new Set(),sc=null,sstate="",sadded=false;
+const SCOUNT=15;
+try{sday=JSON.parse(localStorage.getItem("sv-sday"));sdone=new Set(JSON.parse(localStorage.getItem("sv-sdone"))||[]);smiss=new Set(JSON.parse(localStorage.getItem("sv-smiss"))||[])}catch(e){}
+const skeep=()=>{try{localStorage.setItem("sv-sday",JSON.stringify(sday));localStorage.setItem("sv-sdone",JSON.stringify([...sdone]));localStorage.setItem("sv-smiss",JSON.stringify([...smiss]))}catch(e){}};
+const spool=l=>{
+  const m=new Map();
+  for(const k in V)if(k.startsWith(l))V[k].split(";").forEach(w=>{
+    const [sv,de]=SENT.get(w),n=sv.split(" ").length;
+    if(n>2&&n<9&&!/(mammas|pappas) (syster|bror)/.test(sv))m.set(sv,de);
+  });
+  return m;
+};
+const ALLS=new Map([...spool("A1"),...spool("A2")]);
+// base: schon begonnene Runde von heute, die nur aufgefüllt wird
+function snew(base){
+  const list=new Set(base?base.all:mix([...smiss].filter(x=>ALLS.has(x))).slice(0,5)),used=new Set([...list].map(x=>ALLS.get(x)));
+  const fresh=l=>mix([...spool(l).keys()].filter(x=>!sdone.has(x)&&!smiss.has(x)));
+  for(const x of [...fresh("A1"),...fresh("A2"),...mix([...ALLS.keys()])]){
+    if(list.size>=SCOUNT)break;
+    if(!used.has(ALLS.get(x))){list.add(x);used.add(ALLS.get(x))}
+  }
+  if(base){
+    const more=[...list].filter(x=>!base.all.includes(x));
+    base.all.push(...more);base.left.push(...more);base.round=[...base.all];base.bad=base.bad||{};
+  }else{
+    const all=mix([...list]);sday={date:dkey(0),all,left:[...all],round:[...all],bad:{}};
+  }
+  skeep();
+}
+// Gleichwertige Schreibweisen zusammenführen
+const SAME={sen:"sedan",mej:"mig",dej:"dig",sej:"sig",nån:"någon",nåt:"något",nåra:"några",sån:"sådan",farmor:"mormor",farfar:"morfar",faster:"moster",farbror:"morbror",dom:"de",dem:"de",stan:"staden"};
+const swords=t=>t.normalize("NFC").toLowerCase().replace(/\bi (dag|går|morgon|kväll)(?![a-zåäö])/g,"i$1").split(/\s+/).map(w=>w.replace(/[^a-zåäöé0-9]/g,"")).filter(Boolean).map(w=>SAME[w]||w);
+const sfits=(t,sv)=>swords(t).join(" ")===swords(sv).join(" ");
+// Markiert in der Antwort die Wörter, die nicht zur Lösung passen
+function smark(t,sv,box){
+  const raw=t.split(/\s+/).filter(w=>/[a-zåäöé0-9]/i.test(w)),a=raw.map(w=>swords(w)[0]),b=sv.split(/\s+/).map(w=>swords(w)[0]),L=a.map(()=>[]);
+  const at=(i,j)=>i<a.length&&j<b.length?L[i][j]:0;
+  for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--)L[i][j]=a[i]===b[j]?1+at(i+1,j+1):Math.max(at(i+1,j),at(i,j+1));
+  for(let i=0,j=0;i<a.length;i++){
+    while(j<b.length&&a[i]!==b[j]&&at(i,j+1)>=at(i+1,j)&&at(i,j+1)>0)j++;
+    if(j<b.length&&a[i]===b[j]){box.append(raw[i]+" ");j++}else{el("mark",raw[i],box);box.append(" ")}
+  }
+}
+function sshow(opened){
+  if(!sday||sday.date!==dkey(0))snew();else if(!sday.round)snew(sday);
+  sadded=false;sc=sday.left[0]||null;sstate="";$("sin").value="";sdraw();
+  if(sc&&!(opened&&touch))$("sin").focus();
+}
+function sdraw(){
+  $("splay").hidden=!sc;$("send").hidden=!!sc;
+  const n=sday.round.length,wrongs=sday.round.filter(x=>x in sday.bad);
+  $("sstat").textContent=sc?`${n-sday.left.length} von ${n} Sätzen geschafft`:`Fertig! ${n-wrongs.length} von ${n} beim ersten Versuch richtig.`;
+  $("sbar").firstChild.style.width=(n-sday.left.length)/n*100+"%";
+  $("sgood").textContent="Richtig: "+sday.round.filter(x=>!(x in sday.bad)&&!sday.left.includes(x)).length;
+  $("sbad").textContent="Falsch: "+wrongs.length;
+  $("stotal").textContent=`Insgesamt gelernt: ${[...sdone].filter(x=>ALLS.has(x)).length} von ${ALLS.size}`;
+  tsync();
+  if(!sc){
+    const box=$("slist");box.textContent="";
+    const row=(x,bad)=>{
+      const b=el("button","",box);el("strong",x,b).lang="sv";el("span",ALLS.get(x),b);
+      if(bad)el("span",sday.bad[x]?"Deine Antwort: "+sday.bad[x]:"Nicht gewusst",b).className="mine";
+      b.onclick=()=>vsay([x]);
+    };
+    if(wrongs.length){
+      el("h2",wrongs.length===1?"Dieser Satz war falsch":`Diese ${wrongs.length} Sätze waren falsch`,box);
+      wrongs.forEach(x=>row(x,true));
+      const b=el("button",wrongs.length===1?"Diesen Satz noch einmal üben":`Diese ${wrongs.length} Sätze noch einmal üben`,box);b.className="redo";
+      b.onclick=()=>sround(wrongs);
+    }else el("p","Keine Fehler, stark!",box);
+    const good=sday.round.filter(x=>!(x in sday.bad));
+    if(good.length){el("h2","Richtig",box);good.forEach(x=>row(x))}
+    el("p","Tippe auf einen Satz, um ihn zu hören. Morgen gibt es neue Sätze.",box);
+    return;
+  }
+  $("scard").textContent=ALLS.get(sc);
+  $("sin").readOnly=!!sstate;$("skeys").hidden=!!sstate;
+  const res=$("sres"),t=$("sin").value.trim();res.textContent="";
+  if(sstate){
+    el("p",sstate==="ok"?"Richtig!":t?"Noch nicht ganz.":"So heißt es:",res).className="head";
+    if(sstate==="no"&&t){const p=el("p","Deine Antwort: ",res);smark(t,sc,p)}
+    const p=el("p",sc,res);p.className="right";p.lang="sv";
+  }
+  $("sgo").textContent=sstate?"Weiter":"Prüfen";
+  $("sno").hidden=!!sstate;$("ssay").hidden=!sstate;$("sok").hidden=!(sstate==="no"&&t);
+}
+function sgrade(ok){
+  sday.left=sday.left.filter(x=>x!==sc);
+  if(ok){
+    if(sstate==="no"&&sadded)delete sday.bad[sc];
+    sdone.add(sc);if(!(sc in sday.bad))smiss.delete(sc);
+  }else{
+    sday.left.push(sc);smiss.add(sc);
+    sadded=!(sc in sday.bad);if(sadded)sday.bad[sc]=$("sin").value.trim();
+  }
+  if(!sday.left.length&&!sday.first)sday.first=[sday.round.filter(x=>!(x in sday.bad)).length,sday.round.length];
+  sstate=ok?"ok":"no";skeep();sdraw();
+}
+$("sform").onsubmit=e=>{
+  e.preventDefault();
+  if(sstate){if(window.speechSynthesis)speechSynthesis.cancel();sshow();return}
+  const t=$("sin").value.trim();
+  if(!t){$("sres").textContent="Schreib erst den Satz auf Schwedisch in das Feld.";$("sin").focus();return}
+  sgrade(sfits(t,sc));vsay([sc]);
+};
+$("sin").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();$("sform").requestSubmit()}};
+$("skeys").querySelectorAll("button").forEach(b=>b.onclick=()=>{const i=$("sin");i.setRangeText(b.textContent,i.selectionStart,i.selectionEnd,"end");i.focus()});
+$("sno").onclick=()=>{$("sin").value="";sgrade(false);vsay([sc])};
+$("sok").onclick=()=>sgrade(true);
+$("ssay").onclick=()=>vsay([sc]);
+function sround(list){sday.round=mix([...list]);sday.left=[...sday.round];sday.bad={};skeep();sshow();$("spart").scrollIntoView({block:"start"})}
+$("sagain").onclick=()=>sround(sday.all);
+$("tabS").addEventListener("click",()=>{$("dsent").append($("spart"));sshow(true)});
+if(touch)$("sin").addEventListener("focus",()=>setTimeout(()=>$("scard").scrollIntoView({block:"start"}),350));
+</script>
+</body>
+</html>
