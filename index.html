@@ -80,12 +80,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .res strong{white-space:nowrap}
 .errs li{margin:0;padding:.55rem 0;border-bottom:1px solid var(--line)}
 .errs span,.errs strong{display:block}
-#dpic{margin:.8rem 0;border:8px solid #fff;border-radius:4px;background:#fff;color:#14232e;animation:picin .35s ease-out}
-#dpic svg{display:block;width:100%;height:auto}
-#dpic figcaption{padding:.4rem .3rem 0;font-size:.95rem;line-height:1.3}
-#dpic strong{display:block}
-@keyframes picin{from{opacity:0;transform:scale(.96)}}
-@media(prefers-reduced-motion:reduce){#dpic{animation:none}}
 /* Tägliche Auswertung */
 #gseg{margin-top:.8rem}
 #rbox .fine{font-weight:700;color:#2e6b3f}
@@ -132,6 +126,22 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 :root[data-theme=dark] .evl .mine{color:#ff9a8f}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .evl .mine{color:#ff9a8f}}
 .evl .redo{margin-top:.8rem;border:2px solid var(--line);border-radius:6px;padding:.55rem .9rem;text-align:center}
+/* Dampfzug bei richtiger Antwort */
+#train{position:fixed;left:0;right:0;bottom:0;height:calc(var(--w)*.42);--w:27rem;pointer-events:none;overflow:hidden;z-index:6}
+#train .rail{position:absolute;left:0;right:0;bottom:.3rem;height:.55rem;border-top:3px solid #5b6872;background:repeating-linear-gradient(90deg,#8a6a4a 0 .7rem,transparent .7rem 1.5rem);animation:trrail var(--d) both}
+#train svg{position:absolute;left:0;bottom:calc(.85rem - var(--w)*.0243);width:var(--w);height:calc(var(--w)*.2674);overflow:visible;animation:trgo var(--d) linear both}
+#train .bob{animation:trbob .3s ease-in-out infinite alternate}
+#train .bob.b{animation-delay:-.15s}
+#train .tw{transform-box:fill-box;transform-origin:center;animation:trroll .9s linear infinite}
+#train .rod{animation:trrod .9s linear infinite}
+#train .smoke circle{transform-box:fill-box;transform-origin:center;opacity:0;animation:trsmoke 1.8s ease-out infinite}
+@keyframes trgo{from{transform:translateX(calc(var(--w)*-1.03))}to{transform:translateX(calc(100vw + var(--w)*.2))}}
+@keyframes trrail{0%,100%{opacity:0}8%,92%{opacity:1}}
+@keyframes trbob{to{transform:translateY(-1.2px)}}
+@keyframes trroll{to{transform:rotate(360deg)}}
+@keyframes trrod{0%,100%{transform:translate(0,-6px)}12.5%{transform:translate(4.2px,-4.2px)}25%{transform:translate(6px,0)}37.5%{transform:translate(4.2px,4.2px)}50%{transform:translate(0,6px)}62.5%{transform:translate(-4.2px,4.2px)}75%{transform:translate(-6px,0)}87.5%{transform:translate(-4.2px,-4.2px)}}
+@keyframes trsmoke{0%{opacity:.9;transform:translate(0,2px) scale(.4)}100%{opacity:0;transform:translate(-120px,-44px) scale(2.5)}}
+@media(prefers-reduced-motion:reduce){#train *{animation:none!important}#train svg{left:auto;right:1rem}#train .smoke circle{opacity:.8}}
 /* Männchen bei richtiger Antwort */
 #cheer{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + .5rem);height:15rem;pointer-events:none;overflow:hidden;z-index:5}
 #cheer .ride{position:absolute;inset:0;animation:chdrive var(--d,3.6s) both}
@@ -158,10 +168,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .tabs button{font-size:.95rem}
   #vcard,#mcard,#dcard{padding:.8rem 1rem}
   #cheer{zoom:.7}
-  #dpic{max-width:19rem;margin-inline:auto}
+  #train{--w:24rem}
 }
 /* iPad: Bereiche links, Inhalt rechts */
 @media(min-width:700px) and (min-height:500px){
+  #train{--w:38rem}
   html{font-size:112.5%}
   main{max-width:62rem;padding-top:1.5rem;display:grid;grid-template-columns:10.5rem minmax(0,1fr);column-gap:1.8rem;align-items:start}
   h1{grid-column:1/-1;font-size:1.9rem;margin-bottom:1.2rem}
@@ -191,7 +202,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <section id="wood" hidden><label for="wq">Suchen (Schwedisch oder Deutsch)</label><input id="wq" type="search" autocomplete="off"><p id="wstat" role="status"></p><div id="wlist"></div></section>
 <section id="report" hidden><label for="rday">Tag</label><select id="rday"></select><div id="rbox" class="evl"></div></section>
 <section id="dsent" hidden><div id="spart"><p id="sstat" role="status"></p><div class="bar" id="sbar"><span></span></div><div class="counts"><span id="sgood"></span><span id="sbad" class="no"></span><small id="stotal"></small></div><div id="splay"><div id="scard" lang="de"></div><form id="sform"><label for="sin">Auf Schwedisch</label><textarea id="sin" rows="2" lang="sv" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" enterkeyhint="go"></textarea><div id="skeys"><button type="button">å</button><button type="button">ä</button><button type="button">ö</button></div><div id="sres" role="status"></div><div class="row"><button type="button" id="sno">Weiß ich nicht</button><button id="sgo">Prüfen</button></div></form><button id="sok" hidden>Meine Antwort stimmt auch</button><button id="ssay" hidden>Noch einmal anhören</button></div><div id="send"><div id="slist" class="evl"></div><button id="sagain"></button></div></div></section>
-<section id="daily"><div id="steps" role="group" aria-label="Teile"><button id="st1"></button><button id="st2"></button><button id="st3"></button></div><button id="dnext" hidden></button><div id="dslot"></div><div id="xpart" hidden><p id="xstat" role="status"></p><div class="bar" id="xbar"><span></span></div><div class="counts"><span id="xgood"></span><span id="xbad" class="no"></span></div><div id="xplay"><p id="xchap"></p><p id="xq"></p><div id="xopts" class="q"></div><p id="xmsg" role="status"></p><button id="xnext">Weiter</button><button id="xhear">Noch einmal anhören</button></div><div id="xend"><div id="xlist" class="evl"></div><button id="xagain"></button></div></div><div id="dpart" hidden><p id="dstat" role="status"></p><div class="bar" id="dbar"><span></span></div><div class="counts"><span id="dgood"></span><span id="dbad" class="no"></span><small id="dtotal"></small></div><div id="dplay"><button id="dcard"></button><figure id="dpic" hidden></figure><form id="dform"><label for="din">Deutsche Übersetzung</label><input id="din" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><p id="dmsg" role="status"></p><div class="row"><button type="button" id="dno">Weiß ich nicht</button><button id="dgo">Prüfen</button></div></form><button id="dok" hidden>Meine Antwort stimmt auch</button><button id="dsay">Anhören</button></div><div id="dend"><div id="dlist" class="evl"></div><button id="dagain"></button></div></div></section>
+<section id="daily"><div id="steps" role="group" aria-label="Teile"><button id="st1"></button><button id="st2"></button><button id="st3"></button></div><button id="dnext" hidden></button><div id="dslot"></div><div id="xpart" hidden><p id="xstat" role="status"></p><div class="bar" id="xbar"><span></span></div><div class="counts"><span id="xgood"></span><span id="xbad" class="no"></span></div><div id="xplay"><p id="xchap"></p><p id="xq"></p><div id="xopts" class="q"></div><p id="xmsg" role="status"></p><button id="xnext">Weiter</button><button id="xhear">Noch einmal anhören</button></div><div id="xend"><div id="xlist" class="evl"></div><button id="xagain"></button></div></div><div id="dpart" hidden><p id="dstat" role="status"></p><div class="bar" id="dbar"><span></span></div><div class="counts"><span id="dgood"></span><span id="dbad" class="no"></span><small id="dtotal"></small></div><div id="dplay"><button id="dcard"></button><form id="dform"><label for="din">Deutsche Übersetzung</label><input id="din" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><p id="dmsg" role="status"></p><div class="row"><button type="button" id="dno">Weiß ich nicht</button><button id="dgo">Prüfen</button></div></form><button id="dok" hidden>Meine Antwort stimmt auch</button><button id="dsay">Anhören</button></div><div id="dend"><div id="dlist" class="evl"></div><button id="dagain"></button></div></div></section>
 <section id="drill" hidden><select id="uk" aria-label="Übungskapitel"></select><div id="ubox" class="q"></div></section>
 <section id="vmiss" hidden><p id="mstat"></p><div id="mbox"><button id="mcard"></button><div class="row"><button id="mno">Noch üben</button><button id="myes">Gewusst</button></div></div></section>
 <section id="voc" hidden><select id="vt" aria-label="Vokabelthema"></select><div id="vcount"><span id="vgood"></span><span id="vbad"></span><button id="vzero">Auf null setzen</button></div><button id="vcard"></button><form id="vform"><label for="vin" id="vlab"></label><div class="field"><input id="vin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button type="button" id="vring" aria-label="å einfügen">å</button></div><p id="vmsg" role="status"></p><div class="row"><button type="button" id="vno">Weiß ich nicht</button><button id="vgo">Prüfen</button></div></form><button id="vok" hidden>Meine Antwort stimmt auch</button><div class="row"><button id="vsay">Anhören</button><button id="vdir">Richtung wechseln</button></div><p id="vstat"></p></section>
@@ -296,7 +307,7 @@ function review(){
     const msg=el("p","",d);msg.setAttribute("role","status");
     opts.forEach(b=>b.onclick=()=>{
       noteG(q,a[0],b.textContent);
-      if(b.textContent===a[0]){b.className="ok";opts.forEach(x=>x.disabled=true);wrong.delete(i);keep();msg.textContent="Richtig! "+why}
+      if(b.textContent===a[0]){b.className="ok";opts.forEach(x=>x.disabled=true);wrong.delete(i);keep();msg.textContent="Richtig! "+why;train()}
       else{b.className="bad";msg.textContent="Falsch, versuch es noch einmal."}
     });
   });
@@ -312,7 +323,7 @@ function question(){
   const buttons=[...a].sort(()=>Math.random()-.5).map(o=>{
     const b=el("button",o,box);
     b.onclick=()=>{
-      const right=o===a[0];noteG(q,a[0],o);if(right)points++;else{wrong.add(nr);keep()}
+      const right=o===a[0];noteG(q,a[0],o);if(right){points++;train()}else{wrong.add(nr);keep()}
       buttons.forEach(x=>{x.disabled=true;if(x.textContent===a[0])x.className="ok"});
       if(!right)b.className="bad";
       el("p",`${right?"Richtig!":"Falsch. Richtig ist: "+a[0]} ${why}`,box).setAttribute("role","status");
@@ -445,6 +456,32 @@ function cheer(text){
   const say=el("div",text,d.firstChild);say.className="say";say.lang="sv";
   document.body.append(d);cheerT=setTimeout(()=>d.remove(),ms+50);
   if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(text);u.lang="sv-SE";u.rate=.85;u.pitch=1.6;speechSynthesis.speak(u)}
+}
+// Dampfzug: zwei Waggons, Tender und Lok, fährt von links nach rechts
+const tw=(x,r,spokes)=>`<circle cx="${x}" cy="${140-r}" r="${r}" fill="#20292f" stroke="#fff" stroke-width="1.5"/><g class="tw"><circle cx="${x}" cy="${140-r}" r="${r-3}" fill="#b3261e"/><path d="${Array.from({length:spokes},(_,i)=>{const a=i*Math.PI/spokes,c=Math.cos(a)*(r-4),d=Math.sin(a)*(r-4);return `M${(x-c).toFixed(1)} ${(140-r-d).toFixed(1)}L${(x+c).toFixed(1)} ${(140-r+d).toFixed(1)}`}).join("")}" stroke="#f4e3c1" stroke-width="1.8"/></g><circle cx="${x}" cy="${140-r}" r="2.6" fill="#e3b341"/>`;
+const coach=(x,b)=>`<path d="M${x+144} 118h14" stroke="#20292f" stroke-width="5"/><g class="bob ${b}"><path d="M${x} 122V70Q${x} 62 ${x+8} 62H${x+136}Q${x+144} 62 ${x+144} 70V122Z" fill="#8f2a1f" stroke="#fff" stroke-width="2.5"/><path d="M${x-4} 66Q${x+4} 52 ${x+24} 52H${x+120}Q${x+140} 52 ${x+148} 66Z" fill="#39434a" stroke="#fff" stroke-width="2"/><path d="M${x+2} 101H${x+142}M${x+2} 72H${x+142}" stroke="#e3b341" stroke-width="2"/>${[14,40,66,92,118].map(k=>`<rect x="${x+k-3}" y="77" width="18" height="18" rx="3" fill="#ffe9a8" stroke="#5e1a12" stroke-width="2"/>`).join("")}<path d="M${x+4} 122H${x+140}" stroke="#20292f" stroke-width="6"/></g>${tw(x+24,11,3)}${tw(x+50,11,3)}${tw(x+96,11,3)}${tw(x+122,11,3)}`;
+const TRAIN=`<svg viewBox="0 0 576 154" aria-hidden="true">
+<g class="smoke" fill="#93a2ac" stroke="#fff" stroke-width="1">${[0,1,2,3,4,5,6,7,8].map(i=>`<circle cx="527" cy="24" r="${[13,10,15][i%3]}" style="animation-delay:${(-i*.2).toFixed(1)}s"/>`).join("")}</g>
+${coach(6,"")}${coach(162,"b")}
+<path d="M306 118h20M384 118h16" stroke="#20292f" stroke-width="5"/>
+<g class="bob"><path d="M322 122V80H386V122Z" fill="#1f5a3c" stroke="#fff" stroke-width="2.5"/><path d="M326 80q6-12 16-9 8-9 18-1 12-5 20 10Z" fill="#20292f"/><path d="M328 88H380V114H328Z" fill="none" stroke="#e3b341" stroke-width="2"/></g>${tw(338,11,3)}${tw(370,11,3)}
+<g class="bob b"><path d="M396 122V54H446V122Z" fill="#1f5a3c" stroke="#fff" stroke-width="2.5"/><path d="M389 56Q392 46 402 46H444Q452 46 454 56Z" fill="#20292f" stroke="#fff" stroke-width="2"/><rect x="405" y="62" width="30" height="22" rx="3" fill="#ffe9a8" stroke="#0f3322" stroke-width="2"/><path d="M402 92H440V114H402Z" fill="none" stroke="#e3b341" stroke-width="2"/>
+<path d="M446 68H540Q550 68 550 78V108H446Z" fill="#1f5a3c" stroke="#fff" stroke-width="2.5"/><path d="M448 74H546" stroke="#4f9a73" stroke-width="3"/><path d="M466 69V107M494 69V107M518 69V107" stroke="#e3b341" stroke-width="3"/><path d="M536 69H542Q551 69 551 79V107H536Z" fill="#20292f"/>
+<path d="M519 68V46L514 34H540L535 46V68Z" fill="#20292f" stroke="#fff" stroke-width="2"/><path d="M513 34H541" stroke="#e3b341" stroke-width="4"/><path d="M474 68V60Q474 52 482 52T490 60V68Z" fill="#e3b341" stroke="#fff" stroke-width="1.5"/><path d="M500 68V60H508V68Z" fill="#e3b341"/>
+<circle cx="553" cy="82" r="6" fill="#ffe27a" stroke="#20292f" stroke-width="2.5"/><path d="M400 110H556V122H400Z" fill="#20292f"/><path d="M548 122H560L572 140H548Z" fill="#b3261e" stroke="#fff" stroke-width="1.5"/></g>
+${tw(422,18,4)}${tw(462,18,4)}${tw(502,18,4)}${tw(536,11,3)}<g class="rod"><path d="M422 122H502" stroke="#dfe6ea" stroke-width="5" stroke-linecap="round"/><g fill="#8b98a1"><circle cx="422" cy="122" r="3.5"/><circle cx="462" cy="122" r="3.5"/><circle cx="502" cy="122" r="3.5"/></g></g></svg>`;
+let trainT;
+// Auf iPhone und iPad verdeckt die Tastatur den unteren Rand, deshalb fährt der Zug direkt darüber
+function trainPlace(){
+  const d=$("train"),v=window.visualViewport;
+  if(d&&v)d.style.bottom=Math.max(0,innerHeight-v.offsetTop-v.height)+"px";
+}
+if(window.visualViewport)["resize","scroll"].forEach(t=>visualViewport.addEventListener(t,trainPlace));
+function train(){
+  const old=$("train");if(old)old.remove();clearTimeout(trainT);
+  const d=document.createElement("div"),ms=Math.min(5600,3000+innerWidth*2.6);
+  d.id="train";d.style.setProperty("--d",ms+"ms");d.innerHTML='<div class="rail"></div>'+TRAIN;
+  document.body.append(d);trainPlace();trainT=setTimeout(()=>d.remove(),ms+50);
 }
 function hush(){
   const say=document.querySelector("#cheer .say");if(say)say.remove();
@@ -646,7 +683,7 @@ function vgrade(ok){
   ok?voc.add(vc[0]):voc.delete(vc[0]);
   ok?missed.delete(vc[0]):missed.set(vc[0],vc[1]);mkeep();
   try{localStorage.setItem("sv-voc",JSON.stringify([...voc]))}catch(e){}
-  vstate=ok?"ok":"no";vdraw();
+  vstate=ok?"ok":"no";vdraw();if(ok)train();
 }
 // Schwedische Antwort: Artikel darf fehlen, aber nicht falsch sein
 function fitsSv(input,[sv,de]){
@@ -723,30 +760,6 @@ function dnew(base){
   }
   dkeep();
 }
-// Schweden-Bilder für „Täglich“, selbst gezeichnet (320 x 180)
-const grad=(id,...c)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${c.map((k,i)=>`<stop offset="${i/(c.length-1)}" stop-color="${k}"/>`).join("")}</linearGradient>`;
-const spruce=(x,y,h,c)=>`<path d="M${x} ${y-h}l${h*.2} ${h*.4}h${-h*.08}l${h*.17} ${h*.3}h${-h*.08}l${h*.15} ${h*.3}h${-h*.72}l${h*.15} ${-h*.3}h${-h*.08}l${h*.17} ${-h*.3}h${-h*.08}Z" fill="${c}"/>`;
-const trees=(list,c)=>list.map(([x,y,h])=>spruce(x,y,h,c)).join("");
-const birch=(x,y,h)=>`<path d="M${x} ${y}V${y-h}" stroke="#f3f1ea" stroke-width="5"/><path d="M${x-2} ${y-h*.2}h3M${x} ${y-h*.4}h3M${x-2} ${y-h*.55}h3" stroke="#333" stroke-width="1.5"/><g fill="#7fae4a"><circle cx="${x}" cy="${y-h}" r="${h*.28}"/><circle cx="${x-h*.2}" cy="${y-h*.8}" r="${h*.2}"/><circle cx="${x+h*.2}" cy="${y-h*.78}" r="${h*.21}"/></g>`;
-const cottage=(x,y,s,roof="#3b3f45")=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M52-52V-68h9V-46Z" fill="#8a4a3a"/><path d="M0-34H80V0H0Z" fill="#a8321f"/><path d="M-6-32 12-58H68L86-32Z" fill="${roof}"/><path d="M1.5-32V0M78.5-32V0M0-1.5H80" stroke="#fff" stroke-width="3"/><path d="M34-24H46V0H34Z" fill="#fff"/><path d="M36.500-22H43.500V-1H36.500Z" fill="#2f5d50"/><g fill="#ffe7a3" stroke="#fff" stroke-width="2.500"><path d="M11-24H25V-10H11ZM55-24H69V-10H55Z"/><path d="M18-24V-10M62-24V-10M11-17H25M55-17H69" stroke-width="1.500"/></g></g>`;
-const flag=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0V-60" stroke="#fff" stroke-width="2.500"/><path d="M1-59H33V-39H1Z" fill="#1f5fa8"/><path d="M12-59V-39M1-49H33" stroke="#f7cb2d" stroke-width="4"/></g>`;
-const SCENES=[
-["En röd stuga vid sjön","Ein rotes Häuschen am See",`<defs>${grad("a1","#8cc7ee","#d9effa")}${grad("a2","#6fa9cf","#3d7ba6")}</defs><path d="M0 0H320V180H0Z" fill="url(#a1)"/><circle cx="262" cy="34" r="15" fill="#ffe27a"/><path d="M60 38q8-12 20-6 14-10 24 4 12 0 12 8H56q-4-4 4-6Z" fill="#fff"/><path d="M0 92Q80 72 160 88T320 80V130H0Z" fill="#5d8f5a"/>${trees([[18,112,48],[40,114,60],[64,112,44],[262,110,52],[286,112,64],[308,110,46]],"#2c5a3f")}<path d="M0 112Q160 98 320 110V136H0Z" fill="#8bbf5b"/>${cottage(112,118,1)}${flag(222,118,.95)}${birch(92,118,42)}<path d="M0 130Q160 122 320 130V180H0Z" fill="url(#a2)"/><path d="M116 132H188V136H116Z" fill="#a8321f" opacity=".35"/><path d="M196 126 236 152 230 156 188 128Z" fill="#a9825a"/><path d="M232 154v10M212 142v10" stroke="#7b5b3c" stroke-width="3"/><path d="M52 152H98L90 163H60Z" fill="#fff"/><path d="M52 152H98" stroke="#a8321f" stroke-width="3"/><path d="M20 146h26M120 158h34M250 168h40" stroke="#fff" stroke-width="1.500" opacity=".6"/>`],
-["Norrsken i Lappland","Nordlicht in Lappland",`<defs>${grad("b1","#07142f","#12355a","#1d5470")}${grad("b2","#7dffb200","#5df2a0","#5df2a000")}${grad("b3","#c58bff00","#a77bff","#5df2a000")}</defs><path d="M0 0H320V180H0Z" fill="url(#b1)"/><g fill="#fff"><circle cx="22" cy="22" r="1.200"/><circle cx="58" cy="52" r="1"/><circle cx="104" cy="14" r="1.400"/><circle cx="150" cy="30" r="1"/><circle cx="208" cy="12" r="1.200"/><circle cx="252" cy="44" r="1"/><circle cx="296" cy="20" r="1.500"/><circle cx="276" cy="74" r="1"/></g><path d="M-10 70Q50 6 110 44T220 30T340 10V74Q270 88 214 92T106 104T-10 122Z" fill="url(#b2)" opacity=".75"/><path d="M-10 66Q90-14 170 26T330 0V40Q260 60 190 66T-10 104Z" fill="url(#b3)" opacity=".6"/><path d="M0 128 48 92 84 118 138 80 196 124 240 98 320 132V180H0Z" fill="#dbe8f2"/><path d="M48 92 84 118 70 128 52 112 34 122ZM138 80 196 124 170 124 146 104 124 118Z" fill="#a9c0d4"/><path d="M0 138Q160 122 320 140V180H0Z" fill="#eef5fa"/>${trees([[20,156,44],[44,160,56],[278,158,58],[302,156,42]],"#0f2f35")}${cottage(136,158,.62,"#f4f8fb")}<path d="M171 118q-6-6 0-12t0-12" stroke="#dfe8ee" stroke-width="3" fill="none" opacity=".7"/>`],
-["Gamla stan i Stockholm","Die Altstadt von Stockholm",`<defs>${grad("c1","#f8cf9a","#fbe9cf")}${grad("c2","#5e93b5","#386c90")}</defs><path d="M0 0H320V180H0Z" fill="url(#c1)"/><path d="M150 56V30l7-24 7 24V56Z" fill="#7a5a48"/><path d="M147 32h20" stroke="#5b4336" stroke-width="3"/>${[[6,44,"#d98a3a",62],[50,40,"#e8b84f",50],[90,46,"#b5533a",58],[136,42,"#e9d3a4",48],[178,46,"#c96f3b",56],[224,40,"#dba24a",46],[264,50,"#a9462f",60]].map(([x,w,c,y])=>`<path d="M${x} 138V${y+14}h${w*.18}V${y+4}h${w*.16}l${w*.16}-14 ${w*.16} 14h${w*.16}v10H${x+w}V138Z" fill="${c}"/><g fill="#fff8e6">${[0,1,2].map(r=>[.18,.44,.7].map(k=>`<path d="M${x+w*k} ${y+22+r*18}h${w*.14}v10h${-w*.14}Z"/>`).join("")).join("")}</g><path d="M${x+w*.42} 138V126h${w*.18}V138Z" fill="#4a352b"/>`).join("")}<path d="M0 136H320V146H0Z" fill="#a59a8c"/><path d="M0 146H320V180H0Z" fill="url(#c2)"/><path d="M196 160H262L254 172H206Z" fill="#fff"/><path d="M208 152H248V160H208Z" fill="#f3efe4"/><path d="M214 155h28" stroke="#386c90" stroke-width="3"/><path d="M226 144H234V152H226Z" fill="#f7cb2d"/><path d="M18 158h40M90 166h50M280 162h26" stroke="#fff" stroke-width="1.500" opacity=".6"/>`],
-["En älg i skogen","Ein Elch im Wald",`<defs>${grad("d1","#ffe9b8","#cfe3c0")}</defs><path d="M0 0H320V180H0Z" fill="url(#d1)"/>${trees([[10,130,86],[48,128,72],[86,130,92],[236,128,80],[272,130,96],[312,130,78]],"#8fb394")}${trees([[-4,148,108],[34,150,90],[290,150,112],[326,150,96]],"#3f6d4e")}<path d="M0 142Q160 126 320 142V180H0Z" fill="#6f9a48"/><g fill="#5b3d2a"><path d="M108 92Q112 72 138 74L166 78Q186 74 196 86L198 112Q176 122 150 116L122 118Q106 112 108 92Z"/><path d="M112 106 108 156h8L124 112ZM126 110 128 156h8L138 112ZM170 110 168 156h8L182 110ZM184 104 190 156h8L196 100Z"/><path d="M184 84 206 54Q216 46 226 54L244 68Q250 78 240 82L222 78 200 100Z"/><path d="M212 80q2 12-4 18-4-8-2-18Z"/><path d="M206 54 196 48 208 46Z"/></g><path d="M112 128 108 156h8L118 128ZM128 128 128 156h8L136 128ZM170 128 168 156h8L178 128ZM188 128 190 156h8L195 128Z" fill="#cbb79f"/><path d="M212 50Q196 44 186 26 194 30 197 24 200 32 206 24 208 34 214 30 214 42 218 48ZM220 50Q224 34 240 22 240 30 247 26 245 34 253 32 246 44 226 53Z" fill="#c9a878"/><circle cx="222" cy="61" r="2" fill="#111"/><circle cx="242" cy="75" r="1.600" fill="#111"/><g fill="#c9342b"><circle cx="60" cy="158" r="2.500"/><circle cx="66" cy="163" r="2.500"/><circle cx="246" cy="160" r="2.500"/><circle cx="253" cy="164" r="2.500"/></g><path d="M80 168v-7M75 161h10q-1-7-5-7t-5 7Z" stroke="#eadfc8" stroke-width="2.500" fill="#b9772f"/>`],
-["Midsommar","Mittsommer",`<defs>${grad("e1","#9ad4f4","#e5f5fc")}</defs><path d="M0 0H320V180H0Z" fill="url(#e1)"/><circle cx="40" cy="34" r="16" fill="#ffe27a"/><path d="M0 108Q90 86 180 102T320 94V180H0Z" fill="#7cb356"/>${cottage(20,116,.6)}${birch(284,118,54)}${birch(256,116,40)}<path d="M0 130Q160 112 320 130V180H0Z" fill="#95c965"/><path d="M160 150V22M112 52H208" stroke="#4d8a3a" stroke-width="7" stroke-linecap="round"/><g fill="none" stroke="#4d8a3a" stroke-width="6"><circle cx="122" cy="72" r="14"/><circle cx="198" cy="72" r="14"/></g>${[[160,22],[140,52],[180,52],[112,52],[208,52],[160,74],[160,98],[160,122],[122,58],[108,74],[136,76],[122,86],[198,58],[184,76],[212,74],[198,86]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="3.500" fill="${["#fff","#f7cb2d","#e5587a","#4d7fd0"][i%4]}"/>`).join("")}${[[64,"#1f5fa8"],[98,"#e5587a"],[222,"#f28c28"],[256,"#fff"]].map(([x,c],i)=>`<g><path d="M${x} 134 ${x-11} 160H${x+11}Z" fill="${c}"/><path d="M${x-15} ${i%2?138:132} ${x} 139 ${x+15} ${i%2?132:138}" stroke="#f0c49c" stroke-width="3.500" fill="none"/><path d="M${x-4} 160v7M${x+4} 160v7" stroke="#f0c49c" stroke-width="3"/><circle cx="${x}" cy="127" r="7" fill="#f6cfa8"/><path d="M${x-7} 124q7-8 14 0" stroke="#4d8a3a" stroke-width="3.500" fill="none"/><circle cx="${x}" cy="120" r="2" fill="#fff"/></g>`).join("")}<g fill="#fff"><circle cx="20" cy="160" r="2.500"/><circle cx="36" cy="170" r="2.500"/><circle cx="140" cy="170" r="2.500"/><circle cx="184" cy="168" r="2.500"/><circle cx="296" cy="166" r="2.500"/></g>`],
-["Skärgården","Die Schären",`<defs>${grad("f1","#7fc3ec","#d6eefa")}${grad("f2","#4a94c0","#235f8b")}</defs><path d="M0 0H320V180H0Z" fill="url(#f1)"/><path d="M196 30q8-10 18-5 12-8 20 4 10 0 10 7H192q-3-4 4-6Z" fill="#fff"/><path d="M0 92Q40 80 90 92H0ZM230 92Q280 76 320 90V94H230Z" fill="#6f9a86"/><path d="M0 92H320V180H0Z" fill="url(#f2)"/><path d="M200 116Q214 94 246 92 288 88 306 106L320 118H200Z" fill="#b9a79b"/><path d="M214 108Q240 96 268 100" stroke="#d8c9be" stroke-width="3" fill="none"/>${trees([[292,102,26],[304,108,22]],"#2c5a3f")}<path d="M236 94 240 44H258L262 94Z" fill="#fff"/><path d="M239 58H259L260 72H238Z" fill="#c9342b"/><path d="M237 84H261L262 94H236Z" fill="#c9342b"/><path d="M236 44H262" stroke="#14232e" stroke-width="3"/><path d="M242 32H256V43H242Z" fill="#ffe27a" stroke="#14232e" stroke-width="2"/><path d="M239 32 249 23 259 32Z" fill="#14232e"/><path d="M0 146Q20 122 56 124 86 124 100 146Z" fill="#a8958a"/><path d="M16 136Q40 126 68 132" stroke="#cdbdb2" stroke-width="3" fill="none"/>${cottage(26,126,.42)}${flag(72,126,.55)}<path d="M126 142H182L172 156H138Z" fill="#a9703c"/><path d="M154 142V62" stroke="#5b4336" stroke-width="3"/><path d="M151 66V136H120Q144 108 151 66Z" fill="#fff"/><path d="M157 72V136H180Q172 104 157 72Z" fill="#f4f0e4"/><path d="M20 164h40M196 150h44M100 170h50M262 164h36" stroke="#fff" stroke-width="1.600" opacity=".6"/><path d="M104 44q6-7 11 0 5-7 11 0M136 32q5-6 9 0 4-6 9 0" stroke="#14232e" stroke-width="2" fill="none"/>`],
-["En dalahäst","Ein Dalapferd",`<path d="M0 0H320V180H0Z" fill="#e9dcc3"/><path d="M0 138H320V180H0Z" fill="#b98a57"/><path d="M0 150H320M0 166H320" stroke="#a3764a" stroke-width="2"/><g fill="none" stroke="#1f5fa8" stroke-width="2.500" opacity=".35"><path d="M24 96q20-40 44 0M24 60q20-30 40 0M252 60q20-30 40 0M252 96q20-40 44 0"/></g><ellipse cx="160" cy="147" rx="76" ry="6" fill="#8b6237"/><path d="M96 146V96Q96 66 126 66H172L186 34Q192 22 204 26L208 18 214 28Q236 38 236 56 232 66 218 64L210 62 212 96Q214 110 212 146H186V116Q160 126 124 116V146Z" fill="#cf3b22"/><path d="M184 40Q176 54 172 68" stroke="#14232e" stroke-width="5" fill="none"/><path d="M96 88Q82 96 90 118" stroke="#14232e" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="212" cy="42" r="3" fill="#14232e"/><path d="M134 66Q152 94 176 66Z" fill="#1f5fa8"/><path d="M138 68Q153 86 171 68" stroke="#f7cb2d" stroke-width="3" fill="none"/><path d="M188 52Q200 72 212 60M192 80Q202 92 212 84" stroke="#fff" stroke-width="3" fill="none"/><g fill="#f7cb2d"><circle cx="112" cy="92" r="4"/><circle cx="201" cy="100" r="3.500"/><circle cx="155" cy="101" r="3"/></g><g fill="none" stroke="#fff" stroke-width="2.500"><circle cx="112" cy="92" r="8"/><path d="M100 132h20M190 132h18"/></g><g fill="none" stroke="#3f8a55" stroke-width="3" stroke-linecap="round"><path d="M124 100q8 8 18 4M170 104q10 2 14-6"/></g>`],
-["Fika med kanelbulle","Kaffeepause mit Zimtschnecke",`<path d="M0 0H320V180H0Z" fill="#dfe9ec"/><path d="M22 0H140V96H22Z" fill="#a9d6ee" stroke="#fff" stroke-width="7"/><path d="M25 72Q80 54 137 74V93H25Z" fill="#7cb356"/>${trees([[44,84,34],[118,86,38]],"#2c5a3f")}<path d="M81 0V96M22 44H140" stroke="#fff" stroke-width="5"/><path d="M0 116H320V180H0Z" fill="#c99a66"/><path d="M0 134H320M0 156H320" stroke="#b78753" stroke-width="2"/><ellipse cx="214" cy="146" rx="76" ry="17" fill="#fff"/><ellipse cx="214" cy="143" rx="58" ry="11" fill="#e4edf1"/>${[[186,130],[240,130],[213,108]].map(([x,y])=>`<g><ellipse cx="${x}" cy="${y}" rx="30" ry="20" fill="#b8712f"/><path d="M${x} ${y}q5-5 9 0t-9 7-15-7 15-13 21 12-20 14" stroke="#7a4218" stroke-width="3.500" fill="none"/><path d="M${x-20} ${y-7}q14-13 34-8" stroke="#dc9c56" stroke-width="3" fill="none"/>${[[-14,-6],[-4,-13],[8,-10],[16,-2],[-18,4],[12,9],[-6,12]].map(([a,b])=>`<path d="M${x+a-1.500} ${y+b-1.500}h3.500v3.500h-3.500Z" fill="#fff"/>`).join("")}</g>`).join("")}<ellipse cx="78" cy="156" rx="50" ry="10" fill="#fff"/><path d="M44 104H108V128Q108 154 76 154T44 128Z" fill="#1f5fa8"/><path d="M108 112q20-2 18 14t-22 12" stroke="#1f5fa8" stroke-width="7" fill="none"/><ellipse cx="76" cy="104" rx="32" ry="8" fill="#fff"/><ellipse cx="76" cy="105" rx="27" ry="6" fill="#4a2a18"/><path d="M44 128H108" stroke="#f7cb2d" stroke-width="5"/><path d="M64 92q-7-8 0-16t0-16M84 92q-7-8 0-16t0-16" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"/>`],
-["Öresundsbron","Die Öresundbrücke",`<defs>${grad("i1","#f7a072","#fcd9a0","#fdeccb")}${grad("i2","#e0a184","#5e86a5")}</defs><path d="M0 0H320V180H0Z" fill="url(#i1)"/><circle cx="246" cy="84" r="20" fill="#fff3c4"/><path d="M0 110H320V180H0Z" fill="url(#i2)"/><path d="M0 110Q30 102 70 110Z" fill="#7b7f8f"/><g stroke="#3b4a5c" stroke-width="1.300">${[0,1,2,3,4,5].map(i=>`<path d="M118 ${22+i*8} ${40+i*12} 92M118 ${22+i*8} ${156-i*6} 92M202 ${22+i*8} ${164+i*6} 92M202 ${22+i*8} ${280-i*12} 92"/>`).join("")}</g><path d="M118 122V14M202 122V14" stroke="#3b4a5c" stroke-width="7"/><path d="M0 92H320" stroke="#2f3d4d" stroke-width="5"/><path d="M0 102H320" stroke="#2f3d4d" stroke-width="3"/><path d="M0 102 ${Array.from({length:20},(_,i)=>`${i*16+8} 93 ${i*16+16} 102`).join(" ")}" stroke="#2f3d4d" stroke-width="1.800" fill="none"/><path d="M20 102V118M62 102V118M258 102V118M300 102V118" stroke="#3b4a5c" stroke-width="6"/><path d="M104 122h28M188 122h28" stroke="#3b4a5c" stroke-width="7"/><path d="M136 84H156V90H136Z" fill="#c9342b"/><path d="M176 85H188V90H176Z" fill="#fff"/><path d="M140 146H188L180 156H150Z" fill="#fff"/><path d="M162 144V126L178 144Z" fill="#fff"/><path d="M226 130h40M20 142h46M90 166h50M230 160h52" stroke="#fff" stroke-width="1.700" opacity=".6"/>`],
-["Midnattssol i fjällen","Mitternachtssonne im Gebirge",`<defs>${grad("j1","#6f6fb0","#f08c6c","#ffd58a")}${grad("j2","#f2b27c","#5d6fa0")}</defs><path d="M0 0H320V180H0Z" fill="url(#j1)"/><circle cx="160" cy="80" r="46" fill="#ffe9a8" opacity=".35"/><circle cx="160" cy="80" r="24" fill="#fff0b8"/><path d="M0 96 34 62 66 88 104 44Q124 78 144 98H0ZM176 98Q206 90 226 56L262 86 290 58 320 84V98Z" fill="#54588c"/><path d="M104 44 90 60 98 64 104 58 112 66 117 62ZM226 56 214 72 222 70 228 76 240 68ZM290 58 280 68 290 70 300 67Z" fill="#fff"/><path d="M0 96H320V146H0Z" fill="url(#j2)"/><path d="M148 100h24M142 108h36M150 116h20M154 124h12" stroke="#fff0b8" stroke-width="3" opacity=".9"/><path d="M0 124Q80 112 140 130T320 124V180H0Z" fill="#3e5a45"/><path d="M0 146Q120 132 320 150V180H0Z" fill="#2e4637"/><path d="M222 148 244 112 266 148Z" fill="#f28c28"/><path d="M244 112 266 148 274 144Z" fill="#c96a16"/><path d="M238 148 244 128 250 148Z" fill="#7a3f0e"/><g fill="#2a2320"><path d="M70 122q14-6 28 0l3 9-3 3H72l-4-4Z"/><path d="M73 130v20h3l2-18ZM81 131v19h3v-18ZM90 131v19h3v-18ZM96 128l2 22h3l-1-22Z"/><path d="M96 124 106 110 118 114 117 119 108 120 101 130Z"/></g><path d="M106 111Q92 104 94 88M95 97l-7-5M97 102l-9 1M109 110Q104 98 112 86M108 98l8-4M108 103l8 1" stroke="#2a2320" stroke-width="2.200" fill="none"/>`]];
-// Zur richtigen Antwort das nächste Bild; jeden Tag beginnt die Reihe woanders
-function dscene(){
-  const n=Math.floor(new Date(day.date).getTime()/864e5)*3+day.words.length-day.left.length;
-  const [sv,de,art]=SCENES[n%SCENES.length],f=$("dpic");
-  f.innerHTML=`<svg viewBox="0 0 320 180" role="img" aria-label="${de}">${art}</svg><figcaption><strong lang="sv">${sv}</strong> ${de}</figcaption>`;
-}
 let quiet=false;
 function dspeak(){
   if(quiet||!dc||!window.speechSynthesis)return;
@@ -779,7 +792,7 @@ function ddraw(){
   $("dtotal").textContent=run?`${run===1?"1 Tag":run+" Tage"} in Folge geübt`:"";
   tsync();
   if(dc){
-    $("dcard").hidden=dstate==="ok";$("dpic").hidden=dstate!=="ok";if(dstate==="ok")dscene();
+    
     $("dcard").textContent=dc[0];$("dcard").lang="sv";
     if(!dstate)$("din").value="";
     $("din").readOnly=!!dstate;
@@ -827,7 +840,7 @@ function dright(){
   day.left=day.left.filter(w=>w!==dc[0]);
   if(!day.left.length&&!day.first)day.first=[day.round.filter(w=>!(w in day.bad)).length,day.round.length];
   if(!day.left.length&&streak.last!==dkey(0))streak={last:dkey(0),n:streak.last===dkey(-1)?streak.n+1:1};
-  dstate="ok";dkeep();ddraw();
+  dstate="ok";dkeep();ddraw();train();
 }
 function dwrong(){
   note("v",dc[0],dc[1],false,$("din").value.trim());
@@ -875,7 +888,7 @@ function xshow(){
       if(!gday.left.length&&!gday.first)gday.first=[gday.round.filter(k=>!(k in gday.bad)).length,gday.round.length];
       buttons.forEach(x=>{x.disabled=true;if(x.textContent===a[0])x.className="ok"});
       if(!ok)b.className="bad";
-      gst=ok?"ok":"no";gkeep();xdraw();vsay([a[0]]);
+      gst=ok?"ok":"no";gkeep();xdraw();if(ok)train();vsay([a[0]]);
     };
     return b;
   });
@@ -1087,7 +1100,7 @@ function sgrade(ok){
     sadded=!(sc in sday.bad);if(sadded)sday.bad[sc]=$("sin").value.trim();
   }
   if(!sday.left.length&&!sday.first)sday.first=[sday.round.filter(x=>!(x in sday.bad)).length,sday.round.length];
-  sstate=ok?"ok":"no";skeep();sdraw();
+  sstate=ok?"ok":"no";skeep();sdraw();if(ok)train();
 }
 $("sform").onsubmit=e=>{
   e.preventDefault();
