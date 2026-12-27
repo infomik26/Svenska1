@@ -59,6 +59,23 @@ li{margin:.45rem 0}
 .q .bad{background:var(--card);color:#fff;text-decoration:line-through}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* Laufband mit Nachrichten */
+#news{display:flex;align-items:center;height:2.4rem;background:#1f4f8f;color:#fff;font-size:.95rem}
+#news[hidden]{display:none}
+#news b{flex:none;align-self:stretch;display:flex;align-items:center;padding:0 .7rem;background:#f7cf2e;color:#14232e;font-size:.85rem}
+#news .win{flex:1;min-width:0;overflow:hidden;height:100%}
+#news .run{display:flex;width:max-content;height:100%;align-items:center;white-space:nowrap}
+#news .run.go{animation:newsrun var(--t) linear infinite}
+#news.stop .run.go,#news .win:hover .run.go,#news .win:focus-within .run.go{animation-play-state:paused}
+#news ul{display:flex;margin:0;padding:0;list-style:none}
+#news a{display:flex;align-items:center;gap:.5rem;height:2.4rem;padding:0 1.6rem 0 .8rem;color:#fff;text-decoration:none}
+#news a:hover,#news a:focus-visible{text-decoration:underline}
+#news time{color:#ffe27a;font-size:.8rem;font-variant-numeric:tabular-nums}
+#news p{margin:0;padding:0 .8rem;font-size:.85rem}
+#news button{flex:none;width:2.75rem;height:100%;min-height:0;padding:0;border:0;border-radius:0;background:#173f75;color:#fff}
+#news button svg{width:1rem;height:1rem;display:block;margin:auto}
+@keyframes newsrun{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){#news .run.go{animation:none}#news .win{overflow-x:auto}#news [aria-hidden]{display:none}}
 /* Umschalter für die Sprache */
 header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;margin-bottom:.8rem}
 header h1{margin:0}
@@ -68,8 +85,14 @@ header h1{margin:0}
 .wx strong{display:block;font-size:1.05rem}
 .wx small{display:block;font-size:.85rem;opacity:.85}
 .wx a{color:inherit}
-.lang{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex:1 1 17rem;max-width:26rem;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
-.lang button{display:flex;align-items:center;justify-content:center;gap:.4rem;border:0;border-radius:0;padding:.4rem .2rem;font-weight:700;font-size:clamp(.85rem,4.2vw,1.0625rem)}
+.ctl{display:flex;gap:.5rem;flex:1 1 17rem;max-width:30rem}
+.snd{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;flex:none;width:3.6rem;padding:.2rem 0;font-size:.75rem;font-weight:700;line-height:1.1;border-color:var(--ink)}
+.snd svg{width:1.5rem;height:1.25rem}
+.snd[aria-pressed=true]{background:#2e6b3f;border-color:#2e6b3f;color:#fff}
+.snd[aria-pressed=false]{border-color:var(--line);font-weight:400}
+@media(max-width:359px){.lang button{gap:.25rem}.lang svg{width:1.1rem;height:.7rem}.snd{width:3.2rem;font-size:.7rem}}
+.lang{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex:1 1 auto;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.lang button{display:flex;align-items:center;justify-content:center;gap:.4rem;border:0;border-radius:0;padding:.4rem .2rem;font-weight:700;font-size:clamp(.78rem,3.9vw,1.0625rem)}
 .lang button:focus-visible{outline-offset:-4px}
 .lang svg{width:1.4rem;height:.875rem;flex:none;border-radius:2px;box-shadow:0 0 0 1px #ffffff99}
 /* iPhone: neun Bereiche als 3x3-Raster */
@@ -160,17 +183,19 @@ header h1{margin:0}
 #hq .score{font-size:1.3rem;font-weight:700;margin:.3rem 0 .6rem}
 #hq .go{width:100%;margin:0 0 .6rem}
 /* Dampfzug bei richtiger Antwort */
-#train{position:fixed;left:0;right:0;bottom:0;height:calc(var(--w)*.42);--w:27rem;pointer-events:none;overflow:hidden;z-index:6}
+#train{position:fixed;left:0;right:0;bottom:0;height:calc(var(--w)*.33);--w:37rem;pointer-events:none;overflow:hidden;z-index:6}
 #train .rail{position:absolute;left:0;right:0;bottom:.3rem;height:.55rem;border-top:3px solid #5b6872;background:repeating-linear-gradient(90deg,#8a6a4a 0 .7rem,transparent .7rem 1.5rem);animation:trrail var(--d) both}
-#train svg{position:absolute;left:0;bottom:calc(.85rem - var(--w)*.0243);width:var(--w);height:calc(var(--w)*.2674);overflow:visible;animation:trgo var(--d) linear both}
+#train svg{position:absolute;left:0;bottom:calc(.85rem - var(--w)*.0191);width:var(--w);height:calc(var(--w)*.2104);overflow:visible;animation:trgo var(--d) linear both}
 #train .bob{animation:trbob .3s ease-in-out infinite alternate}
 #train .bob.b{animation-delay:-.15s}
 #train .tw{transform-box:fill-box;transform-origin:center;animation:trroll .9s linear infinite}
+#train .wv{animation:trwave .45s ease-in-out infinite alternate}
 #train .rod{animation:trrod .9s linear infinite}
 #train .smoke circle{transform-box:fill-box;transform-origin:center;opacity:0;animation:trsmoke 1.8s ease-out infinite}
 @keyframes trgo{from{transform:translateX(calc(var(--w)*-1.03))}to{transform:translateX(calc(100vw + var(--w)*.2))}}
 @keyframes trrail{0%,100%{opacity:0}8%,92%{opacity:1}}
 @keyframes trbob{to{transform:translateY(-1.2px)}}
+@keyframes trwave{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
 @keyframes trroll{to{transform:rotate(360deg)}}
 @keyframes trrod{0%,100%{transform:translate(0,-6px)}12.5%{transform:translate(4.2px,-4.2px)}25%{transform:translate(6px,0)}37.5%{transform:translate(4.2px,4.2px)}50%{transform:translate(0,6px)}62.5%{transform:translate(-4.2px,4.2px)}75%{transform:translate(-6px,0)}87.5%{transform:translate(-4.2px,-4.2px)}}
 @keyframes trsmoke{0%{opacity:.9;transform:translate(0,2px) scale(.4)}100%{opacity:0;transform:translate(-120px,-44px) scale(2.5)}}
@@ -194,7 +219,7 @@ header h1{margin:0}
 @media(prefers-reduced-motion:reduce){#cheer .ride,#cheer svg *{animation:none!important}}
 /* iPhone quer */
 @media(min-width:560px) and (max-height:499px){
-  .lang{flex:0 1 19rem}
+  .ctl{flex:0 1 23rem}
   .wx{order:3;min-height:2rem}
   .wx svg{width:2rem;height:2rem}
   .wx div{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .8rem}
@@ -204,18 +229,18 @@ header h1{margin:0}
   .tabs button{font-size:clamp(.72rem,1.85vw,.95rem)}
   #vcard,#mcard,#dcard,#kcard{padding:.8rem 1rem}
   #cheer{zoom:.7}
-  #train{--w:24rem}
+  #train{--w:33rem}
 }
 /* iPad: Bereiche links, Inhalt rechts */
 @media(min-width:700px) and (min-height:500px){
-  #train{--w:38rem}
+  #train{--w:52rem}
   html{font-size:112.5%}
   main{max-width:62rem;padding-top:1.5rem;display:grid;grid-template-columns:10.5rem minmax(0,1fr);column-gap:1.8rem;align-items:start}
   header{grid-column:1/-1;margin-bottom:1.2rem}
   h1{font-size:1.9rem}
   .wx{order:3}
   .wx div{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 1rem}
-  .lang{flex:0 1 21rem}
+  .ctl{flex:0 1 22.3rem}
   #scard{padding:2.4rem 1.5rem;font-size:1.8rem}
   .tabs{grid-template-columns:1fr;gap:.5rem;margin:0;position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem)}
   .tabs button{font-size:1rem;text-align:left;padding:.5rem .9rem}
@@ -229,7 +254,7 @@ header h1{margin:0}
   .tabs{gap:.35rem}
   .tabs button{min-height:2.45rem;padding:.25rem .9rem}
 }
-@media(min-width:700px) and (min-height:500px) and (max-height:800px){
+@media(min-width:700px) and (min-height:500px) and (max-height:860px){
   main{padding-top:1rem}
   header{margin-bottom:.7rem;row-gap:.2rem}
   .wx{min-height:2.1rem}
@@ -249,7 +274,7 @@ header h1{margin:0}
 </head>
 <body>
 <template id="app"><main>
-<header><div><h1></h1><p class="ver">Version 51 vom 27.12.2026, 13:00 Uhr</p></div><div class="wx"></div><div class="lang" role="group" aria-label="Sprache"><button data-l="sv"><svg viewBox="0 0 16 10" aria-hidden="true"><path fill="#1f5fa8" d="M0 0h16v10H0z"/><path fill="#f7cf2e" d="M5 0h2v10H5zM0 4h16v2H0z"/></svg>Schwedisch</button><button data-l="fr"><svg viewBox="0 0 16 10" aria-hidden="true"><path fill="#fff" d="M0 0h16v10H0z"/><path fill="#1f4fa3" d="M0 0h5.4v10H0z"/><path fill="#d32f2f" d="M10.6 0H16v10h-5.4z"/></svg>Französisch</button></div></header>
+<header><div><h1></h1><p class="ver">Version 52 vom 27.12.2026, 15:14 Uhr</p></div><div class="wx"></div><div class="ctl"><div class="lang" role="group" aria-label="Sprache"><button data-l="sv"><svg viewBox="0 0 16 10" aria-hidden="true"><path fill="#1f5fa8" d="M0 0h16v10H0z"/><path fill="#f7cf2e" d="M5 0h2v10H5zM0 4h16v2H0z"/></svg>Schwedisch</button><button data-l="fr"><svg viewBox="0 0 16 10" aria-hidden="true"><path fill="#fff" d="M0 0h16v10H0z"/><path fill="#1f4fa3" d="M0 0h5.4v10H0z"/><path fill="#d32f2f" d="M10.6 0H16v10h-5.4z"/></svg>Französisch</button></div><button class="snd" type="button"></button></div></header>
 <div class="tabs" role="group" aria-label="Bereiche"><button id="tabT" aria-pressed="true">Täglich</button><button id="tabA" aria-pressed="false">Tägliche Auswertung</button><button id="tabS" aria-pressed="false">Sätze</button><button id="tabG" aria-pressed="false">Grammatik</button><button id="tabP" aria-pressed="false">Prüfung</button><button id="tabF" aria-pressed="false">Fehler</button><button id="tabV" aria-pressed="false">Vokabeln</button><button id="tabM" aria-pressed="false">Vokabelfehler</button><button id="tabU" aria-pressed="false">Übungen</button><button id="tabK" aria-pressed="false">Kleine Geschichte</button><button id="tabW" aria-pressed="false">Vokabeln Geschichte</button><button id="tabH" aria-pressed="false">Holzhandwerk</button></div>
 <section id="story" hidden><select id="ht" aria-label="Geschichte"></select><h2 id="htitle"></h2><p id="htime"></p><div class="row"><button id="hsay"></button><button id="htext" aria-expanded="false"></button></div><p id="hstat" role="status"></p><div id="hread" hidden><button id="hde"></button><div id="hlines"></div><p class="hint">Tippe auf einen Satz, um ihn einzeln zu hören und die Übersetzung zu sehen.</p></div><div id="hq" class="q"></div></section>
 <section id="tvoc" hidden><select id="kt" aria-label="Geschichte"></select><p id="kstat" role="status"></p><div class="bar" id="kbar"><span></span></div><div class="counts"><span id="kgood"></span><span id="kbad" class="no"></span></div><div id="kplay"><button id="kcard"></button><form id="kform"><label for="kin">Deutsche Übersetzung</label><input id="kin" type="text" lang="de" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><p id="kmsg" role="status"></p><div class="row"><button type="button" id="kno">Weiß ich nicht</button><button id="kgo">Prüfen</button></div></form><button id="kok" hidden>Meine Antwort stimmt auch</button><button id="ksay">Anhören</button></div><div id="kend"><div id="klist" class="evl"></div><button id="kagain">Alle Vokabeln wiederholen</button></div></section>
@@ -264,6 +289,7 @@ header h1{margin:0}
 <section id="exam" class="q" hidden></section>
 <section id="gram" hidden><select id="chap" aria-label="Kapitel"></select><div id="gseg" role="group" aria-label="Ansicht"><button id="g1">Regeln und Beispiele</button><button id="g2">20 Übungen</button></div><p id="gintro">Ein Test durch die ganze Grammatik: aus jedem Kapitel eine Übung, jedes Mal eine andere. Zum Lernen wählst du oben ein Kapitel.</p><div id="lesson"></div><div id="gslot"></div></section>
 </main></template>
+<div id="news" hidden><b>Schweden</b><div class="win"><div class="run"></div></div><button type="button" hidden></button></div>
 <main></main>
 <script>
 // Wortschatz, Sätze und Grammatik je Sprache
@@ -890,12 +916,26 @@ function cheer(text){
   document.body.append(d);cheerT=setTimeout(()=>d.remove(),ms+50);
   if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(text);u.lang=VOICE;u.rate=.85;u.pitch=1.6;speechSynthesis.speak(u)}
 }
-// Dampfzug: zwei Waggons, Tender und Lok, fährt von links nach rechts
+// Dampfzug: drei Waggons mit Fahrgästen, Tender und Lok, fährt von links nach rechts
 const tw=(x,r,spokes)=>`<circle cx="${x}" cy="${140-r}" r="${r}" fill="#20292f" stroke="#fff" stroke-width="1.5"/><g class="tw"><circle cx="${x}" cy="${140-r}" r="${r-3}" fill="#b3261e"/><path d="${Array.from({length:spokes},(_,i)=>{const a=i*Math.PI/spokes,c=Math.cos(a)*(r-4),d=Math.sin(a)*(r-4);return `M${(x-c).toFixed(1)} ${(140-r-d).toFixed(1)}L${(x+c).toFixed(1)} ${(140-r+d).toFixed(1)}`}).join("")}" stroke="#f4e3c1" stroke-width="1.8"/></g><circle cx="${x}" cy="${140-r}" r="2.6" fill="#e3b341"/>`;
-const coach=(x,b)=>`<path d="M${x+144} 118h14" stroke="#20292f" stroke-width="5"/><g class="bob ${b}"><path d="M${x} 122V70Q${x} 62 ${x+8} 62H${x+136}Q${x+144} 62 ${x+144} 70V122Z" fill="#8f2a1f" stroke="#fff" stroke-width="2.5"/><path d="M${x-4} 66Q${x+4} 52 ${x+24} 52H${x+120}Q${x+140} 52 ${x+148} 66Z" fill="#39434a" stroke="#fff" stroke-width="2"/><path d="M${x+2} 101H${x+142}M${x+2} 72H${x+142}" stroke="#e3b341" stroke-width="2"/>${[14,40,66,92,118].map(k=>`<rect x="${x+k-3}" y="77" width="18" height="18" rx="3" fill="#ffe9a8" stroke="#5e1a12" stroke-width="2"/>`).join("")}<path d="M${x+4} 122H${x+140}" stroke="#20292f" stroke-width="6"/></g>${tw(x+24,11,3)}${tw(x+50,11,3)}${tw(x+96,11,3)}${tw(x+122,11,3)}`;
-const TRAIN=`<svg viewBox="0 0 576 154" aria-hidden="true">
+// Fahrgäste am Fenster: Haut, Haare, Kleidung, Art (k kurz, l lang, m Mütze, b Bart, o Dutt, d Hund), 1 = winkt
+const FOLK=[["#f3c9a5","#5b3a1e","#2f7fd1","k",1],["#e8b48c","#c9762b","#7a3fa0","l",0],["#8d5a3a","#20171a","#f0a429","k",0],["#f6d3b5","#d9d4cc","#2e6b3f","o",1],
+["#f3c9a5","#e2b13c","#d1495b","l",1],["#c98f64","#20171a","#dfe6ea","b",0],["#b98352","#5a3c22","","d",0],["#f6d3b5","#b3261e","#1f5fa8","m",1],
+["#6f4429","#17110f","#e0701a","l",1],["#f3c9a5","#8b98a1","#4b5a63","b",0],["#e8b48c","#3d2413","#3aa17e","k",1],["#f6d3b5","#1f5fa8","#b3261e","m",0]];
+const guest=(c,k)=>{
+  const [skin,hair,cloth,kind,wave]=FOLK[k];
+  if(kind==="d")return `<path d="M${c-9} 101Q${c-8} 91 ${c} 91T${c+9} 101Z" fill="${skin}"/><circle cx="${c}" cy="85" r="7.500" fill="${skin}"/><path d="M${c-6} 79Q${c-13} 80 ${c-11} 91Q${c-7} 90 ${c-5} 82ZM${c+6} 79Q${c+13} 80 ${c+11} 91Q${c+7} 90 ${c+5} 82Z" fill="${hair}"/><ellipse cx="${c}" cy="88.500" rx="4" ry="3" fill="#f0dcc0"/><circle cx="${c}" cy="87" r="1.500" fill="#20171a"/><path d="M${c} 90v3.500" stroke="#d1495b" stroke-width="2.600" stroke-linecap="round"/><circle cx="${c-3}" cy="83" r="1" fill="#20171a"/><circle cx="${c+3}" cy="83" r="1" fill="#20171a"/>`;
+  return (kind==="l"?`<path d="M${c-8.5} 96V84a8.500 8.500 0 0 1 17 0V96Z" fill="${hair}"/>`:kind==="o"?`<circle cx="${c}" cy="76" r="3.500" fill="${hair}"/>`:"")
+    +`<path d="M${c-11} 101Q${c-10} 92 ${c} 92T${c+11} 101Z" fill="${cloth}"/><circle cx="${c}" cy="85" r="7" fill="${skin}"/>`
+    +(kind==="b"?`<path d="M${c-7} 85.500Q${c-6} 93.500 ${c} 93.500T${c+7} 85.500Q${c+3} 88 ${c} 87T${c-7} 85.500Z" fill="${hair}"/>`:"")
+    +(kind==="m"?`<path d="M${c-7.5} 82.500a7.500 7 0 0 1 15 0Z" fill="${hair}"/><path d="M${c-8} 82.500H${c+8}" stroke="#fff" stroke-width="2.200" stroke-linecap="round"/><circle cx="${c}" cy="75" r="2" fill="#fff"/>`:`<path d="M${c-7.4} 84.500a7.400 7.600 0 0 1 14.800 0Q${c+4} 79.500 ${c-1} 80.500T${c-7.4} 84.500Z" fill="${hair}"/>`)
+    +`<circle cx="${c-2.5}" cy="85.300" r="1" fill="#20171a"/><circle cx="${c+2.5}" cy="85.300" r="1" fill="#20171a"/><path d="M${c-2.5} 88.300q2.500 2.200 5 0" fill="none" stroke="${kind==="b"?"#fff":"#7a2a22"}" stroke-width="1.200" stroke-linecap="round"/>`
+    +(wave?`<g class="wv" style="transform-origin:${c+8}px 98px;animation-delay:-${k*.13}s"><path d="M${c+8} 98L${c+14} 84" stroke="${cloth}" stroke-width="4.500" stroke-linecap="round"/><circle cx="${c+14.8}" cy="80.500" r="3.200" fill="${skin}"/></g>`:"");
+};
+const coach=(x,b,no)=>`<path d="M${x+144} 118h14" stroke="#20292f" stroke-width="5"/><g class="bob ${b}"><path d="M${x} 122V70Q${x} 62 ${x+8} 62H${x+136}Q${x+144} 62 ${x+144} 70V122Z" fill="#8f2a1f" stroke="#fff" stroke-width="2.5"/><path d="M${x-4} 66Q${x+4} 52 ${x+24} 52H${x+120}Q${x+140} 52 ${x+148} 66Z" fill="#39434a" stroke="#fff" stroke-width="2"/><path d="M${x+2} 108H${x+142}M${x+2} 69H${x+142}" stroke="#e3b341" stroke-width="2"/>${[21,55,89,123].map((k,i)=>`<rect x="${x+k-14}" y="73" width="28" height="28" rx="4" fill="#ffe9a8" stroke="#5e1a12" stroke-width="2"/>${guest(x+k,no*4+i)}<path d="M${x+k-15} 102H${x+k+15}" stroke="#e3b341" stroke-width="3" stroke-linecap="round"/>`).join("")}<path d="M${x+4} 122H${x+140}" stroke="#20292f" stroke-width="6"/></g>${tw(x+24,11,3)}${tw(x+50,11,3)}${tw(x+96,11,3)}${tw(x+122,11,3)}`;
+const TRAIN=`<svg viewBox="-156 0 732 154" aria-hidden="true">
 <g class="smoke" fill="#93a2ac" stroke="#fff" stroke-width="1">${[0,1,2,3,4,5,6,7,8].map(i=>`<circle cx="527" cy="24" r="${[13,10,15][i%3]}" style="animation-delay:${(-i*.2).toFixed(1)}s"/>`).join("")}</g>
-${coach(6,"")}${coach(162,"b")}
+${coach(-150,"b",0)}${coach(6,"",1)}${coach(162,"b",2)}
 <path d="M306 118h20M384 118h16" stroke="#20292f" stroke-width="5"/>
 <g class="bob"><path d="M322 122V80H386V122Z" fill="#1f5a3c" stroke="#fff" stroke-width="2.5"/><path d="M326 80q6-12 16-9 8-9 18-1 12-5 20 10Z" fill="#20292f"/><path d="M328 88H380V114H328Z" fill="none" stroke="#e3b341" stroke-width="2"/></g>${tw(338,11,3)}${tw(370,11,3)}
 <g class="bob b"><path d="M396 122V54H446V122Z" fill="#1f5a3c" stroke="#fff" stroke-width="2.5"/><path d="M389 56Q392 46 402 46H444Q452 46 454 56Z" fill="#20292f" stroke="#fff" stroke-width="2"/><rect x="405" y="62" width="30" height="22" rx="3" fill="#ffe9a8" stroke="#0f3322" stroke-width="2"/><path d="M402 92H440V114H402Z" fill="none" stroke="#e3b341" stroke-width="2"/>
@@ -912,9 +952,9 @@ function trainPlace(){
 if(window.visualViewport)["resize","scroll"].forEach(t=>visualViewport.addEventListener(t,trainPlace));
 function train(){
   const old=$("train");if(old)old.remove();clearTimeout(trainT);
-  const d=document.createElement("div"),ms=Math.min(5600,3000+innerWidth*2.6);
+  const d=document.createElement("div"),ms=Math.min(6800,3900+innerWidth*2.8);
   d.id="train";d.style.setProperty("--d",ms+"ms");d.innerHTML='<div class="rail"></div>'+TRAIN;
-  document.body.append(d);trainPlace();trainT=setTimeout(()=>d.remove(),ms+50);
+  document.body.append(d);trainPlace();trainT=setTimeout(()=>d.remove(),ms+50);toneplay(ms/1000);
 }
 function hush(){
   const say=document.querySelector("#cheer .say");if(say)say.remove();
@@ -1703,6 +1743,67 @@ kday=dkey(0);kopen(htoday());
 quiet=true;topen();quiet=false;
 return {root,quiet:hquiet,today:()=>dkey(0),tab:()=>Object.keys(views).find(t=>!$(views[t]).hidden)};
 }
+// Zugton: Stampfen der Dampflok, Schienenschläge und Pfeife, im Gerät erzeugt; oben aus- und einschaltbar
+let toneon=true,tonectx=null,tonebus=null,tonenr=0;
+try{toneon=localStorage.getItem("app-ton")!=="0"}catch(e){}
+function tonetrain(ctx,bus,t0,dur,chug=true){
+  const len=ctx.sampleRate,buf=ctx.createBuffer(1,len,ctx.sampleRate),data=buf.getChannelData(0);
+  for(let i=0;i<len;i++)data[i]=Math.random()*2-1;
+  const puff=(t,vol,freq,q,decay)=>{
+    const n=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();
+    n.buffer=buf;f.type="bandpass";f.frequency.setValueAtTime(freq,t);f.frequency.exponentialRampToValueAtTime(freq*.55,t+decay);f.Q.value=q;
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+decay);
+    n.connect(f).connect(g).connect(bus);n.start(t,Math.random()*.5,decay+.05);
+  };
+  // Lauter werden, vorbeifahren, leiser werden
+  const swell=x=>Math.sin(Math.PI*Math.min(1,Math.max(0,x)))**.7;
+  if(chug){
+    for(let t=.05,i=0;t<dur-.15;t+=.225,i++)puff(t0+t,Math.max(.02,(i%4?1.9:3.1)*swell(t/dur)),i%2?620:760,.8,.2);
+    for(let t=.4;t<dur-.3;t+=.62)for(const d of [0,.13])puff(t0+t+d,Math.max(.02,3.2*swell(t/dur)),170,2.5,.09);
+  }
+  // Pfeife: erst kurz, dann lang
+  const toot=(t,l)=>{
+    const g=ctx.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.06);g.gain.setValueAtTime(.3,t+l-.12);g.gain.exponentialRampToValueAtTime(.0001,t+l);g.connect(bus);
+    for(const [f,v] of [[440,.5],[554,.45],[659,.4],[880,.12]]){
+      const o=ctx.createOscillator(),k=ctx.createGain();o.type="triangle";k.gain.value=v;
+      o.frequency.setValueAtTime(f*.93,t);o.frequency.exponentialRampToValueAtTime(f,t+.09);o.frequency.setValueAtTime(f,t+l-.12);o.frequency.exponentialRampToValueAtTime(f*.95,t+l);
+      o.connect(k).connect(g);o.start(t);o.stop(t+l+.02);
+    }
+    puff(t,.12,2200,.7,l);
+  };
+  const h=chug?dur*.42:.02;toot(t0+h,.24);if(chug)toot(t0+h+.36,.75);
+}
+function tonestop(){
+  tonenr++;const b=tonebus;tonebus=null;if(!b)return;
+  try{b.gain.cancelScheduledValues(0);b.gain.setTargetAtTime(0,tonectx.currentTime,.03)}catch(e){}
+  setTimeout(()=>b.disconnect(),300);
+}
+function toneplay(dur,chug=true){
+  tonestop();if(!toneon)return;
+  const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+  try{
+    tonectx=tonectx||new A();
+    const nr=tonenr,asked=Date.now(),go=()=>{
+      if(nr!==tonenr||Date.now()-asked>700)return;
+      const bus=tonebus=tonectx.createGain(),t=tonectx.currentTime+.03;bus.gain.value=.6;
+      if(tonectx.createStereoPanner&&chug){
+        const pan=tonectx.createStereoPanner();pan.pan.setValueAtTime(-.8,t);pan.pan.linearRampToValueAtTime(.8,t+dur);bus.connect(pan).connect(tonectx.destination);
+      }else bus.connect(tonectx.destination);
+      tonetrain(tonectx,bus,t,dur,chug);
+    };
+    if(tonectx.state==="running")go();else tonectx.resume().then(go,()=>{});
+  }catch(e){}
+}
+function tonedraw(){
+  const b=document.querySelector(".snd");if(!b)return;
+  b.innerHTML=`<svg viewBox="0 0 24 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M3 7.500h4L12 3v14l-5-4.500H3Z"/>${toneon?'<path d="M15.500 7a4.500 4.500 0 0 1 0 6M18.500 4.500a8.500 8.500 0 0 1 0 11"/>':'<path d="M16 7.500l5 5M21 7.500l-5 5"/>'}</svg>${toneon?"Zug an":"Zug aus"}`;
+  b.setAttribute("aria-label","Zuggeräusch");b.setAttribute("aria-pressed",toneon);
+  b.onclick=()=>{
+    toneon=!toneon;try{localStorage.setItem("app-ton",toneon?"1":"0")}catch(e){}
+    tonedraw();toneon?toneplay(.4,false):tonestop();
+  };
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)tonestop()});
 // Wetter in Fågelsjö von Open-Meteo, alle 30 Minuten neu
 const WXURL="https://api.open-meteo.com/v1/forecast?latitude=61.796&longitude=14.635&current=temperature_2m,weather_code,is_day,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&timezone=Europe%2FStockholm&forecast_days=1";
 const WXSUN='<g stroke="#e0a800" stroke-width="3" stroke-linecap="round"><path d="M24 4v5M24 39v5M4 24h5M39 24h5M9.9 9.9l3.5 3.5M34.6 34.6l3.5 3.5M9.9 38.1l3.5-3.5M34.6 13.4l3.5-3.5"/></g><circle cx="24" cy="24" r="10" fill="#f2c230" stroke="#e0a800" stroke-width="2"/>';
@@ -1769,19 +1870,83 @@ async function wxload(){
 setInterval(wxload,60e3);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)wxload()});
 addEventListener("online",()=>{wxat=0;wxload()});
+// Nachrichten von Sveriges Radio (Ekot): Überschriften unverändert, verlinkt und nicht gespeichert, alle 10 Minuten neu
+const NEWSURL=["https://api.sr.se/api/rss/program/83","https://api.sr.se/api/rss/program/83?format=145","https://api.sr.se/api/rss/channel/83?format=1"];
+let newsat=0,newsblocked=false,newslist=[],newsstop=false;
+try{newsstop=localStorage.getItem("app-news")==="0"}catch(e){}
+document.addEventListener("securitypolicyviolation",e=>{if(String(e.blockedURI).includes("api.sr.se"))newsblocked=true});
+function newsparse(text){
+  const doc=new DOMParser().parseFromString(text,"text/xml"),by=(n,...names)=>[...n.children].find(c=>names.includes(c.localName));
+  const nodes=[...doc.getElementsByTagName("*")].filter(n=>n.localName==="item"||n.localName==="entry"),seen=new Set();
+  return nodes.map(n=>{
+    const t=by(n,"title"),l=[...n.children].filter(c=>c.localName==="link"),a=l.find(c=>!c.getAttribute("rel")||c.getAttribute("rel")==="alternate")||l[0],d=by(n,"pubDate","published","updated","date");
+    const url=a?(a.getAttribute("href")||a.textContent).trim().replace(/^http:/,"https:"):"";
+    return {title:t?t.textContent.replace(/\s+/g," ").trim():"",url,at:d?Date.parse(d.textContent.trim()):NaN};
+  }).filter(x=>x.title&&/^https:\/\/[^/]*(sverigesradio|sr)\.se\//.test(x.url)&&!seen.has(x.title)&&seen.add(x.title))
+    .sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,15);
+}
+function newswhen(at){
+  if(!at)return "";
+  const day=t=>new Date(t).toLocaleDateString("sv-SE",{timeZone:"Europe/Stockholm"}),d=new Date(at),o={timeZone:"Europe/Stockholm"};
+  if(day(at)===day(Date.now()))return d.toLocaleTimeString("de-DE",{...o,hour:"2-digit",minute:"2-digit"});
+  return day(at)===day(Date.now()-864e5)?"gestern":d.toLocaleDateString("de-DE",{...o,day:"2-digit",month:"2-digit"});
+}
+function newsdraw(msg){
+  const box=document.getElementById("news"),run=box.querySelector(".run"),btn=box.querySelector("button");
+  run.textContent="";run.classList.remove("go");btn.hidden=!newslist.length;
+  if(!newslist.length){const m=document.createElement("p");m.textContent=msg;run.append(m);return}
+  const list=copy=>{
+    const ul=document.createElement("ul");if(copy)ul.setAttribute("aria-hidden","true");else ul.lang="sv";
+    const add=(when,title,url)=>{
+      const li=document.createElement("li"),a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";if(copy)a.tabIndex=-1;
+      if(when){const t=document.createElement("time");t.textContent=when;a.append(t)}
+      a.append(title);li.append(a);ul.append(li);
+    };
+    newslist.forEach(x=>add(newswhen(x.at),x.title,x.url));add("","Källa: Sveriges Radio, Ekot","https://www.sverigesradio.se/ekot");
+    return ul;
+  };
+  run.append(list(false),list(true));
+  run.style.setProperty("--t",Math.max(20,run.scrollWidth/2/55)+"s");run.classList.add("go");
+  const state=()=>{
+    box.classList.toggle("stop",newsstop);btn.setAttribute("aria-label",newsstop?"Nachrichten weiterlaufen lassen":"Nachrichten anhalten");
+    btn.innerHTML=`<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="${newsstop?"M4 2l10 6-10 6Z":"M3 2h3.500v12H3ZM9.500 2H13v12H9.500Z"}"/></svg>`;
+  };
+  btn.onclick=()=>{newsstop=!newsstop;try{localStorage.setItem("app-news",newsstop?"0":"1")}catch(e){}state()};state();
+}
+async function newsload(){
+  if(document.getElementById("news").hidden||Date.now()-newsat<10*60e3)return;
+  newsat=Date.now();
+  for(const u of NEWSURL){
+    try{
+      const res=await fetch(u);if(!res.ok)continue;
+      const list=newsparse(await res.text());
+      if(list.length){if(JSON.stringify(list)!==JSON.stringify(newslist)){newslist=list;newsdraw()}return}
+    }catch(e){await new Promise(f=>setTimeout(f,60));if(newsblocked)break}
+  }
+  if(!newsblocked)newsat=Date.now()-8*60e3;
+  if(!newslist.length)newsdraw(newsblocked?"Nachrichten siehst du nur in deiner App auf GitHub.":"Die Nachrichten sind gerade nicht erreichbar.");
+}
+// Nur bei Schwedisch zu sehen
+function newsshow(on){
+  document.getElementById("news").hidden=!on;if(!on)return;
+  newsdraw(newsblocked?"Nachrichten siehst du nur in deiner App auf GitHub.":"Nachrichten werden geladen …");newsload();
+}
+setInterval(newsload,60e3);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)newsload()});
+addEventListener("online",()=>{newsat=0;newsload()});
 // Umschalter: beide Sprachen haben ihren eigenen Lernstand
 const apps={};let now=null;
 function show(L){
   if(L===now)return;
   const old=apps[now],tab=old&&old.tab();
   if(old)old.quiet();
-  document.querySelectorAll("body>#cheer,body>#train").forEach(n=>n.remove());
+  tonestop();document.querySelectorAll("body>#cheer,body>#train").forEach(n=>n.remove());
   let root=apps[L]&&apps[L].root;
   if(!root){
     root=document.getElementById("app").content.firstElementChild.cloneNode(true);
     root.querySelectorAll(".lang button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.l===L);b.onclick=()=>show(b.dataset.l)});
   }
-  document.querySelector("body>main").replaceWith(root);wxdraw();
+  document.querySelector("body>main").replaceWith(root);wxdraw();tonedraw();newsshow(L==="sv");
   if(!apps[L]){apps[L]=start(L,root);apps[L].day=apps[L].today()}
   now=L;try{localStorage.setItem("app-lang",L)}catch(e){}
   if(!old)return;
