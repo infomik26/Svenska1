@@ -62,6 +62,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* Umschalter für die Sprache */
 header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;margin-bottom:.8rem}
 header h1{margin:0}
+.ver{margin:.1rem 0 0;font-size:.85rem;opacity:.8;font-variant-numeric:tabular-nums}
 .lang{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex:1 1 17rem;max-width:26rem;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
 .lang button{display:flex;align-items:center;justify-content:center;gap:.4rem;border:0;border-radius:0;padding:.4rem .2rem;font-weight:700;font-size:clamp(.85rem,4.2vw,1.0625rem)}
 .lang button:focus-visible{outline-offset:-4px}
@@ -209,7 +210,7 @@ header h1{margin:0}
 </head>
 <body>
 <template id="app"><main>
-<header><h1></h1><div class="lang" role="group" aria-label="Sprache"><button data-l="sv"><svg viewBox="0 0 16 10" aria-hidden="true"><path fill="#1f5fa8" d="M0 0h16v10H0z"/><path fill="#f7cf2e" d="M5 0h2v10H5zM0 4h16v2H0z"/></svg>Schwedisch</button><button data-l="fr"><svg viewBox="0 0 16 10" aria-hidden="true"><path fill="#fff" d="M0 0h16v10H0z"/><path fill="#1f4fa3" d="M0 0h5.4v10H0z"/><path fill="#d32f2f" d="M10.6 0H16v10h-5.4z"/></svg>Französisch</button></div></header>
+<header><div><h1></h1><p class="ver">Version 45 vom 27.12.2026, 11:42 Uhr</p></div><div class="lang" role="group" aria-label="Sprache"><button data-l="sv"><svg viewBox="0 0 16 10" aria-hidden="true"><path fill="#1f5fa8" d="M0 0h16v10H0z"/><path fill="#f7cf2e" d="M5 0h2v10H5zM0 4h16v2H0z"/></svg>Schwedisch</button><button data-l="fr"><svg viewBox="0 0 16 10" aria-hidden="true"><path fill="#fff" d="M0 0h16v10H0z"/><path fill="#1f4fa3" d="M0 0h5.4v10H0z"/><path fill="#d32f2f" d="M10.6 0H16v10h-5.4z"/></svg>Französisch</button></div></header>
 <div class="tabs" role="group" aria-label="Bereiche"><button id="tabT" aria-pressed="true">Täglich</button><button id="tabA" aria-pressed="false">Tägliche Auswertung</button><button id="tabS" aria-pressed="false">Sätze</button><button id="tabG" aria-pressed="false">Grammatik</button><button id="tabP" aria-pressed="false">Prüfung</button><button id="tabF" aria-pressed="false">Fehler</button><button id="tabV" aria-pressed="false">Vokabeln</button><button id="tabM" aria-pressed="false">Vokabelfehler</button><button id="tabU" aria-pressed="false">Übungen</button><button id="tabH" aria-pressed="false">Holzhandwerk</button></div>
 <section id="wood" hidden><label for="wq" id="wlab"></label><input id="wq" type="search" autocomplete="off"><p id="wstat" role="status"></p><div id="wlist"></div></section>
 <section id="report" hidden><label for="rday">Tag</label><select id="rday"></select><div id="rbox" class="evl"></div></section>
