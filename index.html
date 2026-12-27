@@ -1244,11 +1244,35 @@ const spool=l=>{
   return m;
 };
 const ALLS=new Map([...spool("A1"),...spool("A2"),...spool("C1")]);
+// Einfache Sätze zuerst: kurz, häufige Wörter, kein Nebensatz
+const EASY=(()=>{
+  const tok=t=>t.toLowerCase().split(/[^\p{L}0-9]+/u).filter(Boolean),freq={};
+  for(const x of ALLS.keys())new Set(tok(x)).forEach(w=>freq[w]=(freq[w]||0)+1);
+  const score=new Map([...ALLS].map(([x,de])=>{
+    const w=tok(x);
+    return [x,Math.max(w.length,de.split(" ").length)+(/[,;:]/.test(x+de)?3:0)+w.reduce((n,y)=>n+(freq[y]>14?0:freq[y]>4?.5:freq[y]>1?1:1.6)+(y.length>8?1:0),0)];
+  }));
+  return [...ALLS.keys()].sort((a,b)=>score.get(a)-score.get(b));
+})();
+// Aus den 60 einfachsten Sätzen wählen, die noch nicht dran waren
+const spick=()=>[...mix(EASY.filter(x=>!sdone.has(x)&&!smiss.has(x)).slice(0,60)),...mix(EASY.slice(0,300))];
+// Heute schon begonnene Runde: Offenes einmalig gegen einfache Sätze tauschen
+function sease(){
+  if(sday.easy||sday.first)return;
+  sday.easy=1;
+  const open=sday.left.filter(x=>!(x in sday.bad)),stay=sday.all.filter(x=>!open.includes(x)),used=new Set(stay.map(x=>ALLS.get(x))),neu=[];
+  for(const x of spick()){
+    if(neu.length>=open.length)break;
+    if(!stay.includes(x)&&!used.has(ALLS.get(x))){neu.push(x);used.add(ALLS.get(x))}
+  }
+  const swap=x=>open.includes(x)?neu[open.indexOf(x)]:x;
+  for(const k of ["all","left","round"])sday[k]=sday[k].map(swap);
+  skeep();
+}
 // base: schon begonnene Runde von heute, die nur aufgefüllt wird
 function snew(base){
-  const list=new Set(base?base.all:mix([...smiss].filter(x=>ALLS.has(x))).slice(0,3)),used=new Set([...list].map(x=>ALLS.get(x)));
-  const fresh=l=>mix([...spool(l).keys()].filter(x=>!sdone.has(x)&&!smiss.has(x)));
-  for(const x of [...fresh("A1"),...fresh("A2"),...fresh("C1"),...mix([...ALLS.keys()])]){
+  const list=new Set(base?base.all:[]),used=new Set([...list].map(x=>ALLS.get(x)));
+  for(const x of spick()){
     if(list.size>=SCOUNT)break;
     if(!used.has(ALLS.get(x))){list.add(x);used.add(ALLS.get(x))}
   }
@@ -1256,7 +1280,7 @@ function snew(base){
     const more=[...list].filter(x=>!base.all.includes(x));
     base.all.push(...more);base.left.push(...more);base.round=[...base.all];base.bad=base.bad||{};
   }else{
-    const all=mix([...list]);sday={date:dkey(0),all,left:[...all],round:[...all],bad:{}};
+    const all=mix([...list]);sday={date:dkey(0),all,left:[...all],round:[...all],bad:{},easy:1};
   }
   skeep();
 }
@@ -1286,7 +1310,7 @@ function smark(t,sv,box){
 }
 function sshow(opened){
   if(!sday||sday.date!==dkey(0))snew();else if(!sday.round)snew(sday);
-  shorten(sday,SCOUNT);
+  shorten(sday,SCOUNT);sease();
   sadded=false;sc=sday.left[0]||null;sstate="";$("sin").value="";sdraw();
   if(sc&&!(opened&&touch))$("sin").focus();
 }
@@ -1336,7 +1360,9 @@ function sgrade(ok){
     if(sstate==="no"&&sadded)delete sday.bad[sc];
     sdone.add(sc);if(!(sc in sday.bad))smiss.delete(sc);
   }else{
-    sday.left.push(sc);smiss.add(sc);
+    // Ein falscher Satz kommt genau einmal wieder
+    if(!(sc in sday.bad))sday.left.push(sc);
+    smiss.add(sc);
     sadded=!(sc in sday.bad);if(sadded)sday.bad[sc]=$("sin").value.trim();
   }
   if(!sday.left.length&&!sday.first)sday.first=[sday.round.filter(x=>!(x in sday.bad)).length,sday.round.length];
