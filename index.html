@@ -37,9 +37,9 @@ p{font-size:.95rem}
 #tabU[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
 #tabV{background:#b3261e;color:#fff;border-color:#b3261e}
 #tabV[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
-#din,#wq,#vin,#sin,#kin{font:inherit;font-size:1.15rem;width:100%;margin-top:.3rem;padding:.7rem;background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:6px}
+#din,#wq,#vin,#sin,#kin,#cin{font:inherit;font-size:1.15rem;width:100%;margin-top:.3rem;padding:.7rem;background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:6px}
 #dok,#vok{margin-bottom:.6rem}
-#din:focus-visible,#kin:focus-visible,#sin:focus-visible,#vin:focus-visible,#wq:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+#din:focus-visible,#cin:focus-visible,#kin:focus-visible,#sin:focus-visible,#vin:focus-visible,#wq:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
 #vcount{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.8rem}
 #vcount span{padding:.35rem .7rem;border-radius:6px;color:#fff;font-weight:700;font-variant-numeric:tabular-nums}
 #vgood{background:#2e6b3f}
@@ -49,7 +49,7 @@ p{font-size:.95rem}
 #vcard .vw,#kcard .vw{font-weight:700}
 #vcard .vs,#kcard .vs{font-size:1.1rem;margin-top:.6rem}
 #vcard .vt2,#kcard .vt2{font-size:1rem;margin-top:.3rem;padding-top:.3rem;border-top:1px solid #ffffff66}
-#dmsg,#vmsg,#kmsg{min-height:1.45em;margin:.6rem 0;font-weight:700}
+#dmsg,#vmsg,#kmsg,#cmsg{min-height:1.45em;margin:.6rem 0;font-weight:700}
 #vcard,#mcard,#dcard,#kcard{background:#2e6b3f;color:#fff;border:8px solid #fff}
 [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 select{font:inherit;width:100%;padding:.5rem;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:6px}
@@ -97,6 +97,7 @@ header h1{margin:0}
 .lang svg{width:1.4rem;height:.875rem;flex:none;border-radius:2px;box-shadow:0 0 0 1px #ffffff99}
 /* iPhone: neun Bereiche als 3x3-Raster */
 .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;margin-bottom:1rem}
+#tabC{grid-column:span 2}
 .tabs button{padding:.3rem .15rem;font-size:clamp(.78rem,3.8vw,1rem);line-height:1.15}
 #vcard,#mcard,#dcard,#kcard{width:100%;margin:.8rem 0;padding:1.6rem 1rem;font-size:1.5rem;line-height:1.3;border-radius:4px;overflow-wrap:break-word}
 #vcard,#mcard,#dcard,#kcard{scroll-margin-top:.6rem}
@@ -165,6 +166,39 @@ header h1{margin:0}
 :root[data-theme=dark] .evl .mine{color:#ff9a8f}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .evl .mine{color:#ff9a8f}}
 .evl .redo{margin-top:.8rem;border:2px solid var(--line);border-radius:6px;padding:.55rem .9rem;text-align:center}
+/* Punkte */
+#points h2{font-size:1.2rem;margin:1.4rem 0 .5rem}
+#points .ptsum{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.9rem}
+#points .ptsum div{border-radius:8px;padding:.7rem .9rem;background:#2e6b3f;color:#fff}
+#points .ptsum div+div{background:var(--line);color:var(--ink)}
+#points .ptsum b{display:block;font-size:2rem;line-height:1.1;font-variant-numeric:tabular-nums}
+#points ul{list-style:none;margin:0;padding:0}
+#points li{margin:0;padding:.65rem 0;border-bottom:1px solid var(--line)}
+#points .top span+span{white-space:nowrap}
+#points .top{display:flex;justify-content:space-between;gap:1rem;font-weight:700;font-variant-numeric:tabular-nums}
+#points .bar{height:.6rem;margin:.35rem 0;background:var(--line)}
+#points .bar span{background:#f7cf2e}
+#points small{font-size:.9rem;opacity:.85}
+#pt{position:fixed;right:.8rem;top:3rem;z-index:8;display:flex;align-items:center;gap:.4rem;padding:.4rem .8rem;border-radius:99px;background:#14232e;color:#fff;border:2px solid #f7cf2e;font-weight:700;pointer-events:none;animation:ptpop 1.9s ease-out both}
+#pt svg{width:1.2rem;height:1.2rem;fill:#f7cf2e}
+@keyframes ptpop{0%{opacity:0;transform:translateY(.8rem) scale(.8)}12%{opacity:1;transform:translateY(0) scale(1.08)}20%,75%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-.8rem)}}
+@media(prefers-reduced-motion:reduce){#pt{animation:none}}
+/* Gespräch */
+.tabs .star{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.35em;fill:#f7cf2e;stroke:#a87c00;stroke-width:1.2;stroke-linejoin:round}
+#talk h2{font-size:1.35rem;line-height:1.25;margin:1.1rem 0 .2rem}
+#cwho{margin:0 0 .8rem;opacity:.8}
+#cchat{display:grid;gap:.5rem;margin-bottom:1rem}
+#cchat button{justify-self:start;max-width:86%;text-align:left;border:0;border-radius:14px 14px 14px 3px;background:var(--line);padding:.55rem .85rem;font-size:1.08rem;line-height:1.35;scroll-margin-top:.6rem}
+#cchat .me{justify-self:end;border-radius:14px 14px 3px 14px;background:#2e6b3f;color:#fff}
+#cchat .now{outline:4px solid var(--hi)}
+#cchat small{display:block;font-size:.8rem;opacity:.85}
+#cchat span{display:block;font-size:.95rem;opacity:.85;margin-top:.15rem}
+#cform{border-top:3px solid var(--ink);padding-top:.9rem}
+#ccue{margin:0 0 .7rem}
+#ccue strong{display:block;font-size:1.25rem;line-height:1.3}
+#cno,#cok,#cend button{width:100%;margin-bottom:.6rem}
+#cend .score{font-size:1.3rem;font-weight:700;margin:.3rem 0 .6rem}
+#cend h2{border-top:3px solid var(--ink);padding-top:.9rem}
 /* Flugzeug mit Banner */
 #plane{position:fixed;left:0;right:0;top:0;height:calc(var(--w)*.34);--w:37rem;pointer-events:none;overflow:hidden;z-index:6}
 #plane .go{position:absolute;left:0;top:3.2rem;width:var(--w);animation:trgo var(--d) linear both}
@@ -240,6 +274,7 @@ header h1{margin:0}
   .tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
   #scard{padding:.7rem 1rem}
   .tabs button{font-size:clamp(.72rem,1.85vw,.95rem)}
+  #tabC,#tabX{grid-column:span 3}
   #vcard,#mcard,#dcard,#kcard{padding:.8rem 1rem}
   #cheer{zoom:.7}
   #train,#plane{--w:33rem}
@@ -257,6 +292,7 @@ header h1{margin:0}
   #scard{padding:2.4rem 1.5rem;font-size:1.8rem}
   .tabs{grid-template-columns:1fr;gap:.5rem;margin:0;position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem)}
   .tabs button{font-size:1rem;text-align:left;padding:.5rem .9rem}
+  .tabs #tabC{grid-column:auto}
   main>section{grid-column:2;grid-row:2;width:100%;max-width:42rem}
   #wood,#gram{max-width:none}
   #vcard,#mcard,#dcard,#kcard{min-height:12rem;font-size:2rem;padding:1.5rem}
@@ -267,13 +303,18 @@ header h1{margin:0}
   .tabs{gap:.35rem}
   .tabs button{min-height:2.45rem;padding:.25rem .9rem}
 }
+@media(min-width:740px) and (max-height:499px){
+  .tabs{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .tabs button{font-size:.82rem}
+  .tabs #tabC,.tabs #tabX{grid-column:auto}
+}
 @media(min-width:700px) and (min-height:500px) and (max-height:860px){
   main{padding-top:1rem}
   header{margin-bottom:.7rem;row-gap:.2rem}
   .wx{min-height:2.1rem}
   .wx svg{width:2.1rem;height:2.1rem}
-  .tabs{gap:.25rem}
-  .tabs button{min-height:2.2rem;font-size:.92rem;line-height:1.1}
+  .tabs{gap:.22rem}
+  .tabs button{min-height:2.05rem;padding:.12rem .9rem;font-size:.88rem;line-height:1.05}
 }
 @media(min-width:1000px) and (min-height:500px){
   #wlist{display:grid;grid-template-columns:1fr 1fr;column-gap:2rem}
@@ -287,10 +328,12 @@ header h1{margin:0}
 </head>
 <body>
 <template id="app"><main>
-<header><div><h1></h1><p class="ver">Version 53 vom 27.12.2026, 15:25 Uhr</p></div><div class="wx"></div><div class="ctl"><div class="lang" role="group" aria-label="Sprache"><button data-l="sv"><svg viewBox="0 0 16 10" aria-hidden="true"><path fill="#1f5fa8" d="M0 0h16v10H0z"/><path fill="#f7cf2e" d="M5 0h2v10H5zM0 4h16v2H0z"/></svg>Schwedisch</button><button data-l="fr"><svg viewBox="0 0 16 10" aria-hidden="true"><path fill="#fff" d="M0 0h16v10H0z"/><path fill="#1f4fa3" d="M0 0h5.4v10H0z"/><path fill="#d32f2f" d="M10.6 0H16v10h-5.4z"/></svg>Französisch</button></div><button class="snd" type="button"></button></div></header>
-<div class="tabs" role="group" aria-label="Bereiche"><button id="tabT" aria-pressed="true">Täglich</button><button id="tabA" aria-pressed="false">Tägliche Auswertung</button><button id="tabS" aria-pressed="false">Sätze</button><button id="tabG" aria-pressed="false">Grammatik</button><button id="tabP" aria-pressed="false">Prüfung</button><button id="tabF" aria-pressed="false">Fehler</button><button id="tabV" aria-pressed="false">Vokabeln</button><button id="tabM" aria-pressed="false">Vokabelfehler</button><button id="tabU" aria-pressed="false">Übungen</button><button id="tabK" aria-pressed="false">Kleine Geschichte</button><button id="tabW" aria-pressed="false">Vokabeln Geschichte</button><button id="tabH" aria-pressed="false">Holzhandwerk</button></div>
+<header><div><h1></h1><p class="ver">Version 54 vom 27.12.2026, 18:23 Uhr</p></div><div class="wx"></div><div class="ctl"><div class="lang" role="group" aria-label="Sprache"><button data-l="sv"><svg viewBox="0 0 16 10" aria-hidden="true"><path fill="#1f5fa8" d="M0 0h16v10H0z"/><path fill="#f7cf2e" d="M5 0h2v10H5zM0 4h16v2H0z"/></svg>Schwedisch</button><button data-l="fr"><svg viewBox="0 0 16 10" aria-hidden="true"><path fill="#fff" d="M0 0h16v10H0z"/><path fill="#1f4fa3" d="M0 0h5.4v10H0z"/><path fill="#d32f2f" d="M10.6 0H16v10h-5.4z"/></svg>Französisch</button></div><button class="snd" type="button"></button></div></header>
+<div class="tabs" role="group" aria-label="Bereiche"><button id="tabT" aria-pressed="true">Täglich</button><button id="tabA" aria-pressed="false">Tägliche Auswertung</button><button id="tabS" aria-pressed="false">Sätze</button><button id="tabG" aria-pressed="false">Grammatik</button><button id="tabP" aria-pressed="false">Prüfung</button><button id="tabF" aria-pressed="false">Fehler</button><button id="tabV" aria-pressed="false">Vokabeln</button><button id="tabM" aria-pressed="false">Vokabelfehler</button><button id="tabU" aria-pressed="false">Übungen</button><button id="tabK" aria-pressed="false">Kleine Geschichte</button><button id="tabW" aria-pressed="false">Vokabeln Geschichte</button><button id="tabH" aria-pressed="false">Holzhandwerk</button><button id="tabC" aria-pressed="false"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.800l3.100 6.600 7.200.900-5.300 5 1.400 7.200L12 18l-6.400 3.500L7 14.300l-5.300-5 7.200-.900Z"/></svg>Gespräch</button><button id="tabX" aria-pressed="false">Punkte</button></div>
 <section id="story" hidden><select id="ht" aria-label="Geschichte"></select><h2 id="htitle"></h2><p id="htime"></p><div class="row"><button id="hsay"></button><button id="htext" aria-expanded="false"></button></div><p id="hstat" role="status"></p><div id="hread" hidden><button id="hde"></button><div id="hlines"></div><p class="hint">Tippe auf einen Satz, um ihn einzeln zu hören und die Übersetzung zu sehen.</p></div><div id="hq" class="q"></div></section>
 <section id="tvoc" hidden><select id="kt" aria-label="Geschichte"></select><p id="kstat" role="status"></p><div class="bar" id="kbar"><span></span></div><div class="counts"><span id="kgood"></span><span id="kbad" class="no"></span></div><div id="kplay"><button id="kcard"></button><form id="kform"><label for="kin">Deutsche Übersetzung</label><input id="kin" type="text" lang="de" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><p id="kmsg" role="status"></p><div class="row"><button type="button" id="kno">Weiß ich nicht</button><button id="kgo">Prüfen</button></div></form><button id="kok" hidden>Meine Antwort stimmt auch</button><button id="ksay">Anhören</button></div><div id="kend"><div id="klist" class="evl"></div><button id="kagain">Alle Vokabeln wiederholen</button></div></section>
+<section id="talk" hidden><select id="ct" aria-label="Gespräch auswählen"></select><h2 id="ctitle"></h2><p id="cwho"></p><div id="cchat" role="log"></div><form id="cform"><p id="ccue">Du sagst:<strong id="csay" lang="de"></strong></p><label for="cin" id="clab"></label><input id="cin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send"><div id="cring" class="keys"></div><p id="cmsg" role="status"></p><div class="row"><button type="button" id="ctip">Tipp</button><button id="cgo">Senden</button></div><button type="button" id="cok" hidden>Meine Antwort stimmt auch</button><button type="button" id="cno">Weiß ich nicht</button></form><div id="cend" hidden></div></section>
+<section id="points" hidden></section>
 <section id="wood" hidden><label for="wq" id="wlab"></label><input id="wq" type="search" autocomplete="off"><p id="wstat" role="status"></p><div id="wlist"></div></section>
 <section id="report" hidden><label for="rday">Tag</label><select id="rday"></select><div id="rbox" class="evl"></div></section>
 <section id="dsent" hidden><div id="spart"><p id="sstat" role="status"></p><div class="bar" id="sbar"><span></span></div><div class="counts"><span id="sgood"></span><span id="sbad" class="no"></span><small id="stotal"></small></div><div id="splay"><div id="scard" lang="de"></div><form id="sform"><label for="sin" id="slab"></label><textarea id="sin" rows="2" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" enterkeyhint="go"></textarea><div id="skeys" class="keys"></div><div id="sres" role="status"></div><div class="row"><button type="button" id="sno">Weiß ich nicht</button><button id="sgo">Prüfen</button></div></form><button id="sok" hidden>Meine Antwort stimmt auch</button><button id="ssay" hidden>Noch einmal anhören</button></div><div id="send"><div id="slist" class="evl"></div><button id="sagain"></button></div></div></section>
@@ -308,6 +351,7 @@ header h1{margin:0}
 // Wortschatz, Sätze und Grammatik je Sprache
 // G: [Titel, Regeln, Übungen]; E: 20 Beispiele je Kapitel; U: Frage|richtig|falsch|falsch; P: Prüfung [Frage, Erklärung, richtig, falsch, falsch]
 // T: Kleine Geschichten [Titel, Sätze, 5 Fragen: Frage|deutsch|richtig|falsch|falsch, Zeit, Vokabeln: Satznummer|Wort=deutsch;…]
+// C: Gespräche [Titel, Gegenüber, Zeilen: A oder B|Satz=deutsch]; B ist immer der Lernende, {…} darf durch Eigenes ersetzt werden
 // V: Thema -> "fremdes Wort=deutsch;…"; S: Beispielsätze in derselben Reihenfolge
 const DATA={
 sv:{G:[
@@ -533,7 +577,28 @@ T:[
 ["Språkkursen=Der Sprachkurs","För ett halvår sedan började Max på en språkkurs på kvällarna.=Vor einem halben Jahr fing Max einen Sprachkurs am Abend an.|I början förstod han nästan ingenting och ville sluta flera gånger.=Am Anfang verstand er fast nichts und wollte mehrmals aufhören.|Hans lärare sa att tio minuter om dagen var bättre än två timmar i veckan.=Sein Lehrer sagte, dass zehn Minuten am Tag besser waren als zwei Stunden in der Woche.|Sedan dess övar Max varje morgon när han dricker sitt kaffe.=Seitdem übt Max jeden Morgen, wenn er seinen Kaffee trinkt.|Han lyssnar på små historier och skriver upp de nya orden.=Er hört kleine Geschichten und schreibt die neuen Wörter auf.|Igår frågade en turist efter vägen till stationen.=Gestern fragte eine Touristin nach dem Weg zum Bahnhof.|Max svarade långsamt, men utan ett enda fel, och hon förstod allt.=Max antwortete langsam, aber ohne einen einzigen Fehler, und sie verstand alles.|Han är fortfarande stolt och berättar det för alla på jobbet.=Er ist immer noch stolz und erzählt es allen bei der Arbeit.|Nästa sommar ska han resa dit och bo hos en familj i tre veckor.=Nächsten Sommer wird er dorthin reisen und drei Wochen bei einer Familie wohnen.|Han kommer säkert att göra många fel, men det gör ingenting.=Er wird sicher viele Fehler machen, aber das macht nichts.",["När började Max på kursen?|Wann fing Max den Kurs an?|För ett halvår sedan|Igår|För fem år sedan","Hur länge ska man öva enligt läraren?|Wie lange soll man laut dem Lehrer üben?|Tio minuter om dagen|Två timmar i veckan|Hela dagen","När övar Max?|Wann übt Max?|På morgonen|På natten|På bussen","Vad frågade turisten efter?|Wonach fragte die Touristin?|Vägen till stationen|En bra restaurang|Klockan","Vad ska Max göra nästa sommar?|Was wird Max nächsten Sommer machen?|Bo hos en familj|Börja en ny kurs|Köpa ett hus"],"Vergangenheit, Gegenwart und Zukunft","1|förstå=verstehen;1|sluta=aufhören;2|en lärare=der Lehrer;2|bättre=besser;3|öva=üben;4|en historia=die Geschichte;4|skriva upp=aufschreiben, notieren;4|ett ord=das Wort;5|en väg=der Weg;5|en station=der Bahnhof;6|ett fel=der Fehler;6|utan=ohne;8|resa=reisen;8|bo=wohnen"],
 ["På stranden=Am Strand","I söndags gick Julia och Simon en lång promenad längs stranden.=Letzten Sonntag machten Julia und Simon einen langen Spaziergang am Strand.|Det blåste så mycket att de nästan inte kunde höra varandra.=Es war so windig, dass sie einander fast nicht hören konnten.|Simon hade på sig sin nya hatt, som hade varit ganska dyr.=Simon trug seinen neuen Hut, der ziemlich teuer gewesen war.|”Håll i den”, sa Julia, men då var det redan för sent.=„Halt ihn fest“, sagte Julia, aber da war es schon zu spät.|Hatten flög upp i luften och landade långt ute i vattnet.=Der Hut flog in die Luft und landete weit draußen im Wasser.|Simon tog av sig skorna, men vattnet var alldeles för kallt.=Simon zog die Schuhe aus, aber das Wasser war viel zu kalt.|Då kom en stor hund springande och hoppade rakt i vågorna.=Da kam ein großer Hund angerannt und sprang direkt in die Wellen.|Några minuter senare la den hatten framför Simons fötter.=Einige Minuten später legte er den Hut vor Simons Füße.|Hatten var våt, full av sand och hade ett hål från hundens tänder.=Der Hut war nass, voller Sand und hatte ein Loch von den Zähnen des Hundes.|Simon har den fortfarande, för han tycker att den har blivit mycket finare.=Simon hat ihn immer noch, denn er findet, dass er viel schöner geworden ist.",["När gick de på stranden?|Wann gingen sie am Strand spazieren?|I söndags|Igår kväll|I somras","Hur var hatten före promenaden?|Wie war der Hut vor dem Spaziergang?|Ny och dyr|Gammal och billig|Våt","Varför badade Simon inte?|Warum ging Simon nicht ins Wasser?|Vattnet var för kallt|Han kunde inte simma|Han var trött","Vem hämtade hatten?|Wer holte den Hut?|En hund|Julia|Ett barn","Vad hade hatten sedan?|Was hatte der Hut danach?|Ett hål|En ny färg|En blomma"],"Vergangenheit","0|en promenad=der Spaziergang;2|en hatt=der Hut;2|ganska=ziemlich;2|dyr=teuer;3|för sent=zu spät;4|långt=weit;5|ta av sig=ausziehen;5|kall=kalt;6|en våg=die Welle;6|hoppa=springen, hüpfen;7|en fot=der Fuß;8|våt=nass;8|en sand=der Sand;8|ett hål=das Loch;8|en tand=der Zahn"],
 ["Bageriet=Die Bäckerei","Klockan är fyra på morgonen, och staden sover fortfarande.=Es ist vier Uhr morgens, und die Stadt schläft noch.|Men i det lilla bageriet på hörnet är det redan ljust och varmt.=Aber in der kleinen Bäckerei an der Ecke ist es schon hell und warm.|Lina bakar bröd, bullar och små kakor med choklad.=Lina backt Brot, süße Brötchen und kleine Kuchen mit Schokolade.|Hon tycker om de tysta timmarna innan de första kunderna kommer.=Sie mag die stillen Stunden, bevor die ersten Kunden kommen.|Klockan sju öppnar hon dörren, och utanför står alltid samma gamle man.=Um sieben Uhr öffnet sie die Tür, und draußen steht immer derselbe alte Mann.|Han köper två bullar, en till sig själv och en till sin hund.=Er kauft zwei süße Brötchen, eins für sich und eins für seinen Hund.|Nästa vecka kommer han att fylla åttio år, berättar han idag.=Nächste Woche wird er achtzig Jahre alt, erzählt er heute.|Lina säger ingenting, men hon har redan en plan.=Lina sagt nichts, aber sie hat schon einen Plan.|Hon ska baka en stor tårta och bjuda alla kunder på en bit.=Sie wird eine große Torte backen und allen Kunden ein Stück anbieten.|Och hunden kommer att få en egen liten tårta med korv.=Und der Hund wird eine eigene kleine Torte mit Wurst bekommen.",["När börjar Lina arbeta?|Wann arbeitet Lina schon?|Klockan fyra|Klockan sju|Klockan tio","Vem väntar alltid utanför?|Wer wartet immer draußen?|En gammal man|En ung kvinna|Ett barn","Hur många bullar köper mannen?|Wie viele Brötchen kauft der Mann?|Två|En|Tio","Hur gammal ska han bli?|Wie alt wird er?|Åttio år|Sextio år|Hundra år","Vad kommer hunden att få?|Was wird der Hund bekommen?|En tårta med korv|En ny korg|En boll"],"Gegenwart und Zukunft","0|fortfarande=noch, immer noch;1|ett bageri=die Bäckerei;1|ett hörn=die Ecke;2|ett bröd=das Brot;2|en bulle=das süße Brötchen, das Brötchen;3|tyst=still, ruhig, leise;3|en kund=der Kunde;4|öppna=öffnen, aufmachen;6|nästa vecka=nächste Woche;7|en plan=der Plan;8|bjuda på=anbieten, spendieren;8|en bit=das Stück;9|en korv=die Wurst, das Würstchen"],
-["Stjärnorna=Die Sterne","En varm natt i augusti låg Oscar vaken och tänkte på jobbet.=In einer warmen Nacht im August lag Oscar wach und dachte an die Arbeit.|Han hade försökt sova i två timmar, men det gick inte.=Er hatte zwei Stunden lang versucht zu schlafen, aber es ging nicht.|Till slut steg han upp och gick ut i trädgården utan skor.=Schließlich stand er auf und ging ohne Schuhe in den Garten.|Himlen var helt svart och full av klara stjärnor.=Der Himmel war ganz schwarz und voller heller Sterne.|Efter en stund öppnades dörren, och hans lilla dotter kom ut.=Nach einer Weile ging die Tür auf, und seine kleine Tochter kam heraus.|Hon hade hört honom i trappan och ville veta vad han gjorde.=Sie hatte ihn auf der Treppe gehört und wollte wissen, was er machte.|De la sig i gräset under en filt och började räkna stjärnorna.=Sie legten sich unter einer Decke ins Gras und fingen an, die Sterne zu zählen.|”Om jag kunde flyga skulle jag hämta en till dig”, sa hon.=„Wenn ich fliegen könnte, würde ich dir einen holen“, sagte sie.|När de hade kommit till hundra hade hon redan somnat på hans arm.=Als sie bei hundert waren, war sie schon auf seinem Arm eingeschlafen.|Oscar bar in henne, la sig i sin säng och sov gott till morgonen.=Oscar trug sie hinein, legte sich in sein Bett und schlief gut bis zum Morgen.",["Vad tänkte Oscar på?|Woran dachte Oscar?|Jobbet|Semestern|Maten","Hur gick han ut?|Wie ging er hinaus?|Utan skor|Med en lampa|Med en hund","Vem kom också ut?|Wer kam auch heraus?|Hans dotter|Hans fru|Grannen","Vad räknade de?|Was zählten sie?|Stjärnorna|Träden|Bilarna","När hade dottern somnat?|Wann war die Tochter eingeschlafen?|Vid hundra|Vid tio|Vid tusen"],"Vergangenheit","0|en natt=die Nacht;0|tänka på=denken an;1|försöka=versuchen;2|stiga upp=aufstehen;2|utan=ohne;3|en himmel=der Himmel;3|en stjärna=der Stern;5|höra=hören;5|veta=wissen;6|räkna=zählen;7|flyga=fliegen;7|hämta=holen;8|en arm=der Arm;9|bära=tragen"]]},
+["Stjärnorna=Die Sterne","En varm natt i augusti låg Oscar vaken och tänkte på jobbet.=In einer warmen Nacht im August lag Oscar wach und dachte an die Arbeit.|Han hade försökt sova i två timmar, men det gick inte.=Er hatte zwei Stunden lang versucht zu schlafen, aber es ging nicht.|Till slut steg han upp och gick ut i trädgården utan skor.=Schließlich stand er auf und ging ohne Schuhe in den Garten.|Himlen var helt svart och full av klara stjärnor.=Der Himmel war ganz schwarz und voller heller Sterne.|Efter en stund öppnades dörren, och hans lilla dotter kom ut.=Nach einer Weile ging die Tür auf, und seine kleine Tochter kam heraus.|Hon hade hört honom i trappan och ville veta vad han gjorde.=Sie hatte ihn auf der Treppe gehört und wollte wissen, was er machte.|De la sig i gräset under en filt och började räkna stjärnorna.=Sie legten sich unter einer Decke ins Gras und fingen an, die Sterne zu zählen.|”Om jag kunde flyga skulle jag hämta en till dig”, sa hon.=„Wenn ich fliegen könnte, würde ich dir einen holen“, sagte sie.|När de hade kommit till hundra hade hon redan somnat på hans arm.=Als sie bei hundert waren, war sie schon auf seinem Arm eingeschlafen.|Oscar bar in henne, la sig i sin säng och sov gott till morgonen.=Oscar trug sie hinein, legte sich in sein Bett und schlief gut bis zum Morgen.",["Vad tänkte Oscar på?|Woran dachte Oscar?|Jobbet|Semestern|Maten","Hur gick han ut?|Wie ging er hinaus?|Utan skor|Med en lampa|Med en hund","Vem kom också ut?|Wer kam auch heraus?|Hans dotter|Hans fru|Grannen","Vad räknade de?|Was zählten sie?|Stjärnorna|Träden|Bilarna","När hade dottern somnat?|Wann war die Tochter eingeschlafen?|Vid hundra|Vid tio|Vid tusen"],"Vergangenheit","0|en natt=die Nacht;0|tänka på=denken an;1|försöka=versuchen;2|stiga upp=aufstehen;2|utan=ohne;3|en himmel=der Himmel;3|en stjärna=der Stern;5|höra=hören;5|veta=wissen;6|räkna=zählen;7|flyga=fliegen;7|hämta=holen;8|en arm=der Arm;9|bära=tragen"]],
+C:[
+["I affären=Einkaufen","Verkäuferin",["B|Ursäkta, var hittar jag mjölken?=Entschuldigung, wo finde ich die Milch?","A|Den står längst bak, bredvid osten.=Sie steht ganz hinten, neben dem Käse.","B|Tack. Har ni färskt bröd idag?=Danke. Haben Sie heute frisches Brot?","A|Ja, det kom för en timme sedan.=Ja, es kam vor einer Stunde.","B|Då tar jag ett bröd och ett paket smör.=Dann nehme ich ein Brot und ein Paket Butter.","A|Vill du ha en påse?=Möchten Sie eine Tüte?","B|Nej tack, jag har en egen väska.=Nein danke, ich habe eine eigene Tasche.","A|Det blir åttiofem kronor.=Das macht fünfundachtzig Kronen.","B|Kan jag betala med kort?=Kann ich mit Karte bezahlen?","A|Ja, självklart. Ha en trevlig dag!=Ja, natürlich. Einen schönen Tag noch!"]],
+["Hos läkaren=Arztbesuch","Ärztin",["A|Hej! Vad kan jag hjälpa dig med?=Guten Tag! Wie kann ich Ihnen helfen?","B|Jag har haft ont i halsen i tre dagar.=Ich habe seit drei Tagen Halsschmerzen.","A|Har du feber också?=Haben Sie auch Fieber?","B|Ja, igår hade jag hög feber.=Ja, gestern hatte ich hohes Fieber.","A|Öppna munnen, så ska jag titta.=Öffnen Sie den Mund, ich schaue mal.","B|Är det något allvarligt?=Ist es etwas Ernstes?","A|Nej, men du behöver vila och dricka mycket.=Nein, aber Sie müssen sich ausruhen und viel trinken.","B|Behöver jag någon medicin?=Brauche ich ein Medikament?","A|Ja, jag skriver ett recept. Med det går du till apoteket.=Ja, ich schreibe Ihnen ein Rezept. Damit gehen Sie zur Apotheke.","B|Tack så mycket för hjälpen!=Vielen Dank für Ihre Hilfe!"]],
+["Hyra bil=Auto leihen","Mitarbeiter der Autovermietung",["B|Hej! Jag skulle vilja hyra en bil i tre dagar.=Guten Tag! Ich möchte für drei Tage ein Auto mieten.","A|Vill du ha en liten eller en stor bil?=Möchten Sie ein kleines oder ein großes Auto?","B|En liten bil räcker, vi är bara två.=Ein kleines Auto reicht, wir sind nur zu zweit.","A|Får jag se ditt körkort, tack?=Kann ich bitte Ihren Führerschein sehen?","B|Varsågod. Ingår försäkringen i priset?=Bitte sehr. Ist die Versicherung im Preis enthalten?","A|Ja, och du får köra så långt du vill.=Ja, und Sie dürfen so weit fahren, wie Sie wollen.","B|Bra. När måste jag lämna tillbaka bilen?=Gut. Wann muss ich das Auto zurückgeben?","A|Senast på fredag klockan sex, med full tank.=Spätestens am Freitag um achtzehn Uhr, vollgetankt.","B|Var står bilen?=Wo steht das Auto?","A|Den står på parkeringen bakom huset. Här är nyckeln.=Es steht auf dem Parkplatz hinter dem Haus. Hier ist der Schlüssel."]],
+["På restaurangen=Im Restaurant","Kellner",["A|God kväll! Har ni bokat bord?=Guten Abend! Haben Sie reserviert?","B|Ja, ett bord för två klockan sju.=Ja, einen Tisch für zwei um sieben Uhr.","A|Här är menyn. Vad vill ni dricka?=Hier ist die Speisekarte. Was möchten Sie trinken?","B|Ett glas rött vin och en flaska vatten, tack.=Ein Glas Rotwein und eine Flasche Wasser, bitte.","A|Har ni bestämt er för maten?=Haben Sie schon gewählt?","B|Jag tar fisken. Finns det nötter i den?=Ich nehme den Fisch. Sind da Nüsse drin?","A|Nej, men jag frågar kocken för säkerhets skull.=Nein, aber ich frage zur Sicherheit den Koch.","B|Det var jättegott! Kan vi få notan, tack?=Es war sehr lecker! Die Rechnung, bitte.","A|Självklart. Vill ni betala tillsammans?=Natürlich. Zahlen Sie zusammen?","B|Ja, allt tillsammans med kort.=Ja, alles zusammen mit Karte."]],
+["På kaféet=Im Café","Bedienung",["A|Hej! Vad får det vara?=Hallo! Was darf es sein?","B|En kaffe med mjölk och en kanelbulle, tack.=Einen Kaffee mit Milch und eine Zimtschnecke, bitte.","A|Ska du äta här eller ta med?=Zum hier Essen oder zum Mitnehmen?","B|Jag sätter mig ute i solen.=Ich setze mich draußen in die Sonne.","A|Vill du ha socker till kaffet?=Möchten Sie Zucker zum Kaffee?","B|Nej tack, men gärna ett glas vatten.=Nein danke, aber gern ein Glas Wasser.","A|Det står vatten och glas där borta.=Wasser und Gläser stehen dort drüben.","B|Har ni wifi här?=Haben Sie hier WLAN?","A|Ja, lösenordet står på kvittot.=Ja, das Passwort steht auf dem Kassenzettel.","B|Perfekt, tack så mycket!=Perfekt, vielen Dank!"]],
+["På hotellet=Im Hotel","Rezeption",["B|Hej! Jag har bokat ett rum för två nätter.=Guten Tag! Ich habe ein Zimmer für zwei Nächte gebucht.","A|Välkommen! Vad är ditt namn?=Willkommen! Wie ist Ihr Name?","B|Jag heter {Anna Berg}.=Ich heiße {Anna Berg}.","A|Du har rum nummer tolv, med utsikt över sjön.=Sie haben Zimmer zwölf, mit Blick auf den See.","B|Vad fint! När serveras frukosten?=Wie schön! Wann gibt es Frühstück?","A|Mellan sju och tio i matsalen.=Zwischen sieben und zehn Uhr im Speisesaal.","B|Kan jag parkera bilen här?=Kann ich das Auto hier parken?","A|Ja, parkeringen är gratis för våra gäster.=Ja, der Parkplatz ist für unsere Gäste kostenlos.","B|Kan jag få en extra filt?=Kann ich eine zusätzliche Decke bekommen?","A|Självklart, jag kommer upp med den direkt.=Natürlich, ich bringe sie Ihnen sofort."]],
+["På stationen=Am Bahnhof","Mitarbeiterin am Schalter",["B|Hej! En biljett till Stockholm, tack.=Guten Tag! Eine Fahrkarte nach Stockholm, bitte.","A|Enkel eller tur och retur?=Einfach oder hin und zurück?","B|Tur och retur, tack. Jag åker tillbaka på söndag.=Hin und zurück, bitte. Ich fahre am Sonntag zurück.","A|Nästa tåg går om tjugo minuter.=Der nächste Zug fährt in zwanzig Minuten.","B|Måste jag byta tåg?=Muss ich umsteigen?","A|Nej, det går direkt.=Nein, er fährt direkt.","B|Från vilket spår går tåget?=Von welchem Gleis fährt der Zug?","A|Från spår fem. Vill du ha en plats vid fönstret?=Von Gleis fünf. Möchten Sie einen Platz am Fenster?","B|Ja, gärna. Vad kostar det?=Ja, gern. Was kostet das?","A|Det blir fyrahundra kronor.=Das macht vierhundert Kronen."]],
+["Fråga efter vägen=Nach dem Weg fragen","Passant",["B|Ursäkta, hur kommer jag till stationen?=Entschuldigung, wie komme ich zum Bahnhof?","A|Gå rakt fram till trafikljuset.=Gehen Sie geradeaus bis zur Ampel.","B|Och sedan?=Und dann?","A|Sedan svänger du till höger vid kyrkan.=Dann biegen Sie an der Kirche rechts ab.","B|Är det långt att gå?=Ist es weit zu Fuß?","A|Nej, ungefär tio minuter.=Nein, ungefähr zehn Minuten.","B|Finns det en buss också?=Gibt es auch einen Bus?","A|Ja, buss nummer två stannar där borta.=Ja, der Bus Nummer zwei hält dort drüben.","B|Kan du säga det en gång till, lite långsammare?=Können Sie das noch einmal sagen, etwas langsamer?","A|Javisst. Rakt fram och sedan till höger.=Natürlich. Geradeaus und dann rechts."]],
+["På apoteket=In der Apotheke","Apothekerin",["B|Hej! Jag behöver något mot hosta.=Guten Tag! Ich brauche etwas gegen Husten.","A|Hur länge har du hostat?=Wie lange husten Sie schon?","B|Sedan i måndags, mest på natten.=Seit Montag, vor allem nachts.","A|Är du allergisk mot något?=Sind Sie gegen etwas allergisch?","B|Nej, inte vad jag vet.=Nein, nicht dass ich wüsste.","A|Då rekommenderar jag den här hostmedicinen.=Dann empfehle ich Ihnen diesen Hustensaft.","B|Hur många gånger om dagen ska jag ta den?=Wie oft am Tag soll ich ihn nehmen?","A|Det står på förpackningen. Läs den först.=Das steht auf der Packung. Lesen Sie sie zuerst.","B|Har ni plåster också?=Haben Sie auch Pflaster?","A|Ja, de finns på hyllan till vänster. Krya på dig!=Ja, im Regal links. Gute Besserung!"]],
+["Köpa en jacka=Kleidung kaufen","Verkäufer",["A|Hej! Kan jag hjälpa dig?=Guten Tag! Kann ich Ihnen helfen?","B|Ja, jag letar efter en varm jacka.=Ja, ich suche eine warme Jacke.","A|Vilken storlek har du?=Welche Größe haben Sie?","B|Jag har storlek fyrtio.=Ich habe Größe vierzig.","A|Den här finns i blått och svart.=Diese gibt es in Blau und Schwarz.","B|Får jag prova den blå?=Kann ich die blaue anprobieren?","A|Javisst, provrummet är där borta. Passar den?=Natürlich, die Kabine ist dort drüben. Passt sie?","B|Den är lite för liten. Har ni en större?=Sie ist ein bisschen zu klein. Haben Sie eine größere?","A|Ja, här är en i fyrtiotvå.=Ja, hier ist eine in zweiundvierzig.","B|Den sitter perfekt. Jag tar den!=Sie sitzt perfekt. Ich nehme sie!"]],
+["Ringa frisören=Termin beim Friseur","Friseurin am Telefon",["A|Salong Lena, hej!=Salon Lena, guten Tag!","B|Hej! Jag skulle vilja boka en tid för klippning.=Guten Tag! Ich möchte einen Termin zum Haareschneiden machen.","A|Passar det på torsdag klockan två?=Passt es am Donnerstag um vierzehn Uhr?","B|Nej, då arbetar jag. Går det senare?=Nein, da arbeite ich. Geht es später?","A|Jag har en tid klockan fem.=Ich habe um siebzehn Uhr etwas frei.","B|Det passar bra, tack.=Das passt gut, danke.","A|Vilket namn ska jag skriva?=Auf welchen Namen?","B|{Berg}. Hur lång tid tar det?={Berg}. Wie lange dauert es?","A|Ungefär fyrtio minuter. Välkommen på torsdag!=Ungefähr vierzig Minuten. Bis Donnerstag!","B|Tack, vi ses då!=Danke, bis dann!"]],
+["Den nya grannen=Nachbarn kennenlernen","Nachbar Lars",["B|Hej! Jag heter {Anna} och har precis flyttat in.=Hallo! Ich heiße {Anna} und bin gerade eingezogen.","A|Trevligt att träffas! Jag heter Lars och bor bredvid.=Freut mich! Ich heiße Lars und wohne nebenan.","B|Har du bott här länge?=Wohnen Sie schon lange hier?","A|I tjugo år. Var kommer du ifrån?=Seit zwanzig Jahren. Woher kommen Sie?","B|Jag kommer från Tyskland, men jag lär mig svenska.=Ich komme aus Deutschland, aber ich lerne Schwedisch.","A|Du pratar redan bra!=Sie sprechen schon gut!","B|Tack! Var kan man slänga soporna här?=Danke! Wo kann man hier den Müll wegwerfen?","A|Soptunnorna står bakom huset.=Die Mülltonnen stehen hinter dem Haus.","B|Vill du komma på en kopp kaffe på lördag?=Möchten Sie am Samstag auf einen Kaffee kommen?","A|Ja, gärna! Jag tar med en kaka.=Ja, gern! Ich bringe einen Kuchen mit."]],
+["Skicka ett paket=Paket verschicken","Mitarbeiter der Post",["B|Hej! Jag vill skicka ett paket till Tyskland.=Guten Tag! Ich möchte ein Paket nach Deutschland schicken.","A|Ställ det på vågen, tack.=Stellen Sie es bitte auf die Waage.","B|Hur mycket väger det?=Wie viel wiegt es?","A|Nästan tre kilo. Vad finns i det?=Fast drei Kilo. Was ist drin?","B|Böcker och lite choklad.=Bücher und ein bisschen Schokolade.","A|Du måste fylla i den här blanketten.=Sie müssen dieses Formular ausfüllen.","B|Kan jag låna en penna?=Kann ich einen Stift leihen?","A|Varsågod. Skriv adressen här.=Bitte sehr. Schreiben Sie die Adresse hierhin.","B|När kommer paketet fram?=Wann kommt das Paket an?","A|Om fyra eller fem dagar.=In vier oder fünf Tagen."]],
+["På bilverkstaden=In der Autowerkstatt","Mechaniker",["B|Hej! Min bil låter konstigt när jag bromsar.=Guten Tag! Mein Auto macht ein komisches Geräusch, wenn ich bremse.","A|Hur länge har den gjort det?=Seit wann macht es das?","B|Sedan förra veckan.=Seit letzter Woche.","A|Det är nog bromsarna. Vi måste titta på dem.=Das sind wohl die Bremsen. Wir müssen sie uns ansehen.","B|Kan jag fortfarande köra bilen?=Kann ich das Auto noch fahren?","A|Nej, helst inte. Lämna den här idag.=Nein, lieber nicht. Lassen Sie es heute hier.","B|Vad kommer det att kosta?=Was wird das kosten?","A|Jag ringer dig innan vi börjar.=Ich rufe Sie an, bevor wir anfangen.","B|När är bilen klar?=Wann ist das Auto fertig?","A|Förmodligen imorgon eftermiddag.=Wahrscheinlich morgen Nachmittag."]],
+["I byggvaruhuset=Im Baumarkt","Verkäufer",["B|Hej! Jag behöver brädor till en hylla.=Guten Tag! Ich brauche Bretter für ein Regal.","A|Vilket träslag vill du ha?=Welches Holz möchten Sie?","B|Helst furu, för ek är för dyrt.=Am liebsten Kiefer, denn Eiche ist zu teuer.","A|Hur långa ska de vara?=Wie lang sollen sie sein?","B|En meter. Kan ni såga dem?=Einen Meter. Können Sie sie sägen?","A|Ja, det går bra. Behöver du skruvar också?=Ja, kein Problem. Brauchen Sie auch Schrauben?","B|Ja, och lite fint sandpapper.=Ja, und etwas feines Schleifpapier.","A|Det hittar du i gång sju.=Das finden Sie in Gang sieben.","B|Vilken olja passar till furu?=Welches Öl passt zu Kiefer?","A|Ta den här, den är lätt att använda.=Nehmen Sie dieses, es ist leicht zu benutzen."]],
+["Ringa rörmokaren=Klempner rufen","Klempner am Telefon",["B|Hej! Det läcker vatten i mitt kök.=Guten Tag! In meiner Küche läuft Wasser aus.","A|Har du stängt av vattnet?=Haben Sie das Wasser abgestellt?","B|Nej, var gör man det?=Nein, wo macht man das?","A|Det finns en kran under diskbänken.=Unter der Spüle gibt es einen Hahn.","B|Tack, det hjälpte. När kan du komma?=Danke, das hat geholfen. Wann können Sie kommen?","A|Jag kan vara där om en timme.=Ich kann in einer Stunde da sein.","B|Bra! Jag bor på {Storgatan åtta}.=Gut! Ich wohne {in der Storgatan acht}.","A|Finns det en portkod?=Gibt es einen Türcode?","B|Nej, ring bara på dörren.=Nein, klingeln Sie einfach an der Tür.","A|Bra, då ses vi snart.=Gut, dann bis gleich."]],
+["Titta på en lägenhet=Wohnung besichtigen","Vermieterin",["B|Hej! Jag vill titta på lägenheten.=Guten Tag! Ich möchte die Wohnung ansehen.","A|Välkommen in! Här är vardagsrummet.=Kommen Sie herein! Hier ist das Wohnzimmer.","B|Vad ljust det är! Hur stor är lägenheten?=Wie hell es ist! Wie groß ist die Wohnung?","A|Den är sextio kvadratmeter.=Sie hat sechzig Quadratmeter.","B|Hur hög är hyran?=Wie hoch ist die Miete?","A|Åttatusen kronor i månaden, och värmen ingår.=Achttausend Kronen im Monat, und die Heizung ist inklusive.","B|Får man ha husdjur?=Sind Haustiere erlaubt?","A|En katt går bra, men ingen hund.=Eine Katze ist in Ordnung, aber kein Hund.","B|När kan jag flytta in?=Wann kann ich einziehen?","A|Den första i nästa månad.=Am Ersten des nächsten Monats."]],
+["Planer för helgen=Verabredung mit einem Freund","Dein Freund Leo",["A|Hej! Vad ska du göra i helgen?=Hallo! Was machst du am Wochenende?","B|Inget särskilt. Har du en idé?=Nichts Besonderes. Hast du eine Idee?","A|Vi kan gå på bio på lördag.=Wir können am Samstag ins Kino gehen.","B|Gärna! Vilken film går?=Gern! Welcher Film läuft?","A|En svensk komedi. Den börjar klockan åtta.=Eine schwedische Komödie. Sie beginnt um acht.","B|Ska vi äta något innan?=Wollen wir vorher etwas essen?","A|Bra idé! Vi ses på pizzerian klockan sex.=Gute Idee! Wir treffen uns um sechs in der Pizzeria.","B|Jag kommer kanske lite senare.=Ich komme vielleicht etwas später.","A|Inga problem, skriv bara till mig.=Kein Problem, schreib mir einfach.","B|Perfekt, då ses vi på lördag!=Perfekt, dann bis Samstag!"]],
+["Lämna tillbaka en lampa=Etwas zurückgeben","Verkäuferin",["A|Hej! Vad gäller det?=Guten Tag! Worum geht es?","B|Jag köpte den här lampan igår, men den fungerar inte.=Ich habe diese Lampe gestern gekauft, aber sie funktioniert nicht.","A|Har du kvittot med dig?=Haben Sie den Kassenzettel dabei?","B|Ja, här är det.=Ja, hier ist er.","A|Vill du ha en ny lampa eller pengarna tillbaka?=Möchten Sie eine neue Lampe oder das Geld zurück?","B|Jag vill helst ha pengarna tillbaka.=Ich möchte lieber das Geld zurück.","A|Betalade du med kort?=Haben Sie mit Karte bezahlt?","B|Ja, med det här kortet.=Ja, mit dieser Karte.","A|Då kommer pengarna om några dagar.=Dann kommt das Geld in ein paar Tagen.","B|Tack, det var snällt.=Danke, das ist nett."]],
+["Ringa 112=Notruf 112","Notrufzentrale",["A|SOS 112, vad har hänt?=Notruf 112, was ist passiert?","B|Min granne har ramlat och kan inte resa sig.=Mein Nachbar ist gestürzt und kann nicht aufstehen.","A|Är han vaken och kan han prata?=Ist er wach und kann er sprechen?","B|Ja, men han har mycket ont i benet.=Ja, aber er hat starke Schmerzen im Bein.","A|Var är ni någonstans?=Wo sind Sie?","B|Vi är hemma hos honom, på {Skogsvägen tre}.=Wir sind bei ihm zu Hause, {im Skogsvägen drei}.","A|En ambulans är på väg. Flytta honom inte.=Ein Krankenwagen ist unterwegs. Bewegen Sie ihn nicht.","B|Hur lång tid tar det?=Wie lange dauert es?","A|Ungefär tio minuter. Stanna kvar i telefonen.=Ungefähr zehn Minuten. Bleiben Sie am Telefon.","B|Okej, jag stannar här hos honom.=Okay, ich bleibe hier bei ihm."]]]},
 fr:{G:[
 ["Artikel: un, une, le, la, l'",["Es gibt zwei Geschlechter: männlich (un, le) und weiblich (une, la). Lerne den Artikel immer mit.","Vor Vokal und stummem h wird le oder la zu l': l'ami, l'école, l'hôtel.","Das Geschlecht ist oft anders als im Deutschen: le soleil (die Sonne), la lune (der Mond)."],[]],
 ["Plural",["Im Plural heißen die Artikel les (die) und des (unbestimmt): les livres, des livres.","Meist kommt ein -s dazu, das man nicht hört: un chat, des chats. Wörter auf -s, -x, -z bleiben gleich: un bras, des bras.","-eau und -eu bekommen -x: un gâteau, des gâteaux. Viele Wörter auf -al werden zu -aux: un cheval, des chevaux."],[]],
@@ -778,19 +843,40 @@ T:[
 ["Le cours de langue=Der Sprachkurs","Il y a six mois, Max a commencé un cours de langue le soir.=Vor einem halben Jahr fing Max einen Sprachkurs am Abend an.|Au début, il ne comprenait presque rien et voulait arrêter plusieurs fois.=Am Anfang verstand er fast nichts und wollte mehrmals aufhören.|Son professeur a dit que dix minutes par jour, c'était mieux que deux heures par semaine.=Sein Lehrer sagte, dass zehn Minuten am Tag besser waren als zwei Stunden in der Woche.|Depuis, Max s'entraîne chaque matin quand il boit son café.=Seitdem übt Max jeden Morgen, wenn er seinen Kaffee trinkt.|Il écoute de petites histoires et note les nouveaux mots.=Er hört kleine Geschichten und schreibt die neuen Wörter auf.|Hier, une touriste a demandé le chemin de la gare.=Gestern fragte eine Touristin nach dem Weg zum Bahnhof.|Max a répondu lentement, mais sans une seule erreur, et elle a tout compris.=Max antwortete langsam, aber ohne einen einzigen Fehler, und sie verstand alles.|Il est encore fier et le raconte à tout le monde au travail.=Er ist immer noch stolz und erzählt es allen bei der Arbeit.|L'été prochain, il voyagera là-bas et habitera dans une famille pendant trois semaines.=Nächsten Sommer wird er dorthin reisen und drei Wochen bei einer Familie wohnen.|Il fera sûrement beaucoup d'erreurs, mais ce n'est pas grave.=Er wird sicher viele Fehler machen, aber das macht nichts.",["Quand Max a-t-il commencé le cours ?|Wann fing Max den Kurs an?|Il y a six mois|Hier|Il y a cinq ans","Combien de temps faut-il s'entraîner selon le professeur ?|Wie lange soll man laut dem Lehrer üben?|Dix minutes par jour|Deux heures par semaine|Toute la journée","Quand Max s'entraîne-t-il ?|Wann übt Max?|Le matin|La nuit|Dans le bus","Qu'est-ce que la touriste a demandé ?|Wonach fragte die Touristin?|Le chemin de la gare|Un bon restaurant|L'heure","Que fera Max l'été prochain ?|Was wird Max nächsten Sommer machen?|Habiter dans une famille|Commencer un nouveau cours|Acheter une maison"],"Vergangenheit, Gegenwart und Zukunft","1|comprendre=verstehen;1|arrêter=aufhören;2|un professeur=der Lehrer;2|mieux=besser;3|s'entraîner=üben;4|une histoire=die Geschichte;4|noter=aufschreiben, notieren;4|un mot=das Wort;5|un chemin=der Weg;5|une gare=der Bahnhof;6|une erreur=der Fehler;6|sans=ohne;8|voyager=reisen;8|habiter=wohnen"],
 ["À la plage=Am Strand","Dimanche dernier, Julia et Simon ont fait une longue promenade sur la plage.=Letzten Sonntag machten Julia und Simon einen langen Spaziergang am Strand.|Il y avait tellement de vent qu'ils ne s'entendaient presque pas.=Es war so windig, dass sie einander fast nicht hören konnten.|Simon portait son nouveau chapeau, qui avait coûté assez cher.=Simon trug seinen neuen Hut, der ziemlich teuer gewesen war.|« Tiens-le bien », a dit Julia, mais c'était déjà trop tard.=„Halt ihn fest“, sagte Julia, aber da war es schon zu spät.|Le chapeau s'est envolé et est tombé loin dans l'eau.=Der Hut flog in die Luft und landete weit draußen im Wasser.|Simon a enlevé ses chaussures, mais l'eau était beaucoup trop froide.=Simon zog die Schuhe aus, aber das Wasser war viel zu kalt.|Alors, un grand chien est arrivé en courant et a sauté dans les vagues.=Da kam ein großer Hund angerannt und sprang direkt in die Wellen.|Quelques minutes plus tard, il a posé le chapeau devant les pieds de Simon.=Einige Minuten später legte er den Hut vor Simons Füße.|Le chapeau était mouillé, plein de sable et avait un trou à cause des dents du chien.=Der Hut war nass, voller Sand und hatte ein Loch von den Zähnen des Hundes.|Simon l'a toujours, car il trouve qu'il est devenu bien plus beau.=Simon hat ihn immer noch, denn er findet, dass er viel schöner geworden ist.",["Quand se sont-ils promenés sur la plage ?|Wann gingen sie am Strand spazieren?|Dimanche dernier|Hier soir|L'été dernier","Comment était le chapeau avant la promenade ?|Wie war der Hut vor dem Spaziergang?|Neuf et cher|Vieux et pas cher|Mouillé","Pourquoi Simon n'est-il pas allé dans l'eau ?|Warum ging Simon nicht ins Wasser?|L'eau était trop froide|Il ne savait pas nager|Il était fatigué","Qui est allé chercher le chapeau ?|Wer holte den Hut?|Un chien|Julia|Un enfant","Qu'est-ce que le chapeau avait ensuite ?|Was hatte der Hut danach?|Un trou|Une nouvelle couleur|Une fleur"],"Vergangenheit","0|une promenade=der Spaziergang;2|un chapeau=der Hut;2|assez=ziemlich;2|cher=teuer;3|trop tard=zu spät;4|loin=weit;5|enlever=ausziehen;5|froid=kalt;6|une vague=die Welle;6|sauter=springen, hüpfen;7|un pied=der Fuß;8|mouillé=nass;8|le sable=der Sand;8|un trou=das Loch;8|une dent=der Zahn"],
 ["La boulangerie=Die Bäckerei","Il est quatre heures du matin et la ville dort encore.=Es ist vier Uhr morgens, und die Stadt schläft noch.|Mais dans la petite boulangerie au coin de la rue, il y a déjà de la lumière et il fait chaud.=Aber in der kleinen Bäckerei an der Ecke ist es schon hell und warm.|Lina fait du pain, des brioches et des petits gâteaux au chocolat.=Lina backt Brot, süße Brötchen und kleine Kuchen mit Schokolade.|Elle aime les heures calmes avant l'arrivée des premiers clients.=Sie mag die stillen Stunden, bevor die ersten Kunden kommen.|À sept heures, elle ouvre la porte et le même vieil homme est toujours devant.=Um sieben Uhr öffnet sie die Tür, und draußen steht immer derselbe alte Mann.|Il achète deux brioches, une pour lui et une pour son chien.=Er kauft zwei süße Brötchen, eins für sich und eins für seinen Hund.|La semaine prochaine, il aura quatre-vingts ans, raconte-t-il aujourd'hui.=Nächste Woche wird er achtzig Jahre alt, erzählt er heute.|Lina ne dit rien, mais elle a déjà un plan.=Lina sagt nichts, aber sie hat schon einen Plan.|Elle fera un grand gâteau et en offrira un morceau à tous les clients.=Sie wird eine große Torte backen und allen Kunden ein Stück anbieten.|Et le chien aura son propre petit gâteau avec de la saucisse.=Und der Hund wird eine eigene kleine Torte mit Wurst bekommen.",["À quelle heure Lina travaille-t-elle déjà ?|Wann arbeitet Lina schon?|À quatre heures|À sept heures|À dix heures","Qui attend toujours devant la porte ?|Wer wartet immer draußen?|Un vieil homme|Une jeune femme|Un enfant","Combien de brioches l'homme achète-t-il ?|Wie viele Brötchen kauft der Mann?|Deux|Une|Dix","Quel âge aura-t-il ?|Wie alt wird er?|Quatre-vingts ans|Soixante ans|Cent ans","Qu'est-ce que le chien aura ?|Was wird der Hund bekommen?|Un gâteau avec de la saucisse|Un nouveau panier|Un ballon"],"Gegenwart und Zukunft","0|encore=noch, immer noch;1|une boulangerie=die Bäckerei;1|un coin=die Ecke;2|un pain=das Brot;2|une brioche=das süße Brötchen, das Brötchen;3|calme=still, ruhig, leise;3|un client=der Kunde;4|ouvrir=öffnen, aufmachen;6|la semaine prochaine=nächste Woche;7|un plan=der Plan;8|offrir=anbieten, spendieren;8|un morceau=das Stück;9|une saucisse=die Wurst, das Würstchen"],
-["Les étoiles=Die Sterne","Par une nuit chaude d'août, Oscar était au lit et pensait à son travail.=In einer warmen Nacht im August lag Oscar wach und dachte an die Arbeit.|Il avait essayé de dormir pendant deux heures, mais il n'y arrivait pas.=Er hatte zwei Stunden lang versucht zu schlafen, aber es ging nicht.|Finalement, il s'est levé et est sorti dans le jardin sans chaussures.=Schließlich stand er auf und ging ohne Schuhe in den Garten.|Le ciel était tout noir et plein d'étoiles claires.=Der Himmel war ganz schwarz und voller heller Sterne.|Après un moment, la porte s'est ouverte et sa petite fille est sortie.=Nach einer Weile ging die Tür auf, und seine kleine Tochter kam heraus.|Elle l'avait entendu dans l'escalier et voulait savoir ce qu'il faisait.=Sie hatte ihn auf der Treppe gehört und wollte wissen, was er machte.|Ils se sont allongés dans l'herbe sous une couverture et ont commencé à compter les étoiles.=Sie legten sich unter einer Decke ins Gras und fingen an, die Sterne zu zählen.|« Si je pouvais voler, j'irais t'en chercher une », a-t-elle dit.=„Wenn ich fliegen könnte, würde ich dir einen holen“, sagte sie.|Quand ils sont arrivés à cent, elle s'était déjà endormie sur son bras.=Als sie bei hundert waren, war sie schon auf seinem Arm eingeschlafen.|Oscar l'a portée dans la maison, s'est couché et a bien dormi jusqu'au matin.=Oscar trug sie hinein, legte sich in sein Bett und schlief gut bis zum Morgen.",["À quoi pensait Oscar ?|Woran dachte Oscar?|À son travail|À ses vacances|Au repas","Comment est-il sorti ?|Wie ging er hinaus?|Sans chaussures|Avec une lampe|Avec un chien","Qui est sorti aussi ?|Wer kam auch heraus?|Sa fille|Sa femme|Le voisin","Que comptaient-ils ?|Was zählten sie?|Les étoiles|Les arbres|Les voitures","Quand sa fille s'était-elle endormie ?|Wann war die Tochter eingeschlafen?|À cent|À dix|À mille"],"Vergangenheit","0|une nuit=die Nacht;0|penser à=denken an;1|essayer=versuchen;2|se lever=aufstehen;2|sans=ohne;3|un ciel=der Himmel;3|une étoile=der Stern;5|entendre=hören;5|savoir=wissen;6|compter=zählen;7|voler=fliegen;7|aller chercher=holen;8|un bras=der Arm;9|porter=tragen"]]}};
+["Les étoiles=Die Sterne","Par une nuit chaude d'août, Oscar était au lit et pensait à son travail.=In einer warmen Nacht im August lag Oscar wach und dachte an die Arbeit.|Il avait essayé de dormir pendant deux heures, mais il n'y arrivait pas.=Er hatte zwei Stunden lang versucht zu schlafen, aber es ging nicht.|Finalement, il s'est levé et est sorti dans le jardin sans chaussures.=Schließlich stand er auf und ging ohne Schuhe in den Garten.|Le ciel était tout noir et plein d'étoiles claires.=Der Himmel war ganz schwarz und voller heller Sterne.|Après un moment, la porte s'est ouverte et sa petite fille est sortie.=Nach einer Weile ging die Tür auf, und seine kleine Tochter kam heraus.|Elle l'avait entendu dans l'escalier et voulait savoir ce qu'il faisait.=Sie hatte ihn auf der Treppe gehört und wollte wissen, was er machte.|Ils se sont allongés dans l'herbe sous une couverture et ont commencé à compter les étoiles.=Sie legten sich unter einer Decke ins Gras und fingen an, die Sterne zu zählen.|« Si je pouvais voler, j'irais t'en chercher une », a-t-elle dit.=„Wenn ich fliegen könnte, würde ich dir einen holen“, sagte sie.|Quand ils sont arrivés à cent, elle s'était déjà endormie sur son bras.=Als sie bei hundert waren, war sie schon auf seinem Arm eingeschlafen.|Oscar l'a portée dans la maison, s'est couché et a bien dormi jusqu'au matin.=Oscar trug sie hinein, legte sich in sein Bett und schlief gut bis zum Morgen.",["À quoi pensait Oscar ?|Woran dachte Oscar?|À son travail|À ses vacances|Au repas","Comment est-il sorti ?|Wie ging er hinaus?|Sans chaussures|Avec une lampe|Avec un chien","Qui est sorti aussi ?|Wer kam auch heraus?|Sa fille|Sa femme|Le voisin","Que comptaient-ils ?|Was zählten sie?|Les étoiles|Les arbres|Les voitures","Quand sa fille s'était-elle endormie ?|Wann war die Tochter eingeschlafen?|À cent|À dix|À mille"],"Vergangenheit","0|une nuit=die Nacht;0|penser à=denken an;1|essayer=versuchen;2|se lever=aufstehen;2|sans=ohne;3|un ciel=der Himmel;3|une étoile=der Stern;5|entendre=hören;5|savoir=wissen;6|compter=zählen;7|voler=fliegen;7|aller chercher=holen;8|un bras=der Arm;9|porter=tragen"]],
+C:[
+["Au magasin=Einkaufen","Verkäuferin",["B|Excusez-moi, où est le lait ?=Entschuldigung, wo finde ich die Milch?","A|Il est au fond du magasin, à côté du fromage.=Sie steht ganz hinten, neben dem Käse.","B|Merci. Vous avez du pain frais aujourd'hui ?=Danke. Haben Sie heute frisches Brot?","A|Oui, il est arrivé il y a une heure.=Ja, es kam vor einer Stunde.","B|Alors, je prends un pain et un paquet de beurre.=Dann nehme ich ein Brot und ein Paket Butter.","A|Vous voulez un sac ?=Möchten Sie eine Tüte?","B|Non merci, j'ai mon propre sac.=Nein danke, ich habe eine eigene Tasche.","A|Ça fait huit euros.=Das macht acht Euro.","B|Je peux payer par carte ?=Kann ich mit Karte bezahlen?","A|Oui, bien sûr. Bonne journée !=Ja, natürlich. Einen schönen Tag noch!"]],
+["Chez le médecin=Arztbesuch","Ärztin",["A|Bonjour ! Comment puis-je vous aider ?=Guten Tag! Wie kann ich Ihnen helfen?","B|J'ai mal à la gorge depuis trois jours.=Ich habe seit drei Tagen Halsschmerzen.","A|Vous avez aussi de la fièvre ?=Haben Sie auch Fieber?","B|Oui, hier, j'avais beaucoup de fièvre.=Ja, gestern hatte ich hohes Fieber.","A|Ouvrez la bouche, je vais regarder.=Öffnen Sie den Mund, ich schaue mal.","B|C'est grave ?=Ist es etwas Ernstes?","A|Non, mais vous devez vous reposer et boire beaucoup.=Nein, aber Sie müssen sich ausruhen und viel trinken.","B|J'ai besoin d'un médicament ?=Brauche ich ein Medikament?","A|Oui, je vous fais une ordonnance. Allez à la pharmacie avec.=Ja, ich schreibe Ihnen ein Rezept. Damit gehen Sie zur Apotheke.","B|Merci beaucoup pour votre aide !=Vielen Dank für Ihre Hilfe!"]],
+["Louer une voiture=Auto leihen","Mitarbeiter der Autovermietung",["B|Bonjour ! Je voudrais louer une voiture pour trois jours.=Guten Tag! Ich möchte für drei Tage ein Auto mieten.","A|Vous voulez une petite ou une grande voiture ?=Möchten Sie ein kleines oder ein großes Auto?","B|Une petite voiture suffit, nous sommes seulement deux.=Ein kleines Auto reicht, wir sind nur zu zweit.","A|Je peux voir votre permis de conduire, s'il vous plaît ?=Kann ich bitte Ihren Führerschein sehen?","B|Voilà. L'assurance est comprise dans le prix ?=Bitte sehr. Ist die Versicherung im Preis enthalten?","A|Oui, et vous pouvez rouler autant que vous voulez.=Ja, und Sie dürfen so weit fahren, wie Sie wollen.","B|Très bien. Quand est-ce que je dois rendre la voiture ?=Gut. Wann muss ich das Auto zurückgeben?","A|Vendredi à dix-huit heures au plus tard, avec le plein.=Spätestens am Freitag um achtzehn Uhr, vollgetankt.","B|Où est la voiture ?=Wo steht das Auto?","A|Elle est sur le parking derrière le bâtiment. Voici la clé.=Es steht auf dem Parkplatz hinter dem Haus. Hier ist der Schlüssel."]],
+["Au restaurant=Im Restaurant","Kellner",["A|Bonsoir ! Vous avez réservé ?=Guten Abend! Haben Sie reserviert?","B|Oui, une table pour deux à sept heures.=Ja, einen Tisch für zwei um sieben Uhr.","A|Voici la carte. Que voulez-vous boire ?=Hier ist die Speisekarte. Was möchten Sie trinken?","B|Un verre de vin rouge et une bouteille d'eau, s'il vous plaît.=Ein Glas Rotwein und eine Flasche Wasser, bitte.","A|Vous avez choisi ?=Haben Sie schon gewählt?","B|Je prends le poisson. Il y a des noix dedans ?=Ich nehme den Fisch. Sind da Nüsse drin?","A|Non, mais je vais demander au cuisinier pour être sûr.=Nein, aber ich frage zur Sicherheit den Koch.","B|C'était délicieux ! L'addition, s'il vous plaît.=Es war sehr lecker! Die Rechnung, bitte.","A|Bien sûr. Vous payez ensemble ?=Natürlich. Zahlen Sie zusammen?","B|Oui, tout ensemble, par carte.=Ja, alles zusammen mit Karte."]],
+["Au café=Im Café","Bedienung",["A|Bonjour ! Qu'est-ce que vous désirez ?=Hallo! Was darf es sein?","B|Un café au lait et un croissant, s'il vous plaît.=Einen Milchkaffee und ein Croissant, bitte.","A|C'est pour ici ou à emporter ?=Zum hier Essen oder zum Mitnehmen?","B|Je m'assois dehors au soleil.=Ich setze mich draußen in die Sonne.","A|Vous voulez du sucre dans le café ?=Möchten Sie Zucker zum Kaffee?","B|Non merci, mais un verre d'eau, s'il vous plaît.=Nein danke, aber gern ein Glas Wasser.","A|Il y a de l'eau et des verres là-bas.=Wasser und Gläser stehen dort drüben.","B|Vous avez le wifi ici ?=Haben Sie hier WLAN?","A|Oui, le mot de passe est sur le ticket.=Ja, das Passwort steht auf dem Kassenzettel.","B|Parfait, merci beaucoup !=Perfekt, vielen Dank!"]],
+["À l'hôtel=Im Hotel","Rezeption",["B|Bonjour ! J'ai réservé une chambre pour deux nuits.=Guten Tag! Ich habe ein Zimmer für zwei Nächte gebucht.","A|Bienvenue ! Quel est votre nom ?=Willkommen! Wie ist Ihr Name?","B|Je m'appelle {Anna Berg}.=Ich heiße {Anna Berg}.","A|Vous avez la chambre douze, avec vue sur le lac.=Sie haben Zimmer zwölf, mit Blick auf den See.","B|Super ! À quelle heure est le petit-déjeuner ?=Wie schön! Wann gibt es Frühstück?","A|Entre sept heures et dix heures dans la salle à manger.=Zwischen sieben und zehn Uhr im Speisesaal.","B|Je peux garer la voiture ici ?=Kann ich das Auto hier parken?","A|Oui, le parking est gratuit pour nos clients.=Ja, der Parkplatz ist für unsere Gäste kostenlos.","B|Je peux avoir une couverture en plus ?=Kann ich eine zusätzliche Decke bekommen?","A|Bien sûr, je vous l'apporte tout de suite.=Natürlich, ich bringe sie Ihnen sofort."]],
+["À la gare=Am Bahnhof","Mitarbeiterin am Schalter",["B|Bonjour ! Un billet pour Lyon, s'il vous plaît.=Guten Tag! Eine Fahrkarte nach Lyon, bitte.","A|Un aller simple ou un aller-retour ?=Einfach oder hin und zurück?","B|Aller-retour, s'il vous plaît. Je rentre dimanche.=Hin und zurück, bitte. Ich fahre am Sonntag zurück.","A|Le prochain train part dans vingt minutes.=Der nächste Zug fährt in zwanzig Minuten.","B|Je dois changer de train ?=Muss ich umsteigen?","A|Non, il est direct.=Nein, er fährt direkt.","B|De quelle voie part le train ?=Von welchem Gleis fährt der Zug?","A|De la voie cinq. Vous voulez une place près de la fenêtre ?=Von Gleis fünf. Möchten Sie einen Platz am Fenster?","B|Oui, volontiers. Combien ça coûte ?=Ja, gern. Was kostet das?","A|Ça fait soixante euros.=Das macht sechzig Euro."]],
+["Demander son chemin=Nach dem Weg fragen","Passant",["B|Excusez-moi, comment aller à la gare ?=Entschuldigung, wie komme ich zum Bahnhof?","A|Allez tout droit jusqu'au feu.=Gehen Sie geradeaus bis zur Ampel.","B|Et ensuite ?=Und dann?","A|Ensuite, vous tournez à droite à l'église.=Dann biegen Sie an der Kirche rechts ab.","B|C'est loin à pied ?=Ist es weit zu Fuß?","A|Non, environ dix minutes.=Nein, ungefähr zehn Minuten.","B|Il y a aussi un bus ?=Gibt es auch einen Bus?","A|Oui, le bus numéro deux s'arrête là-bas.=Ja, der Bus Nummer zwei hält dort drüben.","B|Vous pouvez répéter plus lentement, s'il vous plaît ?=Können Sie das bitte langsamer wiederholen?","A|Bien sûr. Tout droit et ensuite à droite.=Natürlich. Geradeaus und dann rechts."]],
+["À la pharmacie=In der Apotheke","Apothekerin",["B|Bonjour ! J'ai besoin de quelque chose contre la toux.=Guten Tag! Ich brauche etwas gegen Husten.","A|Vous toussez depuis combien de temps ?=Wie lange husten Sie schon?","B|Depuis lundi, surtout la nuit.=Seit Montag, vor allem nachts.","A|Vous êtes allergique à quelque chose ?=Sind Sie gegen etwas allergisch?","B|Non, je ne crois pas.=Nein, ich glaube nicht.","A|Alors, je vous conseille ce sirop.=Dann empfehle ich Ihnen diesen Hustensaft.","B|Combien de fois par jour est-ce que je dois le prendre ?=Wie oft am Tag soll ich ihn nehmen?","A|C'est écrit sur la boîte. Lisez-la d'abord.=Das steht auf der Packung. Lesen Sie sie zuerst.","B|Vous avez aussi des pansements ?=Haben Sie auch Pflaster?","A|Oui, sur l'étagère à gauche. Bon rétablissement !=Ja, im Regal links. Gute Besserung!"]],
+["Acheter une veste=Kleidung kaufen","Verkäufer",["A|Bonjour ! Je peux vous aider ?=Guten Tag! Kann ich Ihnen helfen?","B|Oui, je cherche une veste chaude.=Ja, ich suche eine warme Jacke.","A|Quelle taille faites-vous ?=Welche Größe haben Sie?","B|Je fais du quarante.=Ich habe Größe vierzig.","A|Celle-ci existe en bleu et en noir.=Diese gibt es in Blau und Schwarz.","B|Je peux essayer la bleue ?=Kann ich die blaue anprobieren?","A|Bien sûr, la cabine est là-bas. Elle vous va ?=Natürlich, die Kabine ist dort drüben. Passt sie?","B|Elle est un peu trop petite. Vous avez plus grand ?=Sie ist ein bisschen zu klein. Haben Sie eine größere?","A|Oui, en voici une en quarante-deux.=Ja, hier ist eine in zweiundvierzig.","B|Elle me va parfaitement. Je la prends !=Sie sitzt perfekt. Ich nehme sie!"]],
+["Appeler le coiffeur=Termin beim Friseur","Friseurin am Telefon",["A|Salon Lena, bonjour !=Salon Lena, guten Tag!","B|Bonjour ! Je voudrais prendre rendez-vous pour une coupe.=Guten Tag! Ich möchte einen Termin zum Haareschneiden machen.","A|Jeudi à quatorze heures, ça vous va ?=Passt es am Donnerstag um vierzehn Uhr?","B|Non, je travaille. C'est possible plus tard ?=Nein, da arbeite ich. Geht es später?","A|J'ai une place à dix-sept heures.=Ich habe um siebzehn Uhr etwas frei.","B|C'est parfait, merci.=Das passt gut, danke.","A|À quel nom ?=Auf welchen Namen?","B|{Berg}. Ça dure combien de temps ?={Berg}. Wie lange dauert es?","A|Environ quarante minutes. À jeudi !=Ungefähr vierzig Minuten. Bis Donnerstag!","B|Merci, à bientôt !=Danke, bis dann!"]],
+["Le nouveau voisin=Nachbarn kennenlernen","Nachbar Lars",["B|Bonjour ! Je m'appelle {Anna} et je viens d'emménager.=Hallo! Ich heiße {Anna} und bin gerade eingezogen.","A|Enchanté ! Je m'appelle Lars et j'habite à côté.=Freut mich! Ich heiße Lars und wohne nebenan.","B|Vous habitez ici depuis longtemps ?=Wohnen Sie schon lange hier?","A|Depuis vingt ans. D'où venez-vous ?=Seit zwanzig Jahren. Woher kommen Sie?","B|Je viens d'Allemagne, mais j'apprends le français.=Ich komme aus Deutschland, aber ich lerne Französisch.","A|Vous parlez déjà bien !=Sie sprechen schon gut!","B|Merci ! Où est-ce qu'on jette les poubelles ici ?=Danke! Wo kann man hier den Müll wegwerfen?","A|Les poubelles sont derrière la maison.=Die Mülltonnen stehen hinter dem Haus.","B|Vous voulez venir prendre un café samedi ?=Möchten Sie am Samstag auf einen Kaffee kommen?","A|Avec plaisir ! J'apporte un gâteau.=Ja, gern! Ich bringe einen Kuchen mit."]],
+["Envoyer un colis=Paket verschicken","Mitarbeiter der Post",["B|Bonjour ! Je voudrais envoyer un colis en Allemagne.=Guten Tag! Ich möchte ein Paket nach Deutschland schicken.","A|Posez-le sur la balance, s'il vous plaît.=Stellen Sie es bitte auf die Waage.","B|Il pèse combien ?=Wie viel wiegt es?","A|Presque trois kilos. Qu'est-ce qu'il y a dedans ?=Fast drei Kilo. Was ist drin?","B|Des livres et un peu de chocolat.=Bücher und ein bisschen Schokolade.","A|Vous devez remplir ce formulaire.=Sie müssen dieses Formular ausfüllen.","B|Je peux emprunter un stylo ?=Kann ich einen Stift leihen?","A|Voilà. Écrivez l'adresse ici.=Bitte sehr. Schreiben Sie die Adresse hierhin.","B|Quand est-ce que le colis arrive ?=Wann kommt das Paket an?","A|Dans quatre ou cinq jours.=In vier oder fünf Tagen."]],
+["Au garage=In der Autowerkstatt","Mechaniker",["B|Bonjour ! Ma voiture fait un bruit bizarre quand je freine.=Guten Tag! Mein Auto macht ein komisches Geräusch, wenn ich bremse.","A|Depuis quand ?=Seit wann macht es das?","B|Depuis la semaine dernière.=Seit letzter Woche.","A|Ce sont sûrement les freins. Nous devons les regarder.=Das sind wohl die Bremsen. Wir müssen sie uns ansehen.","B|Je peux encore conduire la voiture ?=Kann ich das Auto noch fahren?","A|Non, il vaut mieux pas. Laissez-la ici aujourd'hui.=Nein, lieber nicht. Lassen Sie es heute hier.","B|Combien est-ce que ça va coûter ?=Was wird das kosten?","A|Je vous appelle avant de commencer.=Ich rufe Sie an, bevor wir anfangen.","B|Quand est-ce que la voiture est prête ?=Wann ist das Auto fertig?","A|Probablement demain après-midi.=Wahrscheinlich morgen Nachmittag."]],
+["Au magasin de bricolage=Im Baumarkt","Verkäufer",["B|Bonjour ! J'ai besoin de planches pour une étagère.=Guten Tag! Ich brauche Bretter für ein Regal.","A|Quel bois voulez-vous ?=Welches Holz möchten Sie?","B|Plutôt du pin, car le chêne est trop cher.=Am liebsten Kiefer, denn Eiche ist zu teuer.","A|Elles doivent faire quelle longueur ?=Wie lang sollen sie sein?","B|Un mètre. Vous pouvez les scier ?=Einen Meter. Können Sie sie sägen?","A|Oui, pas de problème. Vous avez aussi besoin de vis ?=Ja, kein Problem. Brauchen Sie auch Schrauben?","B|Oui, et du papier de verre fin.=Ja, und etwas feines Schleifpapier.","A|Vous le trouverez dans l'allée sept.=Das finden Sie in Gang sieben.","B|Quelle huile va avec le pin ?=Welches Öl passt zu Kiefer?","A|Prenez celle-ci, elle est facile à utiliser.=Nehmen Sie dieses, es ist leicht zu benutzen."]],
+["Appeler le plombier=Klempner rufen","Klempner am Telefon",["B|Bonjour ! Il y a une fuite d'eau dans ma cuisine.=Guten Tag! In meiner Küche läuft Wasser aus.","A|Vous avez coupé l'eau ?=Haben Sie das Wasser abgestellt?","B|Non, où est-ce qu'on fait ça ?=Nein, wo macht man das?","A|Il y a un robinet sous l'évier.=Unter der Spüle gibt es einen Hahn.","B|Merci, ça marche. Quand pouvez-vous venir ?=Danke, das klappt. Wann können Sie kommen?","A|Je peux être là dans une heure.=Ich kann in einer Stunde da sein.","B|Très bien ! J'habite {huit rue de la Gare}.=Gut! Ich wohne {in der Rue de la Gare acht}.","A|Il y a un code pour la porte ?=Gibt es einen Türcode?","B|Non, sonnez simplement à la porte.=Nein, klingeln Sie einfach an der Tür.","A|D'accord, à tout de suite.=Gut, dann bis gleich."]],
+["Visiter un appartement=Wohnung besichtigen","Vermieterin",["B|Bonjour ! Je viens visiter l'appartement.=Guten Tag! Ich komme die Wohnung besichtigen.","A|Entrez ! Voici le salon.=Kommen Sie herein! Hier ist das Wohnzimmer.","B|Il est très clair ! Quelle est la taille de l'appartement ?=Es ist sehr hell! Wie groß ist die Wohnung?","A|Il fait soixante mètres carrés.=Sie hat sechzig Quadratmeter.","B|Combien coûte le loyer ?=Wie hoch ist die Miete?","A|Huit cents euros par mois, chauffage compris.=Achthundert Euro im Monat, Heizung inklusive.","B|Les animaux sont autorisés ?=Sind Haustiere erlaubt?","A|Un chat, oui, mais pas de chien.=Eine Katze ist in Ordnung, aber kein Hund.","B|Quand est-ce que je peux emménager ?=Wann kann ich einziehen?","A|Le premier du mois prochain.=Am Ersten des nächsten Monats."]],
+["Des projets pour le week-end=Verabredung mit einem Freund","Dein Freund Leo",["A|Salut ! Qu'est-ce que tu fais ce week-end ?=Hallo! Was machst du am Wochenende?","B|Rien de spécial. Tu as une idée ?=Nichts Besonderes. Hast du eine Idee?","A|On peut aller au cinéma samedi.=Wir können am Samstag ins Kino gehen.","B|Volontiers ! Il y a quel film ?=Gern! Welcher Film läuft?","A|Une comédie française. Elle commence à vingt heures.=Eine französische Komödie. Sie beginnt um acht.","B|On mange quelque chose avant ?=Wollen wir vorher etwas essen?","A|Bonne idée ! On se retrouve à la pizzeria à dix-huit heures.=Gute Idee! Wir treffen uns um sechs in der Pizzeria.","B|Je vais peut-être arriver un peu plus tard.=Ich komme vielleicht etwas später.","A|Pas de problème, écris-moi.=Kein Problem, schreib mir einfach.","B|Parfait, à samedi !=Perfekt, dann bis Samstag!"]],
+["Rendre une lampe=Etwas zurückgeben","Verkäuferin",["A|Bonjour ! C'est à quel sujet ?=Guten Tag! Worum geht es?","B|J'ai acheté cette lampe hier, mais elle ne marche pas.=Ich habe diese Lampe gestern gekauft, aber sie funktioniert nicht.","A|Vous avez le ticket ?=Haben Sie den Kassenzettel dabei?","B|Oui, le voici.=Ja, hier ist er.","A|Vous voulez une autre lampe ou un remboursement ?=Möchten Sie eine neue Lampe oder das Geld zurück?","B|Je préfère un remboursement.=Ich möchte lieber das Geld zurück.","A|Vous avez payé par carte ?=Haben Sie mit Karte bezahlt?","B|Oui, avec cette carte.=Ja, mit dieser Karte.","A|Alors, vous recevrez l'argent dans quelques jours.=Dann kommt das Geld in ein paar Tagen.","B|Merci, c'est gentil.=Danke, das ist nett."]],
+["Appeler le 112=Notruf 112","Notrufzentrale",["A|Le 112, qu'est-ce qui se passe ?=Notruf 112, was ist passiert?","B|Mon voisin est tombé et ne peut pas se lever.=Mein Nachbar ist gestürzt und kann nicht aufstehen.","A|Il est conscient et il peut parler ?=Ist er wach und kann er sprechen?","B|Oui, mais il a très mal à la jambe.=Ja, aber er hat starke Schmerzen im Bein.","A|Où êtes-vous ?=Wo sind Sie?","B|Nous sommes chez lui, {trois rue de la Forêt}.=Wir sind bei ihm zu Hause, {in der Rue de la Forêt drei}.","A|Une ambulance est en route. Ne le bougez pas.=Ein Krankenwagen ist unterwegs. Bewegen Sie ihn nicht.","B|Ça prend combien de temps ?=Wie lange dauert es?","A|Environ dix minutes. Restez en ligne.=Ungefähr zehn Minuten. Bleiben Sie am Telefon.","B|D'accord, je reste ici avec lui.=Okay, ich bleibe hier bei ihm."]]]}};
 const LANGS={
   sv:{name:"Schwedisch",voice:"sv-SE",keys:"åäö"},
   fr:{name:"Französisch",voice:"fr-FR",keys:"éèêàçùîôœ"}
 };
 // Eine Sprache aufbauen; root bleibt beim Umschalten samt angefangener Runde erhalten
 function start(L,root){
-const {name:NAME,voice:VOICE,keys:KEYS}=LANGS[L],{G,E,U,P,V,S,T}=DATA[L];
+const {name:NAME,voice:VOICE,keys:KEYS}=LANGS[L],{G,E,U,P,V,S,T,C}=DATA[L];
 const $=id=>root.querySelector("#"+id)||(id==="cheer"||id==="train"?document.getElementById(id):null);
 $("wlab").textContent=`Suchen (${NAME} oder Deutsch)`;$("slab").textContent="Auf "+NAME;$("sin").lang=L;
 root.querySelector("h1").textContent=NAME+" im Alltag";
-$("din").lang=L;
-for(const id of ["skeys","vring","dring"]){
+$("din").lang=L;$("cin").lang=L;$("clab").textContent="Deine Antwort auf "+NAME;
+for(const id of ["skeys","vring","dring","cring"]){
   $(id).classList.toggle("few",KEYS.length<5);
   for(const c of KEYS){const b=document.createElement("button");b.type="button";b.textContent=c;$(id).append(b)}
 }
@@ -847,9 +933,10 @@ function question(){
   });
 }
 question();
-const views={tabG:"gram",tabP:"exam",tabF:"wrong",tabV:"voc",tabM:"vmiss",tabU:"drill",tabT:"daily",tabH:"wood",tabS:"dsent",tabA:"report",tabK:"story",tabW:"tvoc"};
+const views={tabG:"gram",tabP:"exam",tabF:"wrong",tabV:"voc",tabM:"vmiss",tabU:"drill",tabT:"daily",tabH:"wood",tabS:"dsent",tabA:"report",tabK:"story",tabW:"tvoc",tabC:"talk",tabX:"points"};
 for(const id in views)$(id).onclick=()=>{
   if(id!=="tabK"&&!$("story").hidden)hquiet();
+  if(id!=="tabC"&&!$("talk").hidden)cquiet();
   if(id==="tabF")review();
   if(id==="tabM")mnext();
   for(const t in views){$(views[t]).hidden=t!==id;$(t).setAttribute("aria-pressed",t===id)}
@@ -1416,24 +1503,27 @@ try{dlog=JSON.parse(localStorage.getItem(L+"-log"))||{}}catch(e){}
 const lkeep=()=>{try{localStorage.setItem(L+"-log",JSON.stringify(dlog))}catch(e){}};
 function lday(d){
   if(!dlog[d]){
-    dlog[d]={s:{},v:{},g:{},h:{},sn:[],vn:[],gn:[],hn:[]};
+    dlog[d]={s:{},v:{},g:{},h:{},c:{},sn:[],vn:[],gn:[],hn:[],cn:[]};
     Object.keys(dlog).sort().slice(0,-60).forEach(k=>delete dlog[k]);
   }
   if(!dlog[d].g){dlog[d].g={};dlog[d].gn=[]}
   if(!dlog[d].h){dlog[d].h={};dlog[d].hn=[]}
+  if(!dlog[d].c){dlog[d].c={};dlog[d].cn=[]}
   return dlog[d];
 }
 const answers=x=>Array.isArray(x)?x:[x];
 // fix: Antwort wurde gerade als falsch gewertet und nun mit „stimmt auch“ berichtigt
 function note(kind,sv,de,ok,answer,fix){
+  if(ok)ptadd(L,1);
   const d=lday(dkey(0)),k=sv+"="+de,n=d[kind+"n"];
   if(!n.includes(k))n.push(k);
   if(!ok)d[kind][k]=[...(k in d[kind]?answers(d[kind][k]):[]),answer];
   else if(fix&&k in d[kind]){const rest=answers(d[kind][k]).slice(0,-1);if(rest.length)d[kind][k]=rest;else delete d[kind][k]}
   lkeep();
 }
-// kind: g Grammatik, h Kleine Geschichte
+// kind: g Grammatik, h Kleine Geschichte, c Gespräch
 function noteG(q,right,o,kind="g"){
+  if(o===right&&kind!=="c")ptadd(L,1);
   const d=lday(dkey(0)),n=d[kind+"n"],m=d[kind];
   if(!n.includes(q))n.push(q);
   if(o!==right)m[q]=[right,[...(m[q]?m[q][1]:[]),o]];
@@ -1610,9 +1700,9 @@ function rdraw(){
     el("option",(d===today?"Heute, ":d===dkey(-1)?"Gestern, ":"")+t,sel).value=d;
   });
   sel.value=days.includes(old)?old:today;box.textContent="";
-  const d={s:{},v:{},g:{},h:{},sn:[],vn:[],gn:[],hn:[],...dlog[sel.value]};
-  if(!d.sn.length&&!d.vn.length&&!d.gn.length&&!d.hn.length){el("p","Heute hast du noch nichts geübt. Sobald du übst, stehen alle deine Fehler hier.",box).className="none";return}
-  for(const [kind,name] of [["s","Sätze"],["v","Vokabeln"],["g","Grammatik"],["h","Kleine Geschichte"]]){
+  const d={s:{},v:{},g:{},h:{},c:{},sn:[],vn:[],gn:[],hn:[],cn:[],...dlog[sel.value]};
+  if(!d.sn.length&&!d.vn.length&&!d.gn.length&&!d.hn.length&&!d.cn.length){el("p","Heute hast du noch nichts geübt. Sobald du übst, stehen alle deine Fehler hier.",box).className="none";return}
+  for(const [kind,name] of [["s","Sätze"],["v","Vokabeln"],["g","Grammatik"],["h","Kleine Geschichte"],["c","Gespräch"]]){
     const bad=Object.keys(d[kind]),n=d[kind+"n"].length;
     el("h2",name,box);
     if(!n){el("p","An diesem Tag nicht geübt.",box).className="none";continue}
@@ -1620,7 +1710,7 @@ function rdraw(){
     el("span","Richtig: "+(n-bad.length),c);el("span","Falsch: "+bad.length,c).className="no";
     if(!bad.length){el("p","Keine Fehler, stark!",box).className="none";continue}
     bad.forEach(k=>{
-      const g=kind==="g"||kind==="h",[sv,de]=k.split("="),list=(g?d[kind][k][1]:answers(d[kind][k])).map(x=>x||"nicht gewusst");
+      const g=kind==="g"||kind==="h"||kind==="c",[sv,de]=k.split("="),list=(g?d[kind][k][1]:answers(d[kind][k])).map(x=>x||"nicht gewusst");
       const say=g?d[kind][k][0]:sv,b=el("button","",box);
       el("strong",g?k:de,b).lang=kind==="h"?L:"de";
       el("span",(list.length>1?"Deine Antworten: ":"Deine Antwort: ")+list.join(" / "),b).className="mine";
@@ -1798,9 +1888,178 @@ $("kagain").onclick=()=>{kround(TALES[ki].w);$("tvoc").scrollIntoView({block:"st
 $("tabW").addEventListener("click",()=>{if(kday!==dkey(0)){kday=dkey(0);kopen(htoday())}else kspeak()});
 if(touch)$("kin").addEventListener("focus",()=>setTimeout(()=>$("kcard").scrollIntoView({block:"start"}),350));
 kday=dkey(0);kopen(htoday());
+// Gespräch: die App spricht das Gegenüber, der Lernende tippt immer seine eigene Rolle
+const TALKS=C.map(([t,w,l])=>({t:t.split("="),w,l:l.map(x=>{const [who,p]=x.split("|"),[f,de]=p.split("=");return {me:who==="B",raw:f,f:f.replace(/[{}]/g,""),de:de.replace(/[{}]/g,"")}})}));
+let cbest={},ci=0,cp=0,cres=[],csaid=[],cst="",ctips=0,crun=0,cshown=new Set();
+try{cbest=JSON.parse(localStorage.getItem(L+"-talk"))||{}}catch(e){}
+TALKS.forEach((_,i)=>el("option","",$("ct")).value=i);
+const cmine=TALKS.map(x=>x.l.filter(z=>z.me).length);
+function ctitles(){TALKS.forEach((x,i)=>{$("ct").options[i].text=`${i+1}. ${x.t[1]}`+(i in cbest?` (${cbest[i]} von ${cmine[i]} richtig)`:"")})}
+function cquiet(){crun++;[...$("cchat").children].forEach(b=>b.classList.remove("now"));if(window.speechSynthesis)speechSynthesis.cancel()}
+// Zwei Stimmen: das Gegenüber spricht tiefer, wenn möglich mit einer zweiten Stimme des Geräts
+function cspeak(list){
+  cquiet();if(!window.speechSynthesis||$("talk").hidden)return;
+  const run=crun,vs=(speechSynthesis.getVoices&&speechSynthesis.getVoices()||[]).filter(v=>v.lang.replace("_","-").startsWith(L));
+  list.forEach(i=>{
+    const z=TALKS[ci].l[i],u=new SpeechSynthesisUtterance(z.me?csaid[i]||z.f:z.f);u.lang=VOICE;u.rate=.85;u.pitch=z.me?1.1:.8;
+    if(vs.length>1)u.voice=vs[z.me?0:1];
+    const mark=on=>()=>{if(run===crun&&$("cchat").children[i])$("cchat").children[i].classList.toggle("now",on)};
+    u.onstart=mark(true);u.onend=u.onerror=mark(false);speechSynthesis.speak(u);
+  });
+}
+function cchat(){
+  const box=$("cchat"),x=TALKS[ci];box.textContent="";
+  x.l.slice(0,cp).forEach((z,i)=>{
+    const b=el("button","",box);b.type="button";if(z.me)b.className="me";
+    el("small",z.me?"Du":x.w,b).lang="de";b.append(z.me?csaid[i]||z.f:z.f);b.lang=L;
+    if(cshown.has(i))el("span",z.de,b).lang="de";
+    b.onclick=()=>{cshown.has(i)?cshown.delete(i):cshown.add(i);cchat();$("cchat").children[i].focus({preventScroll:true});cspeak([i])};
+  });
+}
+function copen(i){
+  cquiet();ci=i;cp=0;cres=[];csaid=[];cshown=new Set();$("ct").value=i;ctitles();
+  $("ctitle").textContent=TALKS[i].t[0];$("ctitle").lang=L;$("cwho").textContent=`${TALKS[i].t[1]}. Du sprichst mit: ${TALKS[i].w}`;
+  $("cmsg").textContent="";cstep([]);
+}
+// Weiter bis zur nächsten eigenen Zeile; say: Zeilen, die schon vorzulesen sind
+function cstep(say){
+  const x=TALKS[ci];
+  while(cp<x.l.length&&!x.l[cp].me)say.push(cp++);
+  cst="";ctips=0;$("cin").value="";cchat();cdraw();
+  if(say.length)cspeak(say);
+  if($("talk").hidden)return;
+  if(cp<x.l.length&&!touch)$("cin").focus();
+  const last=$("cchat").children[say.length?say[say.length-1]:0];
+  if(touch&&last&&say.length&&cp>1)setTimeout(()=>last.scrollIntoView({block:"start"}),60);
+}
+function cdraw(){
+  const x=TALKS[ci],z=x.l[cp],box=$("cend");
+  $("cform").hidden=!z;box.hidden=!!z;
+  if(z){
+    $("csay").textContent=z.de;$("cin").readOnly=!!cst;$("cgo").textContent=cst?"Weiter":"Senden";
+    $("ctip").hidden=$("cno").hidden=$("cring").hidden=!!cst;$("cok").hidden=!(cst==="no"&&$("cin").value.trim());return;
+  }
+  const n=cres.length,bad=cres.filter(q=>!q.ok);
+  cbest[ci]=Math.max(cbest[ci]||0,n-bad.length);try{localStorage.setItem(L+"-talk",JSON.stringify(cbest))}catch(e){}ctitles();
+  ptadd(L,10);
+  box.textContent="";el("h2","Gespräch geschafft",box);el("p",`${n-bad.length} von ${n} Antworten richtig`,box).className="score";el("p","Du bekommst 10 Punkte für dieses Gespräch.",box);
+  if(bad.length){
+    const ul=el("ul","",box);ul.className="errs";
+    bad.forEach(q=>{const li=el("li","",ul);el("span",q.z.de,li);el("span",q.o?"Deine Antwort: "+q.o:"Nicht gewusst",li);const g=el("strong","Richtig: "+q.z.f,li);g.lang=L});
+  }else el("p","Keine Fehler, stark!",box);
+  const add=(t,f)=>{const b=el("button",t,box);b.onclick=f;return b};
+  add("Ganzes Gespräch vorlesen",()=>cspeak(x.l.map((_,i)=>i)));
+  add("Nächstes Gespräch",()=>{copen((ci+1)%TALKS.length);$("talk").scrollIntoView({block:"start"})});
+  add("Noch einmal",()=>{copen(ci);$("talk").scrollIntoView({block:"start"})});
+}
+// Antwort prüfen: 2 richtig, 1 fast richtig (kleine Fehler, andere Reihenfolge einzelner Wörter), 0 falsch
+const CNUM=(L==="sv"?"noll ett två tre fyra fem sex sju åtta nio tio elva tolv":"zéro un deux trois quatre cinq six sept huit neuf dix onze douze").split(" ");
+const CNEG=new Set(L==="sv"?["inte","nej","ej","ingen","inget","inga"]:["non","pas","rien","jamais"]);
+function cnear(a,b){
+  if(a===b)return true;
+  const x=bare(a),y=bare(b);if(x===y)return true;
+  const max=y.length>7?2:y.length>3?1:0;if(!max||Math.abs(x.length-y.length)>max)return false;
+  let row=[...Array(y.length+1).keys()];
+  for(let i=1;i<=x.length;i++){const next=[i];for(let j=1;j<=y.length;j++)next[j]=Math.min(row[j]+1,next[j-1]+1,row[j-1]+(x[i-1]===y[j-1]?0:1));row=next}
+  return row[y.length]<=max;
+}
+function ccheck(t,z){
+  t=t.replace(/\b\d+\b/g,n=>CNUM[n]||n);
+  if(sfits(t,z.f))return acc?1:2;
+  const a=swords(t),m=z.raw.match(/^(.*)\{.*\}(.*)$/);
+  let b=swords(z.f);
+  if(m){
+    const pre=swords(m[1]),post=swords(m[2]),eq=(u,v)=>u.join(" ")===v.join(" ");
+    if(a.length>pre.length+post.length&&eq(a.slice(0,pre.length),pre)&&(!post.length||eq(a.slice(-post.length),post)))return 3;
+    if(pre.length+post.length>2)b=[...pre,...post];
+  }
+  const neg=w=>w.filter(x=>CNEG.has(x)).sort().join();
+  if(neg(a)!==neg(b))return 0;
+  let row=Array(b.length+1).fill(0);
+  for(const x of a){const next=[0];b.forEach((y,j)=>next.push(cnear(x,y)?row[j]+1:Math.max(row[j+1],next[j])));row=next}
+  return row[b.length]/(m?b.length:Math.max(a.length,b.length))>=.7?1:0;
+}
+const ckey=z=>TALKS[ci].t[1]+": "+z.de;
+function cdone(ok,o,text){
+  const z=TALKS[ci].l[cp];cres.push({z,o,ok});csaid[cp]=text;const i=cp++;cstep([i]);if(ok)train();
+}
+$("cform").onsubmit=e=>{
+  e.preventDefault();
+  const z=TALKS[ci].l[cp],t=$("cin").value.trim();
+  if(cst){$("cmsg").textContent="";cdone(false,t,z.f);return}
+  if(!t){$("cmsg").textContent="Schreib erst deine Antwort in das Feld.";$("cin").focus();return}
+  const k=ccheck(t,z);
+  if(!k){cfail(t);return}
+  noteG(ckey(z),z.f,z.f,"c");
+  $("cmsg").textContent=k===1?`Fast richtig, du wirst verstanden. Ganz richtig: ${z.f}`:"Richtig!";
+  cdone(true,t,k===3?t:z.f);
+};
+function cfail(t){
+  const z=TALKS[ci].l[cp];noteG(ckey(z),z.f,t,"c");
+  cst="no";$("cmsg").textContent=(t?"Nicht ganz. ":"")+"Richtig ist: "+z.f;cdraw();$("cgo").focus({preventScroll:true});vsay([z.f]);
+}
+$("cno").onclick=()=>{$("cin").value="";cfail("")};
+$("cok").onclick=()=>{
+  // Fehler wieder aus der Tagesauswertung nehmen
+  const z=TALKS[ci].l[cp],d=lday(dkey(0)),q=ckey(z),t=$("cin").value.trim();
+  if(d.c[q]){d.c[q][1].pop();if(!d.c[q][1].length)delete d.c[q]}
+  noteG(q,z.f,z.f,"c");$("cmsg").textContent="Richtig!";cdone(true,t,t);
+};
+$("ctip").onclick=()=>{
+  const w=TALKS[ci].l[cp].f.split(" ");ctips=Math.min(w.length,ctips+1);
+  $("cmsg").textContent="Tipp: "+w.slice(0,ctips).join(" ")+(ctips<w.length?" …":"");$("cin").focus();
+};
+$("cring").querySelectorAll("button").forEach(b=>b.onclick=()=>{const i=$("cin");i.setRangeText(b.textContent,i.selectionStart,i.selectionEnd,"end");i.focus()});
+$("ct").onchange=()=>{copen(+$("ct").value)};
+$("tabC").addEventListener("click",()=>{const x=TALKS[ci];if(cp<x.l.length&&!cst&&cp&&!x.l[cp-1].me)cspeak([cp-1])});
+copen(Math.max(0,TALKS.findIndex((_,i)=>!(i in cbest))));
+// Tage vor der Einführung der Punkte einmalig aus der täglichen Auswertung übernehmen
+ptold(L,dlog);
+$("tabX").addEventListener("click",()=>ptdraw($("points")));
 // Start mit „Täglich“, beim Öffnen ohne Vorlesen
 quiet=true;topen();quiet=false;
-return {root,quiet:hquiet,today:()=>dkey(0),tab:()=>Object.keys(views).find(t=>!$(views[t]).hidden)};
+return {root,quiet:()=>{hquiet();cquiet()},today:()=>dkey(0),tab:()=>Object.keys(views).find(t=>!$(views[t]).hidden)};
+}
+// Punkte je Tag und Sprache: {Tag: {sv: n, fr: n}}
+let pts={};
+try{pts=JSON.parse(localStorage.getItem("app-pts"))||{}}catch(e){}
+const ptkeep=()=>{try{localStorage.setItem("app-pts",JSON.stringify(pts))}catch(e){}};
+const ptday=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString("sv-SE")};
+const ptsum=d=>Object.values(pts[d]||{}).reduce((a,b)=>a+b,0),ptword=n=>`${n} ${n===1?"Punkt":"Punkte"}`;
+function ptlabel(){const b=document.getElementById("tabX");if(b)b.textContent="Punkte: "+ptsum(ptday())}
+function ptadd(l,n){
+  const d=ptday();pts[d]=pts[d]||{};pts[d][l]=(pts[d][l]||0)+n;ptkeep();ptlabel();
+  const old=document.getElementById("pt");if(old)old.remove();
+  const c=document.createElement("div");c.id="pt";
+  c.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.800l3.100 6.600 7.200.900-5.300 5 1.400 7.200L12 18l-6.400 3.500L7 14.300l-5.300-5 7.200-.900Z"/></svg>';
+  c.append("+"+ptword(n));if(window.visualViewport)c.style.top=`calc(${Math.max(0,visualViewport.offsetTop)}px + 3rem)`;
+  document.body.append(c);setTimeout(()=>c.remove(),1950);
+}
+function ptold(l,log){
+  try{if(localStorage.getItem("app-pts-"+l))return}catch(e){return}
+  for(const d in log){
+    const n=["s","v","g","h"].reduce((a,k)=>a+Math.max(0,(log[d][k+"n"]||[]).length-Object.keys(log[d][k]||{}).length),0);
+    if(n){pts[d]=pts[d]||{};pts[d][l]=(pts[d][l]||0)+n}
+  }
+  ptkeep();try{localStorage.setItem("app-pts-"+l,"1")}catch(e){}ptlabel();
+}
+function ptdraw(box){
+  const add=(tag,text,to)=>{const n=document.createElement(tag);n.textContent=text;to.append(n);return n};
+  box.textContent="";
+  const days=Object.keys(pts).filter(ptsum).sort().reverse(),all=days.reduce((a,d)=>a+ptsum(d),0),max=Math.max(1,...days.map(ptsum));
+  const sum=add("div","",box);sum.className="ptsum";
+  for(const [t,n] of [["Heute",ptsum(ptday())],["Insgesamt",all]]){const c=add("div",t,sum);c.prepend(add("b",n,c))}
+  add("h2",days.length===1?"1 Tag geübt":`${days.length} Tage geübt`,box);
+  if(!days.length)add("p","Noch keine Punkte. Sobald du etwas richtig beantwortest, steht der Tag hier.",box);
+  const ul=add("ul","",box);
+  days.forEach(d=>{
+    const li=add("li","",ul),top=add("div","",li);top.className="top";
+    const t=new Date(d+"T12:00").toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long",...(d.slice(0,4)===ptday().slice(0,4)?{}:{year:"numeric"})});
+    add("span",(d===ptday()?"Heute, ":d===ptday(-1)?"Gestern, ":"")+t,top);add("span",ptword(ptsum(d)),top);
+    const bar=add("div","",li);bar.className="bar";add("span","",bar).style.width=ptsum(d)/max*100+"%";
+    add("small",Object.keys(LANGS).filter(l=>pts[d][l]).map(l=>`${LANGS[l].name}: ${pts[d][l]}`).join(", "),li);
+  });
+  add("p","Für jede richtige Antwort bekommst du 1 Punkt, für jedes ganze Gespräch 10 Punkte.",box);
 }
 // Zugton: Stampfen der Dampflok, Schienenschläge und Pfeife, im Gerät erzeugt; oben aus- und einschaltbar
 let toneon=true,tonectx=null,tonebus=null,tonenr=0;
@@ -1874,7 +2133,7 @@ function tonedraw(){
     tonedraw();toneon?toneplay(.4,"toot"):tonestop();
   };
 }
-document.addEventListener("visibilitychange",()=>{if(document.hidden)tonestop()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)tonestop();else ptlabel()});
 // Wetter in Fågelsjö von Open-Meteo, alle 30 Minuten neu
 const WXURL="https://api.open-meteo.com/v1/forecast?latitude=61.796&longitude=14.635&current=temperature_2m,weather_code,is_day,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&timezone=Europe%2FStockholm&forecast_days=1";
 const WXSUN='<g stroke="#e0a800" stroke-width="3" stroke-linecap="round"><path d="M24 4v5M24 39v5M4 24h5M39 24h5M9.9 9.9l3.5 3.5M34.6 34.6l3.5 3.5M9.9 38.1l3.5-3.5M34.6 13.4l3.5-3.5"/></g><circle cx="24" cy="24" r="10" fill="#f2c230" stroke="#e0a800" stroke-width="2"/>';
@@ -2017,10 +2276,11 @@ function show(L){
     root=document.getElementById("app").content.firstElementChild.cloneNode(true);
     root.querySelectorAll(".lang button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.l===L);b.onclick=()=>show(b.dataset.l)});
   }
-  document.querySelector("body>main").replaceWith(root);wxdraw();tonedraw();newsshow(L==="sv");
+  document.querySelector("body>main").replaceWith(root);wxdraw();tonedraw();ptlabel();newsshow(L==="sv");
   if(!apps[L]){apps[L]=start(L,root);apps[L].day=apps[L].today()}
   now=L;try{localStorage.setItem("app-lang",L)}catch(e){}
-  if(!old)return;
+  ptlabel();if(!old)return;
+  if(tab==="tabX")ptdraw(root.querySelector("#points"));
   root.querySelector(`.lang [data-l=${L}]`).focus({preventScroll:true});
   // Im selben Bereich bleiben; nur neu öffnen, wenn er wechselt oder ein neuer Tag begonnen hat
   if(apps[L].tab()!==tab||apps[L].day!==apps[L].today()){apps[L].day=apps[L].today();root.querySelector("#"+tab).click()}
