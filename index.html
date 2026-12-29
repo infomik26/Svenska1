@@ -83,6 +83,18 @@ background-position:left var(--sl) top var(--st),right var(--sr) top var(--st),r
 #idiom button:focus-visible{outline-color:#fff}
 body:has(#idiom){overflow:hidden}
 body:has(#idiom) #frame{z-index:13}
+.tabs .uk{width:1.5em;height:.94em;vertical-align:-.1em;margin-right:.45em;border-radius:2px;box-shadow:0 0 0 1px #0003}
+#tabE{grid-column:1/-1}
+/* Englische Vokabeln */
+.enbox .encard{margin:.8rem 0;padding:1.3rem 1rem;background:#2e6b3f;color:#fff;border:8px solid #fff;border-radius:4px;font-size:1.5rem;font-weight:700;line-height:1.3;text-align:center;overflow-wrap:break-word;scroll-margin-top:.6rem}
+.encard small{display:block;font-size:.85rem;font-weight:400;opacity:.9;margin-bottom:.3rem}
+.encard span{display:block;font-size:1.3rem;margin-top:.6rem;padding-top:.6rem;border-top:1px solid #ffffff66}
+.enbox input{font:inherit;font-size:1.15rem;width:100%;margin-top:.3rem;padding:.7rem;background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:6px}
+.enbox input:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.enbox .stat{font-size:1.15rem;font-weight:700;margin:.8rem 0 .5rem}
+.enbox .bar{background:var(--line)}
+.enbox .msg{min-height:1.45em;margin:.6rem 0;font-weight:700}
+.enbox .wide{width:100%;margin-bottom:.6rem}
 /* Statistik */
 #stats select{margin-top:1rem}
 #stats h2 small{font-weight:400}
@@ -145,7 +157,11 @@ header h1{margin:0}
 #steps,#gseg{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.9rem}
 #steps{grid-template-columns:repeat(3,minmax(0,1fr))}
 #steps.four{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(min-width:560px){#steps.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#steps.five{grid-template-columns:repeat(6,minmax(0,1fr))}
+#steps.five button{grid-column:span 2}
+#steps.five #st4,#steps.five #st5{grid-column:span 3}
+@media(max-width:559px){#steps.five button{font-size:clamp(.68rem,3.3vw,1rem);padding-inline:.05rem}}
+@media(min-width:560px) and (max-height:499px),(min-width:1000px){#steps.four{grid-template-columns:repeat(4,minmax(0,1fr))}#steps.five{grid-template-columns:repeat(5,minmax(0,1fr))}#steps.five button,#steps.five #st4,#steps.five #st5{grid-column:auto}}
 #pobar{background:var(--line)}
 #pobar span{transition:width .3s}
 #postat{font-size:1.15rem;font-weight:700;margin:.2rem 0 .5rem}
@@ -316,12 +332,12 @@ header h1{margin:0}
   .tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
   #scard{padding:.7rem 1rem}
   .tabs button{font-size:clamp(.72rem,1.85vw,.95rem)}
-  #tabC,#tabX,#tabZ{grid-column:span 2}
+  #tabC,#tabX,#tabZ{grid-column:auto}
+  #tabE{grid-column:span 3}
   #vcard,#mcard,#dcard,#kcard{padding:.8rem 1rem}
   #cheer{zoom:.7}
   #train,#plane{--w:33rem}
 }
-@media(min-width:700px) and (max-width:999px) and (min-height:500px){#steps.four button{font-size:.8rem;padding-inline:.1rem}}
 /* iPad: Bereiche links, Inhalt rechts */
 @media(min-width:700px) and (min-height:500px){
   #train,#plane{--w:52rem}
@@ -334,9 +350,10 @@ header h1{margin:0}
   .wx div{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 1rem}
   .ctl{flex:0 1 22.3rem}
   #scard{padding:2.4rem 1.5rem;font-size:1.8rem}
-  .tabs{grid-template-columns:1fr;gap:.45rem;margin:0;position:sticky;top:calc(var(--st) + var(--fr) + 1rem)}
+  .tabs{grid-template-columns:1fr;gap:.3rem;margin:0;position:sticky;top:calc(var(--st) + var(--fr) + 1rem)}
   .tabs button{font-size:1rem;text-align:left;padding:.3rem .9rem;min-height:2.5rem}
-  .tabs #tabC{grid-column:auto}
+  .tabs #tabC,.tabs #tabE{grid-column:auto}
+  .tabs .uk{display:none}
   main>section{grid-column:2;grid-row:2;width:100%;max-width:42rem}
   #wood,#gram{max-width:none}
   #vcard,#mcard,#dcard,#kcard{min-height:12rem;font-size:2rem;padding:1.5rem}
@@ -349,8 +366,8 @@ header h1{margin:0}
   .tabs button{min-height:2.45rem;padding:.25rem .9rem}
 }
 @media(min-width:740px) and (max-height:499px){
-  .tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
-  .tabs button{font-size:.9rem;min-height:2.3rem}
+  .tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .tabs button{font-size:.88rem;min-height:2.3rem}
   .tabs #tabC,.tabs #tabX,.tabs #tabZ{grid-column:auto}
 }
 @media(min-width:700px) and (min-height:500px) and (max-height:860px){
@@ -369,7 +386,7 @@ header h1{margin:0}
   .lang svg{width:1.2rem;height:.75rem}
   .wx strong{font-size:.92rem}
   .wx small{font-size:.72rem}
-  .tabs{gap:.18rem;top:calc(var(--st) + var(--fr) + .4rem)}
+  .tabs{gap:.14rem;top:calc(var(--st) + var(--fr) + .4rem)}
   .tabs button{min-height:1.92rem;padding:.12rem .9rem;font-size:.88rem;line-height:1.05}
 }
 @media(min-width:700px) and (min-height:500px) and (max-height:767px){
@@ -387,17 +404,18 @@ header h1{margin:0}
 </head>
 <body>
 <template id="app"><main>
-<header><div><h1></h1><p class="day"></p><p class="ver">Version 58 vom 29.12.2026, 16:37 Uhr</p></div><div class="wx"></div><div class="ctl"><div class="lang" role="group" aria-label="Sprache"><button data-l="sv"><svg viewBox="0 0 16 10" aria-hidden="true"><path fill="#1f5fa8" d="M0 0h16v10H0z"/><path fill="#f7cf2e" d="M5 0h2v10H5zM0 4h16v2H0z"/></svg>Schwedisch</button><button data-l="fr"><svg viewBox="0 0 16 10" aria-hidden="true"><path fill="#fff" d="M0 0h16v10H0z"/><path fill="#1f4fa3" d="M0 0h5.4v10H0z"/><path fill="#d32f2f" d="M10.6 0H16v10h-5.4z"/></svg>Französisch</button></div><button class="snd" type="button"></button></div></header>
-<div class="tabs" role="group" aria-label="Bereiche"><button id="tabT" aria-pressed="true">Täglich</button><button id="tabA" aria-pressed="false">Tägliche Auswertung</button><button id="tabS" aria-pressed="false">Sätze</button><button id="tabG" aria-pressed="false">Grammatik</button><button id="tabP" aria-pressed="false">Prüfung</button><button id="tabF" aria-pressed="false">Fehler</button><button id="tabV" aria-pressed="false">Vokabeln</button><button id="tabM" aria-pressed="false">Vokabelfehler</button><button id="tabU" aria-pressed="false">Übungen</button><button id="tabK" aria-pressed="false">Kleine Geschichte</button><button id="tabW" aria-pressed="false">Vokabeln Geschichte</button><button id="tabH" aria-pressed="false">Holzhandwerk</button><button id="tabC" aria-pressed="false"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.800l3.100 6.600 7.200.900-5.300 5 1.400 7.200L12 18l-6.400 3.500L7 14.300l-5.300-5 7.200-.900Z"/></svg>Gespräch</button><button id="tabX" aria-pressed="false">Punkte</button><button id="tabZ" aria-pressed="false">Statistik</button></div>
+<header><div><h1></h1><p class="day"></p><p class="ver">Version 59 vom 29.12.2026, 17:13 Uhr</p></div><div class="wx"></div><div class="ctl"><div class="lang" role="group" aria-label="Sprache"><button data-l="sv"><svg viewBox="0 0 16 10" aria-hidden="true"><path fill="#1f5fa8" d="M0 0h16v10H0z"/><path fill="#f7cf2e" d="M5 0h2v10H5zM0 4h16v2H0z"/></svg>Schwedisch</button><button data-l="fr"><svg viewBox="0 0 16 10" aria-hidden="true"><path fill="#fff" d="M0 0h16v10H0z"/><path fill="#1f4fa3" d="M0 0h5.4v10H0z"/><path fill="#d32f2f" d="M10.6 0H16v10h-5.4z"/></svg>Französisch</button></div><button class="snd" type="button"></button></div></header>
+<div class="tabs" role="group" aria-label="Bereiche"><button id="tabT" aria-pressed="true">Täglich</button><button id="tabA" aria-pressed="false">Tägliche Auswertung</button><button id="tabS" aria-pressed="false">Sätze</button><button id="tabG" aria-pressed="false">Grammatik</button><button id="tabP" aria-pressed="false">Prüfung</button><button id="tabF" aria-pressed="false">Fehler</button><button id="tabV" aria-pressed="false">Vokabeln</button><button id="tabM" aria-pressed="false">Vokabelfehler</button><button id="tabU" aria-pressed="false">Übungen</button><button id="tabK" aria-pressed="false">Kleine Geschichte</button><button id="tabW" aria-pressed="false">Vokabeln Geschichte</button><button id="tabH" aria-pressed="false">Holzhandwerk</button><button id="tabC" aria-pressed="false"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.800l3.100 6.600 7.200.900-5.300 5 1.400 7.200L12 18l-6.400 3.500L7 14.300l-5.300-5 7.200-.900Z"/></svg>Gespräch</button><button id="tabX" aria-pressed="false">Punkte</button><button id="tabZ" aria-pressed="false">Statistik</button><button id="tabE" aria-pressed="false"><svg class="uk" viewBox="0 0 16 10" aria-hidden="true"><path fill="#1f3f8f" d="M0 0h16v10H0z"/><path stroke="#fff" stroke-width="2" d="M0 0l16 10M16 0L0 10"/><path stroke="#d32f2f" stroke-width=".9" d="M0 0l16 10M16 0L0 10"/><path stroke="#fff" stroke-width="3.400" d="M8 0v10M0 5h16"/><path stroke="#d32f2f" stroke-width="2" d="M8 0v10M0 5h16"/></svg>Englische Vokabeln</button></div>
 <section id="story" hidden><select id="ht" aria-label="Geschichte"></select><h2 id="htitle"></h2><p id="htime"></p><div class="row"><button id="hsay"></button><button id="htext" aria-expanded="false"></button></div><p id="hstat" role="status"></p><div id="hread" hidden><button id="hde"></button><div id="hlines"></div><p class="hint">Tippe auf einen Satz, um ihn einzeln zu hören und die Übersetzung zu sehen.</p></div><div id="hq" class="q"></div></section>
 <section id="tvoc" hidden><select id="kt" aria-label="Geschichte"></select><p id="kstat" role="status"></p><div class="bar" id="kbar"><span></span></div><div class="counts"><span id="kgood"></span><span id="kbad" class="no"></span></div><div id="kplay"><button id="kcard"></button><form id="kform"><label for="kin">Deutsche Übersetzung</label><input id="kin" type="text" lang="de" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><p id="kmsg" role="status"></p><div class="row"><button type="button" id="kno">Weiß ich nicht</button><button id="kgo">Prüfen</button></div></form><button id="kok" hidden>Meine Antwort stimmt auch</button><button id="ksay">Anhören</button></div><div id="kend"><div id="klist" class="evl"></div><button id="kagain">Alle Vokabeln wiederholen</button></div></section>
 <section id="talk" hidden><select id="ct" aria-label="Gespräch auswählen"></select><h2 id="ctitle"></h2><p id="cwho"></p><div id="cchat" role="log"></div><form id="cform"><p id="ccue">Du sagst:<strong id="csay" lang="de"></strong></p><label for="cin" id="clab"></label><input id="cin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send"><div id="cring" class="keys"></div><p id="cmsg" role="status"></p><div class="row"><button type="button" id="ctip">Tipp</button><button id="cgo">Senden</button></div><button type="button" id="cok" hidden>Meine Antwort stimmt auch</button><button type="button" id="cno">Weiß ich nicht</button></form><div id="cend" hidden></div></section>
 <section id="points" hidden></section>
 <section id="stats" hidden></section>
+<section id="eng" class="enbox" hidden></section>
 <section id="wood" hidden><label for="wq" id="wlab"></label><input id="wq" type="search" autocomplete="off"><p id="wstat" role="status"></p><div id="wlist"></div></section>
 <section id="report" hidden><label for="rday">Tag</label><select id="rday"></select><div id="rbox" class="evl"></div></section>
 <section id="dsent" hidden><div id="spart"><p id="sstat" role="status"></p><div class="bar" id="sbar"><span></span></div><div class="counts"><span id="sgood"></span><span id="sbad" class="no"></span><small id="stotal"></small></div><div id="splay"><div id="scard" lang="de"></div><form id="sform"><label for="sin" id="slab"></label><textarea id="sin" rows="2" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" enterkeyhint="go"></textarea><div id="skeys" class="keys"></div><div id="sres" role="status"></div><div class="row"><button type="button" id="sno">Weiß ich nicht</button><button id="sgo">Prüfen</button></div></form><button id="sok" hidden>Meine Antwort stimmt auch</button><button id="ssay" hidden>Noch einmal anhören</button></div><div id="send"><div id="slist" class="evl"></div><button id="sagain"></button></div></div></section>
-<section id="daily"><div id="steps" role="group" aria-label="Teile"><button id="st1"></button><button id="st2"></button><button id="st3"></button><button id="st4" hidden></button></div><button id="dnext" hidden></button><div id="dslot"></div><div id="xpart" hidden><p id="xstat" role="status"></p><div class="bar" id="xbar"><span></span></div><div class="counts"><span id="xgood"></span><span id="xbad" class="no"></span></div><div id="xplay"><p id="xchap"></p><p id="xq"></p><div id="xopts" class="q"></div><p id="xmsg" role="status"></p><button id="xnext">Weiter</button><button id="xhear">Noch einmal anhören</button></div><div id="xend"><div id="xlist" class="evl"></div><button id="xagain"></button></div></div><div id="dpart" hidden><p id="dstat" role="status"></p><div class="bar" id="dbar"><span></span></div><div class="counts"><span id="dgood"></span><span id="dbad" class="no"></span><small id="dtotal"></small></div><div id="dplay"><button id="dcard"></button><form id="dform"><label for="din" id="dlab"></label><input id="din" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><div id="dring" class="keys"></div><p id="dmsg" role="status"></p><div class="row"><button type="button" id="dno">Weiß ich nicht</button><button id="dgo">Prüfen</button></div></form><button id="dok" hidden>Meine Antwort stimmt auch</button><button id="dsay">Anhören</button></div><div id="dend"><div id="dlist" class="evl"></div><button id="dagain"></button></div></div><div id="popart" hidden><p id="postat" role="status"></p><div class="bar" id="pobar"><span></span></div><div class="counts"><span id="pogood"></span><span id="pobad" class="no"></span></div><div id="poplay"><p id="pode"></p><p id="posv"></p><div id="poopts" class="q"></div><form id="poform" hidden><label for="poin" id="polab"></label><textarea id="poin" rows="2" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" enterkeyhint="go"></textarea><div id="pokeys" class="keys"></div><div class="row"><button type="button" id="pono">Weiß ich nicht</button><button id="pogo">Prüfen</button></div></form><p id="pomine"></p><p id="pomsg" role="status"></p><div id="powhy"></div><button id="ponext">Weiter</button><button id="pook" hidden>Meine Antwort stimmt auch</button><button id="pohear">Noch einmal anhören</button></div><div id="poend"><div id="polist" class="evl"></div><button id="ponew"></button><button id="poagain"></button></div><div id="poprog"></div></div></section>
+<section id="daily"><div id="steps" role="group" aria-label="Teile"><button id="st1"></button><button id="st2"></button><button id="st3"></button><button id="st4" hidden></button><button id="st5"></button></div><button id="dnext" hidden></button><div id="dslot"></div><div id="xpart" hidden><p id="xstat" role="status"></p><div class="bar" id="xbar"><span></span></div><div class="counts"><span id="xgood"></span><span id="xbad" class="no"></span></div><div id="xplay"><p id="xchap"></p><p id="xq"></p><div id="xopts" class="q"></div><p id="xmsg" role="status"></p><button id="xnext">Weiter</button><button id="xhear">Noch einmal anhören</button></div><div id="xend"><div id="xlist" class="evl"></div><button id="xagain"></button></div></div><div id="dpart" hidden><p id="dstat" role="status"></p><div class="bar" id="dbar"><span></span></div><div class="counts"><span id="dgood"></span><span id="dbad" class="no"></span><small id="dtotal"></small></div><div id="dplay"><button id="dcard"></button><form id="dform"><label for="din" id="dlab"></label><input id="din" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><div id="dring" class="keys"></div><p id="dmsg" role="status"></p><div class="row"><button type="button" id="dno">Weiß ich nicht</button><button id="dgo">Prüfen</button></div></form><button id="dok" hidden>Meine Antwort stimmt auch</button><button id="dsay">Anhören</button></div><div id="dend"><div id="dlist" class="evl"></div><button id="dagain"></button></div></div><div id="enpart" class="enbox" hidden></div><div id="popart" hidden><p id="postat" role="status"></p><div class="bar" id="pobar"><span></span></div><div class="counts"><span id="pogood"></span><span id="pobad" class="no"></span></div><div id="poplay"><p id="pode"></p><p id="posv"></p><div id="poopts" class="q"></div><form id="poform" hidden><label for="poin" id="polab"></label><textarea id="poin" rows="2" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" enterkeyhint="go"></textarea><div id="pokeys" class="keys"></div><div class="row"><button type="button" id="pono">Weiß ich nicht</button><button id="pogo">Prüfen</button></div></form><p id="pomine"></p><p id="pomsg" role="status"></p><div id="powhy"></div><button id="ponext">Weiter</button><button id="pook" hidden>Meine Antwort stimmt auch</button><button id="pohear">Noch einmal anhören</button></div><div id="poend"><div id="polist" class="evl"></div><button id="ponew"></button><button id="poagain"></button></div><div id="poprog"></div></div></section>
 <section id="drill" hidden><select id="uk" aria-label="Übungskapitel"></select><div id="ubox" class="q"></div></section>
 <section id="vmiss" hidden><p id="mstat"></p><div id="mbox"><button id="mcard"></button><div class="row"><button id="mno">Noch üben</button><button id="myes">Gewusst</button></div></div></section>
 <section id="voc" hidden><select id="vt" aria-label="Vokabelthema"></select><div id="vcount"><span id="vgood"></span><span id="vbad"></span><button id="vzero">Auf null setzen</button></div><button id="vcard"></button><form id="vform"><label for="vin" id="vlab"></label><div class="field"><input id="vin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button type="button" id="vring1" aria-label="å einfügen">å</button></div><div id="vring" class="keys"></div><p id="vmsg" role="status"></p><div class="row"><button type="button" id="vno">Weiß ich nicht</button><button id="vgo">Prüfen</button></div></form><button id="vok" hidden>Meine Antwort stimmt auch</button><div class="row"><button id="vsay">Anhören</button><button id="vdir">Richtung wechseln</button></div><p id="vstat"></p></section>
@@ -1110,7 +1128,7 @@ function question(){
   });
 }
 question();
-const views={tabG:"gram",tabP:"exam",tabF:"wrong",tabV:"voc",tabM:"vmiss",tabU:"drill",tabT:"daily",tabH:"wood",tabS:"dsent",tabA:"report",tabK:"story",tabW:"tvoc",tabC:"talk",tabX:"points",tabZ:"stats"};
+const views={tabG:"gram",tabP:"exam",tabF:"wrong",tabV:"voc",tabM:"vmiss",tabU:"drill",tabT:"daily",tabH:"wood",tabS:"dsent",tabA:"report",tabK:"story",tabW:"tvoc",tabC:"talk",tabX:"points",tabZ:"stats",tabE:"eng"};
 for(const id in views)$(id).onclick=()=>{
   if(id!=="tabK"&&!$("story").hidden)hquiet();
   if(id!=="tabC"&&!$("talk").hidden)cquiet();
@@ -1501,7 +1519,7 @@ function ddraw(){
     return;
   }
   const box=$("dlist"),de=new Map(day.words);box.textContent="";
-  if(sday&&sday.first&&day.first)el("p",`${gpassed()&&(!POT.size||passed(poday))?"Dein Tag ist geschafft! ":""}Sätze: ${sday.first[0]} von ${sday.first[1]}${gpassed()&&gday.first?`, Grammatik: ${gday.first[0]} von ${gday.first[1]}`:""}, Vokabeln: ${day.first[0]} von ${day.first[1]} beim ersten Versuch richtig.`,box).className="sum";
+  if(sday&&sday.first&&day.first)el("p",`${gpassed()&&(!POT.size||passed(poday))&&passed(engday())?"Dein Tag ist geschafft! ":""}Sätze: ${sday.first[0]} von ${sday.first[1]}${gpassed()&&gday.first?`, Grammatik: ${gday.first[0]} von ${gday.first[1]}`:""}, Vokabeln: ${day.first[0]} von ${day.first[1]} beim ersten Versuch richtig.`,box).className="sum";
   const row=(w,bad)=>{
     const b=el("button","",box);el("strong",w,b).lang=L;el("span",de.get(w),b);
     if(bad)el("span",day.bad[w]?"Deine Antwort: "+day.bad[w]:"Nicht gewusst",b).className="mine";
@@ -1748,7 +1766,7 @@ function podraw(){
     return;
   }
   const box=$("polist");box.textContent="";
-  if(spassed()&&gpassed()&&passed(day))el("p","Dein Tag ist geschafft! Morgen gibt es neue Aufgaben.",box).className="sum";
+  if(spassed()&&gpassed()&&passed(day)&&passed(engday()))el("p","Dein Tag ist geschafft! Morgen gibt es neue Aufgaben.",box).className="sum";
   const row=(k,bad)=>{
     const t=POT.get(k),b=el("button","",box);el("strong",t.full,b).lang=L;el("span",t.de,b);
     if(bad){el("span",poday.bad[k]?"Deine Antwort: "+poday.bad[k]:"Nicht gewusst",b).className="mine";el("span","Richtig, weil: "+t.why,b);const w=poday.bad[k]&&powrong(poday.bad[k],t);if(w)el("span","Falsch, weil: "+w,b)}
@@ -1790,16 +1808,16 @@ $("ponext").onclick=()=>{if(window.speechSynthesis)speechSynthesis.cancel();posh
 $("pohear").onclick=()=>vsay([POT.get(poc).full]);
 $("poagain").onclick=()=>poround(poday.all);
 $("ponew").textContent=`${POCOUNT} neue Aufgaben`;$("ponew").onclick=()=>{ponew();poshow();$("daily").scrollIntoView({block:"start"})};
-$("st4").hidden=!POT.size;$("steps").classList.toggle("four",!!POT.size);
+$("st4").hidden=!POT.size;$("steps").classList.add(POT.size?"five":"four");
 // Ablauf im Reiter „Täglich“: Der nächste Teil wird frei, sobald der vorige einmal geschafft ist; Teil 4 ist immer frei
 let step=1;
 const passed=o=>!!o&&o.date===dkey(0)&&!!o.round&&(!!o.first||!o.left.length),spassed=()=>passed(sday),gpassed=()=>passed(gday);
 const finished=o=>passed(o)&&!o.left.length;
 function tshow(k){
   step=k;$("dslot").append($("spart"));
-  $("dslot").hidden=k!==1;$("xpart").hidden=k!==2;$("dpart").hidden=k!==3;$("popart").hidden=k!==4;
+  $("dslot").hidden=k!==1;$("xpart").hidden=k!==2;$("dpart").hidden=k!==3;$("popart").hidden=k!==4;$("enpart").hidden=k!==5;
   if(window.speechSynthesis)speechSynthesis.cancel();
-  k===1?sshow(true):k===2?xshow():k===3?dshow(true):poshow();tsync();
+  k===1?sshow(true):k===2?xshow():k===3?dshow(true):k===4?poshow():engopen($("enpart"),true,tsync,train);tsync();
 }
 function tsync(){
   if($("daily").hidden)return;
@@ -1808,14 +1826,15 @@ function tsync(){
   $("st2").textContent="2. Grammatik\n"+part(gday,GCOUNT);
   $("st3").textContent="3. Vokabeln\n"+part(day,DCOUNT);
   $("st4").textContent="4. Possessiv\n"+part(poday,POCOUNT);
-  [1,2,3,4].forEach(k=>$("st"+k).setAttribute("aria-pressed",step===k));
+  $("st5").textContent=(POT.size?5:4)+". Englisch\n"+part(engday(),ENCOUNT);
+  [1,2,3,4,5].forEach(k=>$("st"+k).setAttribute("aria-pressed",step===k));
   $("st2").disabled=!spassed();$("st3").disabled=!(spassed()&&(gpassed()||passed(day)));
-  $("dnext").textContent=step===1?`Weiter zu den ${GCOUNT} Grammatikaufgaben`:step===2?`Weiter zu den ${DCOUNT} Vokabeln`:`Weiter zu den ${POCOUNT} Possessivpronomen`;
-  $("dnext").hidden=!(step===1&&finished(sday)&&!sc||step===2&&finished(gday)&&!gc||step===3&&!!POT.size&&finished(day)&&!dc&&!finished(poday));
+  $("dnext").textContent=step===1?`Weiter zu den ${GCOUNT} Grammatikaufgaben`:step===2?`Weiter zu den ${DCOUNT} Vokabeln`:step===3&&POT.size?`Weiter zu den ${POCOUNT} Possessivpronomen`:`Weiter zu den ${ENCOUNT} englischen Vokabeln`;
+  $("dnext").hidden=!(step===1&&finished(sday)&&!sc||step===2&&finished(gday)&&!gc||step===3&&finished(day)&&!dc&&!finished(POT.size?poday:engday())||step===4&&finished(poday)&&!poc&&!finished(engday()));
 }
-[1,2,3,4].forEach(k=>$("st"+k).onclick=()=>tshow(k));
-$("dnext").onclick=()=>{tshow(step+1);$("daily").scrollIntoView({block:"start"})};
-const topen=()=>{shorten(sday,SCOUNT);shorten(day,DCOUNT);tshow(!finished(sday)?1:!finished(gday)?2:!finished(day)||!POT.size?3:4)};
+[1,2,3,4,5].forEach(k=>$("st"+k).onclick=()=>tshow(k));
+$("dnext").onclick=()=>{tshow(step===3&&!POT.size?5:step+1);$("daily").scrollIntoView({block:"start"})};
+const topen=()=>{shorten(sday,SCOUNT);shorten(day,DCOUNT);tshow(!finished(sday)?1:!finished(gday)?2:!finished(day)?3:POT.size&&!finished(poday)?4:finished(engday())?1:5)};
 $("tabT").addEventListener("click",topen);
 function wood(){
   const box=$("wlist"),q=$("wq").value.trim().toLowerCase();let n=0;box.textContent="";
@@ -2041,7 +2060,7 @@ if(touch)$("sin").addEventListener("focus",()=>setTimeout(()=>$("scard").scrollI
   lkeep();
 });
 function rdraw(){
-  const sel=$("rday"),box=$("rbox"),old=sel.value,today=dkey(0),days=[...new Set([today,...Object.keys(dlog)])].sort().reverse();
+  const sel=$("rday"),box=$("rbox"),old=sel.value,today=dkey(0),days=[...new Set([today,...Object.keys(dlog),...Object.keys(enlog)])].sort().reverse();
   sel.textContent="";
   days.forEach(d=>{
     const t=new Date(d+"T12:00:00").toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"});
@@ -2049,7 +2068,8 @@ function rdraw(){
   });
   sel.value=days.includes(old)?old:today;box.textContent="";
   const d={s:{},v:{},g:{},h:{},c:{},sn:[],vn:[],gn:[],hn:[],cn:[],...dlog[sel.value]};
-  if(!d.sn.length&&!d.vn.length&&!d.gn.length&&!d.hn.length&&!d.cn.length){el("p","Heute hast du noch nichts geübt. Sobald du übst, stehen alle deine Fehler hier.",box).className="none";return}
+  const en=enlog[sel.value]||{v:{},vn:[]};
+  if(!d.sn.length&&!d.vn.length&&!d.gn.length&&!d.hn.length&&!d.cn.length&&!en.vn.length){el("p","Heute hast du noch nichts geübt. Sobald du übst, stehen alle deine Fehler hier.",box).className="none";return}
   for(const [kind,name] of [["s","Sätze"],["v","Vokabeln"],["g","Grammatik"],["h","Kleine Geschichte"],["c","Gespräch"]]){
     const bad=Object.keys(d[kind]),n=d[kind+"n"].length;
     el("h2",name,box);
@@ -2066,7 +2086,13 @@ function rdraw(){
       b.onclick=()=>vsay([say]);
     });
   }
-  el("p",`Tippe auf einen Eintrag, um die richtige Lösung auf ${NAME} zu hören.`,box);
+  if(en.vn.length){
+    const bad=Object.keys(en.v);el("h2","Englische Vokabeln",box);const c=el("div","",box);c.className="counts";
+    el("span","Richtig: "+(en.vn.length-bad.length),c);el("span","Falsch: "+bad.length,c).className="no";
+    if(!bad.length)el("p","Keine Fehler, stark!",box).className="none";
+    bad.forEach(k=>{const [w,de]=k.split("="),b=el("button","",box);el("strong",de,b);el("span",(en.v[k].length>1?"Deine Antworten: ":"Deine Antwort: ")+en.v[k].map(x=>x||"nicht gewusst").join(" / "),b).className="mine";el("span","Richtig: "+w,b).className="fine";b.onclick=()=>ensay(w)});
+  }
+  el("p","Tippe auf einen Eintrag, um die richtige Lösung zu hören.",box);
 }
 $("rday").onchange=rdraw;
 $("tabA").addEventListener("click",()=>{$("rday").value=dkey(0);rdraw()});
@@ -2364,10 +2390,11 @@ copen(Math.max(0,TALKS.findIndex((_,i)=>!(i in cbest))));
 // Tage vor der Einführung der Punkte einmalig aus der täglichen Auswertung übernehmen
 ptold(L,dlog);
 $("tabX").addEventListener("click",()=>ptdraw($("points")));
+$("tabE").addEventListener("click",()=>engopen($("eng"),false,tsync,train));
 $("tabZ").addEventListener("click",()=>statdraw($("stats")));
 // Start mit „Täglich“, beim Öffnen ohne Vorlesen
 quiet=true;topen();quiet=false;
-return {root,quiet:()=>{hquiet();cquiet()},today:()=>dkey(0),tab:()=>Object.keys(views).find(t=>!$(views[t]).hidden)};
+return {root,fresh:()=>{if(!$("eng").hidden)engopen($("eng"),false,tsync,train);else if(!$("daily").hidden){tsync();if(step===5)engopen($("enpart"),true,tsync,train)}},quiet:()=>{hquiet();cquiet()},today:()=>dkey(0),tab:()=>Object.keys(views).find(t=>!$(views[t]).hidden)};
 }
 // Punkte je Tag und Sprache: {Tag: {sv: n, fr: n}}
 let pts={};
@@ -2406,7 +2433,7 @@ function ptdraw(box){
     const t=new Date(d+"T12:00").toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long",...(d.slice(0,4)===ptday().slice(0,4)?{}:{year:"numeric"})});
     add("span",(d===ptday()?"Heute, ":d===ptday(-1)?"Gestern, ":"")+t,top);add("span",ptword(ptsum(d)),top);
     const bar=add("div","",li);bar.className="bar";add("span","",bar).style.width=ptsum(d)/max*100+"%";
-    add("small",Object.keys(LANGS).filter(l=>pts[d][l]).map(l=>`${LANGS[l].name}: ${pts[d][l]}`).join(", "),li);
+    add("small",Object.keys(NAMES).filter(l=>pts[d][l]).map(l=>`${NAMES[l]}: ${pts[d][l]}`).join(", "),li);
   });
   add("p","Für jede richtige Antwort bekommst du 1 Punkt, für jedes ganze Gespräch 10 Punkte.",box);
 }
@@ -2754,13 +2781,13 @@ setInterval(ptick,5e3);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)return;plast=pact=Date.now()});
 const pspan=n=>{const m=Math.round(n/60),h=Math.floor(m/60);return m<1?"unter 1 Min.":h?`${h} Std.${m%60?` ${m%60} Min.`:""}`:`${m} Min.`};
 // Statistik: Fehler je Bereich und Übungszeit je Tag, aus den Auswertungen beider Sprachen
-const AREAS=["Sätze","Grammatik","Vokabeln","Possessivpronomen","Prüfung","Übungen","Kleine Geschichte","Vokabeln Geschichte","Gespräch"],AREA={s:"Sätze",v:"Vokabeln",g:"Grammatik",h:"Kleine Geschichte",c:"Gespräch"};
+const AREAS=["Sätze","Grammatik","Vokabeln","Possessivpronomen","Prüfung","Übungen","Kleine Geschichte","Vokabeln Geschichte","Gespräch","Englische Vokabeln"],AREA={s:"Sätze",v:"Vokabeln",g:"Grammatik",h:"Kleine Geschichte",c:"Gespräch"};
 function statday(d){
   const out={};
-  for(const l in LANGS){
+  for(const l in NAMES){
     let log={};try{log=(JSON.parse(localStorage.getItem(l+"-log"))||{})[d]||{}}catch(e){}
     for(const k in AREA)for(const x of log[k+"n"]||[]){
-      const a=(log.a||{})[k+x]||AREA[k],o=out[l]=out[l]||{};o[a]=o[a]||[0,0];o[a][0]++;if(log[k]&&x in log[k])o[a][1]++;
+      const a=l==="en"?"Englische Vokabeln":(log.a||{})[k+x]||AREA[k],o=out[l]=out[l]||{};o[a]=o[a]||[0,0];o[a][0]++;if(log[k]&&x in log[k])o[a][1]++;
     }
   }
   return out;
@@ -2770,7 +2797,7 @@ function statdraw(box,day){
   ptick();
   const add=(tag,text,to)=>{const n=document.createElement(tag);n.textContent=text;to.append(n);return n},today=ptday();
   const keys=new Set([today,...Object.keys(ptime)]);
-  for(const l in LANGS)try{Object.keys(JSON.parse(localStorage.getItem(l+"-log"))||{}).forEach(d=>keys.add(d))}catch(e){}
+  for(const l in NAMES)try{Object.keys(JSON.parse(localStorage.getItem(l+"-log"))||{}).forEach(d=>keys.add(d))}catch(e){}
   const days=[...keys].sort().reverse().slice(0,60),all=new Map(days.map(d=>[d,statday(d)])),old=box.querySelector("select"),max=Math.max(60,...days.map(d=>ptime[d]||0));
   if(!all.has(day))day=today;
   const name=d=>(d===today?"Heute, ":d===ptday(-1)?"Gestern, ":"")+new Date(d+"T12:00").toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"});
@@ -2781,8 +2808,8 @@ function statdraw(box,day){
   for(const [t,n] of [["geübt",day in ptime?pspan(ptime[day]):"–"],["Fehler",staterr(o)]]){const c=add("div",t,sum);c.prepend(add("b",n,c))}
   if(!(day in ptime))add("p","Für diesen Tag wurde die Zeit noch nicht gemessen.",box);
   if(!Object.keys(o).length)add("p","An diesem Tag hast du noch keine Aufgaben gelöst.",box);
-  for(const l in LANGS)if(o[l]){
-    add("h2",`Fehler in ${LANGS[l].name}`,box);const ul=add("ul","",box);
+  for(const l in NAMES)if(o[l]){
+    add("h2",`Fehler in ${NAMES[l]}`,box);const ul=add("ul","",box);
     AREAS.filter(a=>o[l][a]).forEach(a=>{
       const [n,bad]=o[l][a],li=add("li","",ul),top=add("div","",li);top.className="top";add("span",a,top);add("span",errword(bad),top);
       const bar=add("div","",li);bar.className="bar";add("span","",bar).style.width=bad/n*100+"%";add("small",`${n} ${n===1?"Aufgabe":"Aufgaben"} geübt, ${n-bad} richtig`,li);
@@ -2795,6 +2822,113 @@ function statdraw(box,day){
     b.setAttribute("aria-pressed",d===day);b.onclick=()=>{statdraw(box,d);box.scrollIntoView({block:"start"})};
   });
   add("p","Die Zeit läuft, solange du übst. Nach 2 Minuten ohne Eingabe pausiert sie.",box);
+}
+// Englische Vokabeln, für beide Sprach-Apps gemeinsam: Niveau, dann Englisch=Deutsch; weitere Schreibweisen mit /
+const ENWORDS=`A1:house=das Haus;flat/apartment=die Wohnung;room=das Zimmer;kitchen=die Küche;bathroom=das Badezimmer;bedroom=das Schlafzimmer;garden/yard=der Garten;door=die Tür;window=das Fenster;table=der Tisch;chair=der Stuhl;bed=das Bett;key=der Schlüssel;book=das Buch;bag=die Tasche;car=das Auto;bicycle/bike=das Fahrrad;train=der Zug;street/road=die Straße;city/town=die Stadt;village=das Dorf;school=die Schule;shop/store=der Laden;man=der Mann;woman=die Frau;child/kid=das Kind;boy=der Junge;girl=das Mädchen;friend=der Freund, die Freundin;mother=die Mutter;father=der Vater;brother=der Bruder;sister=die Schwester;son=der Sohn;daughter=die Tochter;family=die Familie;dog=der Hund;cat=die Katze;horse=das Pferd;bird=der Vogel;fish=der Fisch;bread=das Brot;cheese=der Käse;milk=die Milch;egg=das Ei;apple=der Apfel;meat=das Fleisch;water=das Wasser;coffee=der Kaffee;tea=der Tee;sugar=der Zucker;breakfast=das Frühstück;lunch=das Mittagessen;dinner/supper=das Abendessen;knife=das Messer;spoon=der Löffel;day=der Tag;night=die Nacht;morning=der Morgen;evening=der Abend;week=die Woche;month=der Monat;year=das Jahr;today=heute;tomorrow=morgen;yesterday=gestern;now=jetzt;time=die Zeit;clock/watch=die Uhr;sun=die Sonne;rain=der Regen;snow=der Schnee;tree=der Baum;flower=die Blume;hand=die Hand;head=der Kopf;eye=das Auge;ear=das Ohr;mouth=der Mund;foot=der Fuß;hair=das Haar;shoe=der Schuh;shirt=das Hemd;trousers/pants=die Hose;to go/to walk=gehen;to come=kommen;to see=sehen;to hear=hören;to eat=essen;to drink=trinken;to sleep=schlafen;to read=lesen;to write=schreiben;to speak/to talk=sprechen;to buy=kaufen;to work=arbeiten;to live=wohnen, leben;to play=spielen;to open=öffnen;to close/to shut=schließen;to give=geben;to take=nehmen;to know=wissen, kennen;to like=mögen;to love=lieben;big/large=groß (Gegenstand);small/little=klein;old=alt;young=jung;new=neu;good=gut;bad=schlecht;hot=heiß;cold=kalt;red=rot;green=grün;blue=blau;yellow=gelb;black=schwarz;white=weiß
+A2:bridge=die Brücke;station=der Bahnhof;airport=der Flughafen;ticket=die Fahrkarte;journey/trip=die Reise;suitcase=der Koffer;map=die Landkarte;hospital=das Krankenhaus;library=die Bibliothek;bakery=die Bäckerei;chemist/pharmacy=die Apotheke;corner=die Ecke;floor=der Fußboden;roof=das Dach;wall=die Wand;stairs=die Treppe;furniture=die Möbel;mirror=der Spiegel;curtain=der Vorhang;pillow=das Kissen;blanket=die Decke (zum Zudecken);towel=das Handtuch;weather=das Wetter;cloud=die Wolke;storm=der Sturm;sky=der Himmel (am Tag);sea=das Meer;lake=der See;river=der Fluss;mountain=der Berg;forest=der Wald;field=das Feld;island=die Insel;beach=der Strand;spring=der Frühling;summer=der Sommer;autumn/fall=der Herbst;doctor=der Arzt;nurse=die Krankenschwester;teacher=der Lehrer;farmer=der Bauer;carpenter=der Zimmermann, der Schreiner;neighbour=der Nachbar;guest=der Gast;uncle=der Onkel;aunt=die Tante;grandfather=der Großvater;grandmother=die Großmutter;husband=der Ehemann;wife=die Ehefrau;potato=die Kartoffel;onion=die Zwiebel;vegetables=das Gemüse;fruit=das Obst;strawberry=die Erdbeere;cherry=die Kirsche;pear=die Birne;chicken=das Hähnchen;soup=die Suppe;cake=der Kuchen;bottle=die Flasche;pan=die Pfanne;wood=das Holz;stone=der Stein;nail=der Nagel;saw=die Säge;ladder=die Leiter;rope=das Seil;tool=das Werkzeug;letter=der Brief;newspaper=die Zeitung;picture=das Bild;gift/present=das Geschenk;birthday=der Geburtstag;holiday/vacation=der Urlaub;money=das Geld;price=der Preis;question=die Frage;answer=die Antwort;word=das Wort;language=die Sprache;number=die Zahl;leg=das Bein;knee=das Knie;back=der Rücken;tooth=der Zahn;nose=die Nase;stomach=der Magen;heart=das Herz;coat=der Mantel;dress=das Kleid;glove=der Handschuh;to cook=kochen;to clean=putzen;to wash=waschen;to help=helfen;to learn=lernen;to ask=fragen;to wait=warten;to begin/to start=anfangen;to finish/to end=beenden;to find=finden;to lose=verlieren;to bring=bringen;to send=schicken;to pay=bezahlen;to sell=verkaufen;to sit=sitzen;to stand=stehen;to run=laufen, rennen;to swim=schwimmen;to drive=Auto fahren;to fly=fliegen;to travel=reisen;to visit=besuchen;to meet=treffen;to laugh=lachen;to cry=weinen;to forget=vergessen;to remember=sich erinnern;to understand=verstehen;to think=denken;to believe=glauben;happy=glücklich;sad=traurig;tired=müde;hungry=hungrig;thirsty=durstig;ill/sick=krank;healthy=gesund;strong=stark;weak=schwach;fast/quick=schnell;slow=langsam;cheap=billig;expensive=teuer;easy=leicht, einfach;difficult/hard=schwierig;heavy=schwer (Gewicht);clean=sauber;dirty=schmutzig;full=voll;empty=leer;beautiful=schön;ugly=hässlich;long=lang;short=kurz;early=früh;late=spät;always=immer;never=nie;often=oft;sometimes=manchmal;perhaps/maybe=vielleicht;together=zusammen
+B1:advantage=der Vorteil;disadvantage=der Nachteil;experience=die Erfahrung;knowledge=das Wissen;opinion=die Meinung;reason=der Grund;result=das Ergebnis;solution=die Lösung;choice=die Wahl (Auswahl);chance/opportunity=die Gelegenheit;decision=die Entscheidung;mistake/error=der Fehler;success=der Erfolg;attempt=der Versuch;purpose=der Zweck;goal/aim=das Ziel;effort=die Anstrengung;habit=die Gewohnheit;behaviour=das Verhalten;relationship=die Beziehung;agreement=die Vereinbarung;argument=der Streit;advice=der Rat;information=die Auskunft;message=die Nachricht;conversation=das Gespräch;meaning=die Bedeutung;example=das Beispiel;difference=der Unterschied;improvement=die Verbesserung;environment=die Umwelt;pollution=die Verschmutzung;earthquake=das Erdbeben;coast=die Küste;soil=der Erdboden;plant=die Pflanze;leaf=das Blatt (am Baum);root=die Wurzel;butterfly=der Schmetterling;squirrel=das Eichhörnchen;job application=die Bewerbung;salary/wage=das Gehalt;employer=der Arbeitgeber;employee=der Arbeitnehmer;colleague/coworker=der Kollege;meeting=die Besprechung;contract=der Vertrag;company=die Firma;customer=der Kunde;bill=die Rechnung;account=das Konto;tax=die Steuer;insurance=die Versicherung;rent=die Miete;workshop=die Werkstatt;factory=die Fabrik;craftsman=der Handwerker;apprentice=der Lehrling;skill=die Fähigkeit;accident=der Unfall;injury=die Verletzung;wound=die Wunde;illness/disease=die Krankheit;fever=das Fieber;cough=der Husten;medicine=das Medikament;prescription=das Rezept (vom Arzt);treatment=die Behandlung;surgery=die Operation;appointment=der Termin;blood=das Blut;bone=der Knochen;skin=die Haut;throat=der Hals (innen);traffic jam=der Stau;pavement/sidewalk=der Gehweg;fuel=der Kraftstoff;engine=der Motor;brake=die Bremse;driving licence/driver's license=der Führerschein;flight=der Flug;delay=die Verspätung;passenger=der Fahrgast;luggage/baggage=das Gepäck;border=die Grenze;abroad=im Ausland;accommodation=die Unterkunft;government=die Regierung;election=die Wahl (Politik);law=das Gesetz;court=das Gericht (Justiz);judge=der Richter;prison/jail=das Gefängnis;society=die Gesellschaft;peace=der Frieden;war=der Krieg;freedom=die Freiheit;education=die Bildung;degree=der Studienabschluss;exam=die Prüfung;science=die Wissenschaft;research=die Forschung;invention=die Erfindung;device=das Gerät;to agree=zustimmen;to refuse=sich weigern;to accept=annehmen;to allow=erlauben;to forbid=verbieten;to avoid=vermeiden;to prevent=verhindern;to protect=schützen;to improve=verbessern;to increase=erhöhen;to reduce=verringern;to compare=vergleichen;to decide=entscheiden;to describe=beschreiben;to explain=erklären;to suggest=vorschlagen;to recommend=empfehlen;to promise=versprechen;to apologise=sich entschuldigen;to complain=sich beschweren;to borrow=sich ausleihen;to lend=verleihen;to save=sparen;to spend=ausgeben (Geld);to earn=verdienen;to repair/to fix/to mend=reparieren;to build=bauen;to measure=messen;to cut=schneiden;to hide=verstecken;to steal=stehlen;to share=teilen;to receive/to get=erhalten;to invite=einladen;to expect=erwarten;to hope=hoffen;to doubt=zweifeln;to regret=bereuen;to notice=bemerken;angry=wütend;proud=stolz;jealous=eifersüchtig;lonely=einsam;brave=tapfer;lazy=faul;polite=höflich;rude=unhöflich;honest=ehrlich;reliable=zuverlässig;patient=geduldig;curious=neugierig;shy=schüchtern;stubborn=stur;careful=vorsichtig;dangerous=gefährlich;safe=sicher (ungefährlich);useful=nützlich;useless=nutzlos;necessary=notwendig;possible=möglich;impossible=unmöglich;available=verfügbar;common=häufig, verbreitet;rare=selten;sharp=scharf (Messer);narrow=eng, schmal;deep=tief;shallow=seicht;noisy=laut;quiet=leise, ruhig;although=obwohl;however=jedoch;therefore=deshalb;instead=stattdessen;meanwhile=inzwischen;almost/nearly=fast, beinahe
+B2:achievement=die Errungenschaft;assumption=die Annahme (Vermutung);attitude=die Einstellung (Haltung);awareness=das Bewusstsein;concern=die Besorgnis;conclusion=die Schlussfolgerung;condition=die Bedingung;confidence=das Selbstvertrauen;consequence=die Folge;demand=die Nachfrage;supply=das Angebot (Wirtschaft);development=die Entwicklung;evidence=der Beweis, die Belege;expectation=die Erwartung;explanation=die Erklärung;failure=das Scheitern;influence=der Einfluss;insight=die Erkenntnis;intention=die Absicht;issue=das Problem, die Streitfrage;judgement=das Urteil;measure=die Maßnahme;obstacle=das Hindernis;perspective=die Sichtweise;pressure=der Druck;progress=der Fortschritt;proposal=der Vorschlag;requirement=die Anforderung;responsibility=die Verantwortung;shortage=der Mangel;threat=die Bedrohung;variety=die Vielfalt;warning=die Warnung;competition=der Wettbewerb;consumer=der Verbraucher;currency=die Währung;debt=die Schulden;economy=die Wirtschaft;expense=die Ausgabe;goods=die Waren;growth=das Wachstum;income=das Einkommen;manufacturer=der Hersteller;profit=der Gewinn;revenue=der Umsatz, die Einnahmen;trade=der Handel;unemployment=die Arbeitslosigkeit;workforce=die Belegschaft;deadline=die Frist;negotiation=die Verhandlung;promotion=die Beförderung;retirement=der Ruhestand;citizen=der Bürger;community=die Gemeinschaft;crime=das Verbrechen;equality=die Gleichheit;minority=die Minderheit;majority=die Mehrheit;poverty=die Armut;wealth=der Reichtum;refugee=der Flüchtling;policy=die Politik (Maßnahmen);volunteer=der Freiwillige;prejudice=das Vorurteil;privacy=die Privatsphäre;violence=die Gewalt;justice=die Gerechtigkeit;lawyer=der Rechtsanwalt;victim=das Opfer;fine=die Geldstrafe;recovery=die Genesung;nutrition=die Ernährung;brain=das Gehirn;emergency=der Notfall;drought=die Dürre;wildlife=die Tierwelt;waste=der Abfall;renewable energy=die erneuerbare Energie;oak=die Eiche;birch=die Birke;pine=die Kiefer;beech=die Buche;plywood=das Sperrholz;screw=die Schraube;screwdriver=der Schraubenzieher;drill=die Bohrmaschine;chisel=das Stemmeisen;glue=der Klebstoff;sandpaper=das Schleifpapier;varnish=der Lack (für Holz);beam=der Balken;board=das Brett;joint=die Holzverbindung, das Gelenk;scaffolding=das Gerüst;blueprint=der Bauplan;to achieve=erreichen (Ziel);to adapt=sich anpassen;to admit=zugeben;to affect=beeinflussen, betreffen;to afford=sich leisten;to announce=ankündigen;to assume=annehmen (vermuten);to blame=beschuldigen;to cause=verursachen;to claim=behaupten;to confirm=bestätigen;to convince=überzeugen;to deny=leugnen;to deserve=verdienen (Lob);to destroy=zerstören;to determine=bestimmen, feststellen;to disappear=verschwinden;to discover=entdecken;to encourage=ermutigen;to ensure=sicherstellen;to estimate=schätzen (Menge);to examine=untersuchen;to explore=erforschen;to force=zwingen;to imply=andeuten;to include=beinhalten;to insist=bestehen auf;to interrupt=unterbrechen;to maintain=instand halten;to manage=bewältigen, leiten;to neglect=vernachlässigen;to observe=beobachten;to obtain=erlangen;to occur=sich ereignen;to participate=teilnehmen;to persuade=überreden;to postpone=verschieben (Termin);to predict=vorhersagen;to pretend=so tun als ob;to prove=beweisen;to provide=zur Verfügung stellen;to recognise=erkennen;to reject=ablehnen;to rely on=sich verlassen auf;to replace=ersetzen;to require=erfordern;to resist=widerstehen;to reveal=enthüllen;to solve=lösen (Problem);to support=unterstützen;to survive=überleben;to threaten=drohen;to warn=warnen;ambitious=ehrgeizig;anxious=ängstlich, besorgt;appropriate=angemessen;aware=bewusst;convenient=praktisch, bequem;cruel=grausam;disappointed=enttäuscht;efficient=effizient;embarrassed=verlegen;enthusiastic=begeistert;essential=wesentlich;familiar=vertraut;generous=großzügig;grateful=dankbar;guilty=schuldig;independent=unabhängig;modest=bescheiden;obvious=offensichtlich;precise=genau;previous=vorherig;reasonable=vernünftig;responsible=verantwortlich;selfish=egoistisch;sensitive=empfindlich;severe=schwerwiegend;significant=bedeutend;similar=ähnlich;suitable=geeignet;temporary=vorübergehend;permanent=dauerhaft;urgent=dringend;valuable=wertvoll;furthermore=außerdem;nevertheless=trotzdem;eventually=schließlich;apparently=anscheinend;approximately=ungefähr
+C1:ambiguity=die Mehrdeutigkeit;asset=der Vermögenswert;backlash=die Gegenreaktion;bias=die Voreingenommenheit;breach=der Verstoß;breakthrough=der Durchbruch;burden=die Last;commitment=das Engagement;compliance=die Einhaltung (von Regeln);credibility=die Glaubwürdigkeit;curiosity=die Neugier;dignity=die Würde;disruption=die Störung;distinction=die Unterscheidung;endeavour=das Bestreben;enforcement=die Durchsetzung;excerpt=der Auszug (Text);feasibility=die Machbarkeit;flaw=der Mangel, der Makel;grievance=die Beschwerde, der Missstand;impact=die Auswirkung;implication=die Folgerung;incentive=der Anreiz;inequality=die Ungleichheit;legacy=das Vermächtnis;legislation=die Gesetzgebung;liability=die Haftung;merit=das Verdienst;misconception=der Irrglaube;notion=die Vorstellung;outcome=der Ausgang (Ergebnis);persistence=die Beharrlichkeit;prospect=die Aussicht (Zukunft);reluctance=der Widerwille;resilience=die Widerstandsfähigkeit;scrutiny=die genaue Prüfung;setback=der Rückschlag;surveillance=die Überwachung;testimony=die Zeugenaussage;turmoil=der Aufruhr;uncertainty=die Unsicherheit;upheaval=der Umbruch;vulnerability=die Verletzlichkeit;welfare=das Wohlergehen;bankruptcy=der Bankrott;mortgage=die Hypothek;subsidy=die Subvention;surplus=der Überschuss;entrepreneur=der Unternehmer;ambassador=der Botschafter;constitution=die Verfassung;treaty=der Staatsvertrag;lawsuit=die Klage;bribery=die Bestechung;fraud=der Betrug;smuggling=der Schmuggel;insomnia=die Schlaflosigkeit;remedy=das Heilmittel;side effect=die Nebenwirkung;stroke=der Schlaganfall;fatigue=die Erschöpfung;grief=die Trauer;resentment=der Groll;remorse=die Reue;empathy=das Einfühlungsvermögen;self-esteem=das Selbstwertgefühl;biodiversity=die Artenvielfalt;deforestation=die Abholzung;extinction=das Aussterben;fertiliser=der Dünger;glacier=der Gletscher;sewage=das Abwasser;sustainability=die Nachhaltigkeit;veneer=das Furnier;dowel=der Dübel (aus Holz);mortise=das Zapfenloch;hinge=das Scharnier;lathe=die Drechselbank;plane=der Hobel;to accelerate=beschleunigen;to accommodate=unterbringen;to accumulate=anhäufen;to acknowledge=anerkennen;to acquire=erwerben;to advocate=befürworten;to alter=verändern;to anticipate=vorhersehen;to assert=beteuern;to assess=bewerten;to collapse=zusammenbrechen;to compensate=entschädigen;to comply=sich halten an (Regeln);to conceal=verbergen;to condemn=verurteilen;to contradict=widersprechen;to contribute=beitragen;to convey=vermitteln;to deceive=täuschen;to deteriorate=sich verschlechtern;to devote=widmen;to diminish=schwinden;to discard=wegwerfen;to disclose=offenlegen;to dismiss=entlassen;to distort=verzerren;to eliminate=beseitigen;to emerge=auftauchen;to emphasise=betonen;to enhance=steigern, aufwerten;to evaluate=auswerten;to evolve=sich entwickeln;to exaggerate=übertreiben;to exceed=überschreiten;to exploit=ausbeuten;to facilitate=erleichtern;to foster=fördern;to fluctuate=schwanken;to grasp=begreifen;to hinder=behindern;to impose=auferlegen;to inherit=erben;to intervene=eingreifen;to justify=rechtfertigen;to linger=verweilen;to mislead=irreführen;to negotiate=verhandeln;to overcome=überwinden;to overlook=übersehen;to perceive=wahrnehmen;to persist=anhalten, fortbestehen;to pursue=verfolgen (Ziel);to reconcile=versöhnen;to refrain=unterlassen;to resign=kündigen, zurücktreten;to restrain=zurückhalten;to retain=behalten;to sustain=aufrechterhalten;to thrive=gedeihen;to tackle=in Angriff nehmen;to trigger=auslösen;to undermine=untergraben;to withdraw=zurückziehen;to withstand=standhalten;to yield=nachgeben;abundant=reichlich;adequate=ausreichend;adverse=nachteilig;ambiguous=zweideutig;arbitrary=willkürlich;coherent=schlüssig;compelling=fesselnd, überzeugend;comprehensive=umfassend;conscientious=gewissenhaft;contemporary=zeitgenössisch;crucial=entscheidend;cumbersome=umständlich;deliberate=absichtlich;diligent=fleißig;distinct=deutlich, verschieden;eloquent=redegewandt;evident=ersichtlich;explicit=ausdrücklich;feasible=machbar;fierce=heftig;fragile=zerbrechlich;futile=vergeblich;genuine=echt;gradual=allmählich;hostile=feindselig;inevitable=unvermeidlich;intricate=verwickelt, kunstvoll;legitimate=rechtmäßig;mandatory=verpflichtend;meticulous=akribisch;mutual=gegenseitig;notorious=berüchtigt;profound=tiefgreifend;reluctant=widerwillig;rigid=starr;sophisticated=raffiniert, anspruchsvoll;subtle=feinsinnig, subtil;superficial=oberflächlich;tedious=mühsam, langweilig;thorough=gründlich;unprecedented=beispiellos;versatile=vielseitig;viable=tragfähig, realisierbar;vivid=lebhaft (Farbe, Erinnerung);albeit=wenn auch;whereas=wohingegen
+C2:acumen=der Scharfsinn;adversity=die Not, die Widrigkeit;affinity=die Verbundenheit;aftermath=die Nachwirkungen;animosity=die Feindseligkeit;audacity=die Dreistigkeit;austerity=die Sparpolitik;benevolence=das Wohlwollen;brevity=die Kürze;candour=die Offenheit;clout=der Einfluss, die Schlagkraft;complacency=die Selbstzufriedenheit;complicity=die Mittäterschaft;connotation=der Beiklang;conundrum=das Rätsel, die Zwickmühle;crux=der Knackpunkt;culprit=der Schuldige;deadlock=die Pattsituation;defiance=der Trotz;demise=der Untergang;discrepancy=die Unstimmigkeit;disdain=die Verachtung;disparity=das Gefälle, die Diskrepanz;dissent=die abweichende Meinung;drawback=der Haken, die Kehrseite;enigma=das Mysterium;equanimity=der Gleichmut;fallacy=der Trugschluss;frenzy=die Raserei;frugality=die Genügsamkeit;gist=das Wesentliche, der Kern;hindsight=der Rückblick (nachträglich);impasse=die Sackgasse (Verhandlung);impetus=der Anstoß;impunity=die Straffreiheit;ingenuity=der Einfallsreichtum;innuendo=die Anspielung;leeway=der Spielraum;longevity=die Langlebigkeit;loophole=das Schlupfloch;malice=die Bosheit;mediocrity=die Mittelmäßigkeit;onslaught=der Ansturm;ordeal=die Tortur;plight=die Notlage;precedent=der Präzedenzfall;proliferation=die starke Verbreitung;propensity=die Neigung;proximity=die Nähe;rapport=das gute Verhältnis;ramification=die weitreichende Folge;repercussion=die Rückwirkung;resurgence=das Wiederaufleben;scapegoat=der Sündenbock;serendipity=der glückliche Zufall;solace=der Trost;tenacity=die Zähigkeit;vicinity=die Umgebung;whim=die Laune;zeal=der Eifer;to abate=nachlassen;to abhor=verabscheuen;to abolish=abschaffen;to alleviate=lindern;to ascertain=ermitteln;to augment=vergrößern;to avert=abwenden;to bewilder=verwirren;to bolster=stärken, stützen;to circumvent=umgehen;to coerce=nötigen;to concede=einräumen;to condone=stillschweigend dulden;to curtail=beschneiden, kürzen;to deplete=erschöpfen (Vorräte);to deter=abschrecken;to discern=ausmachen, unterscheiden;to dispel=zerstreuen (Zweifel);to disseminate=verbreiten;to dwindle=schrumpfen;to elicit=entlocken;to elude=entkommen;to embark on=beginnen mit (Vorhaben);to emulate=nacheifern;to entice=verlocken;to eradicate=ausrotten;to exacerbate=verschlimmern;to fathom=ergründen;to flaunt=zur Schau stellen;to forge=fälschen, schmieden;to hamper=erschweren;to harness=nutzbar machen;to impede=hemmen;to incur=sich zuziehen (Kosten);to jeopardise=gefährden;to lament=beklagen;to mitigate=mildern;to nurture=hegen, aufziehen;to obliterate=auslöschen;to outweigh=überwiegen;to placate=besänftigen;to plummet=abstürzen (Preise);to ponder=nachdenken über;to procrastinate=aufschieben (Unangenehmes);to quell=niederschlagen (Aufstand);to rebuke=zurechtweisen;to relinquish=aufgeben (Anspruch);to scoff=spotten;to shun=meiden;to squander=verschwenden;to stifle=ersticken;to succumb=erliegen;to surpass=übertreffen;to tarnish=trüben, beflecken;to thwart=vereiteln;to waver=wanken;to wield=ausüben (Macht);aloof=distanziert;ample=üppig, reichlich bemessen;arduous=anstrengend;astute=scharfsinnig;blatant=eklatant;candid=freimütig;clandestine=heimlich;concise=prägnant;contentious=umstritten;cunning=listig;daunting=entmutigend;dire=verheerend, schlimm;dormant=schlummernd, inaktiv;elusive=schwer fassbar;ephemeral=flüchtig, vergänglich;exorbitant=überhöht;exquisite=erlesen;fastidious=pingelig;formidable=beeindruckend, furchterregend;frivolous=leichtfertig;gruelling=zermürbend;gullible=leichtgläubig;haphazard=planlos;imminent=unmittelbar bevorstehend;impeccable=tadellos;impartial=unparteiisch;inadvertent=versehentlich;indispensable=unentbehrlich;indelible=unauslöschlich;insidious=heimtückisch;lavish=verschwenderisch;lenient=nachsichtig;ludicrous=lächerlich;mundane=alltäglich;negligible=vernachlässigbar;ominous=unheilvoll;paramount=vorrangig;pervasive=allgegenwärtig;pivotal=zentral, ausschlaggebend;poignant=ergreifend;pristine=makellos, unberührt;prudent=umsichtig;reticent=zurückhaltend;ruthless=rücksichtslos;scathing=vernichtend (Kritik);shrewd=gewieft;stringent=streng (Regeln);sublime=erhaben;tangible=greifbar;tenuous=schwach, dürftig;ubiquitous=überall vorhanden;unequivocal=eindeutig;wary=wachsam, misstrauisch`.split("\n").flatMap(x=>{const l=x.slice(0,2);return x.slice(3).split(";").map(y=>{const [k,de]=y.split("=");return {k,de,l,w:k.split("/")}})});
+const ENMAP=new Map(ENWORDS.map(t=>[t.k,t])),ENLEV=["A1","A2","B1","B2","C1","C2"],ENCOUNT=10,NAMES={sv:"Schwedisch",fr:"Französisch",en:"Englisch"};
+const enmix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let endata={known:[],miss:[],level:"",day:null},enlog={};
+try{endata={...endata,...JSON.parse(localStorage.getItem("en-data"))};enlog=JSON.parse(localStorage.getItem("en-log"))||{}}catch(e){}
+const enkeep=()=>{try{localStorage.setItem("en-data",JSON.stringify(endata));localStorage.setItem("en-log",JSON.stringify(enlog))}catch(e){}};
+const enadd=(n,k)=>{if(!endata[n].includes(k))endata[n].push(k)},endel=(n,k)=>{endata[n]=endata[n].filter(x=>x!==k)};
+function ensay(w){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w.split("/").join(", "));u.lang="en-GB";u.rate=.85;speechSynthesis.speak(u)}
+// Britische und amerikanische Schreibweise gelten beide, „to“ und „the“ dürfen fehlen
+const enbase=x=>x.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z ]+/g," ").trim().replace(/\s+/g," ").replace(/^(to|the|a|an) (?=.)/,""),
+  enspell=x=>enbase(x).replace(/ /g,"").replace(/our/g,"or").replace(/is(e|er|ing|ed|ation)$/,"iz$1").replace(/yse$/,"yze").replace(/tre$/,"ter").replace(/ll/g,"l").replace(/ence$/,"ense").replace(/ae/g,"e").replace(/dgement/,"dgment");
+const enfits=(x,t)=>t.w.some(w=>enspell(w)===enspell(x));
+function ennote(t,ok,answer,fix){
+  const d=ptday(),k=t.k.split("/").join(" / ")+"="+t.de;
+  if(!enlog[d]){enlog[d]={v:{},vn:[]};Object.keys(enlog).sort().slice(0,-60).forEach(x=>delete enlog[x])}
+  const o=enlog[d];if(!o.vn.includes(k))o.vn.push(k);
+  if(!ok)o.v[k]=[...(o.v[k]||[]),answer];
+  else if(fix&&o.v[k]){o.v[k].pop();if(!o.v[k].length)delete o.v[k]}
+  if(ok)ptadd("en",1);
+}
+// Täglich 10: bis zu 3 frühere Fehler, der Rest neue Wörter vom gewählten Niveau, sonst aus allen Niveaus gemischt
+function engday(){
+  const today=ptday(),o=endata.day;if(o&&o.date===today&&o.all.every(k=>ENMAP.has(k)))return o;
+  const old=enmix(endata.miss.filter(k=>ENMAP.has(k))).slice(0,3),list=[...old],known=new Set(endata.known),lev=endata.level?[endata.level]:["C2","C1","B2","B1","A2","C1","B2","B1","A1","C2"];
+  const pool={};for(const l of new Set(lev)){const all=ENWORDS.filter(t=>t.l===l&&!list.includes(t.k)),neu=all.filter(t=>!known.has(t.k));pool[l]=[...enmix(neu),...enmix(all.filter(t=>known.has(t.k)))]}
+  for(let i=0;list.length<ENCOUNT;i++)list.push(pool[lev[i%lev.length]].shift().k);
+  const all=enmix(list);endata.day={date:today,all,left:[...all],round:[...all],bad:{}};enkeep();return endata.day;
+}
+let enfree={right:0,wrong:0,queue:[],n:0,only:false,last:""};
+function engopen(box,daily,sync,train){
+  const touch=matchMedia("(pointer:coarse)").matches,add=(tag,text,to,cls)=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;to.append(n);return n};
+  let cur=null,state="",fresh=false,typed="",first=true;
+  const pick=()=>{
+    if(daily)return engday().left[0]||null;
+    const f=enfree,lev=endata.level,ok=t=>!lev||t.l===lev;f.n++;
+    const miss=endata.miss.filter(k=>ENMAP.has(k)&&ok(ENMAP.get(k)));
+    if(f.only&&!miss.length)f.only=false;
+    const due=f.queue.find(q=>q.at<=f.n&&endata.miss.includes(q.k)&&ok(ENMAP.get(q.k)));
+    if(due){f.queue=f.queue.filter(q=>q!==due);return due.k}
+    if(f.only){const m=miss.filter(k=>k!==f.last);return enmix(m.length?m:miss)[0]}
+    const all=ENWORDS.filter(t=>ok(t)&&t.k!==f.last&&!f.queue.some(q=>q.k===t.k)),known=new Set(endata.known),neu=all.filter(t=>!known.has(t.k));
+    return enmix(neu.length?neu:all)[0].k;
+  };
+  const next=()=>{if(window.speechSynthesis)speechSynthesis.cancel();cur=pick();enfree.last=cur;state="";typed="";fresh=false;draw();const i=box.querySelector("input");if(i&&!(first&&touch))i.focus();first=false};
+  const grade=ok=>{
+    const t=ENMAP.get(cur),fix=state==="no";ennote(t,ok,typed,fix);
+    if(daily){
+      const o=engday();o.left=o.left.filter(k=>k!==cur);
+      if(ok){if(fix&&fresh)delete o.bad[cur];enadd("known",cur);if(!(cur in o.bad))endel("miss",cur)}
+      else{fresh=!(cur in o.bad);enadd("miss",cur);endel("known",cur);if(fresh){o.left.push(cur);o.bad[cur]=typed}}
+      if(!o.left.length&&!o.first)o.first=[o.round.filter(k=>!(k in o.bad)).length,o.round.length];
+    }else if(ok){
+      enadd("known",cur);endel("miss",cur);enfree.right++;if(fix){enfree.wrong--;enfree.queue=enfree.queue.filter(q=>q.k!==cur)}
+    }else{enadd("miss",cur);endel("known",cur);enfree.wrong++;enfree.queue.push({k:cur,at:enfree.n+5})}
+    state=ok?"ok":"no";enkeep();draw();if(daily)sync();if(ok)train();
+    const i=box.querySelector("form button.go");if(i&&!touch)i.focus();
+  };
+  const counts=(a,b)=>{const c=add("div","",box,"counts");add("span","Richtig: "+a,c);add("span","Falsch: "+b,c,"no")};
+  const list=(ks,title,bad)=>{if(!ks.length)return;add("h2",title,ev);ks.forEach(k=>{const t=ENMAP.get(k),b=add("button","",ev);add("strong",t.w.join(" / "),b).lang="en";add("span",t.de,b);if(bad)add("span",engday().bad[k]?"Deine Antwort: "+engday().bad[k]:"Nicht gewusst",b,"mine");b.onclick=()=>ensay(t.k)})};
+  let ev=null;
+  const again=ks=>{const o=engday();o.round=enmix(ks);o.left=[...o.round];o.bad={};enkeep();sync();next();box.scrollIntoView({block:"start"})};
+  function draw(){
+    box.textContent="";const o=daily?engday():null;
+    if(daily){
+      const n=o.round.length,wrong=o.round.filter(k=>k in o.bad);
+      add("p",cur?`${n-o.left.length} von ${n} englischen Vokabeln geschafft`:`Fertig! ${n-wrong.length} von ${n} beim ersten Versuch richtig.`,box,"stat").setAttribute("role","status");
+      const bar=add("div","",box,"bar");add("span","",bar).style.width=(n-o.left.length)/n*100+"%";
+      counts(o.round.filter(k=>!(k in o.bad)&&!o.left.includes(k)).length,wrong.length);
+      if(!cur){
+        ev=add("div","",box,"evl");
+        list(wrong,wrong.length===1?"Dieses Wort war falsch":`Diese ${wrong.length} Wörter waren falsch`,true);
+        if(wrong.length)add("button","Diese noch einmal üben",ev,"redo").onclick=()=>again(wrong);else add("p","Keine Fehler, stark!",ev);
+        list(o.round.filter(k=>!(k in o.bad)),"Richtig");
+        add("button",`Alle ${o.all.length} Wörter wiederholen`,box,"wide").onclick=()=>again(o.all);return;
+      }
+    }else{
+      const known=new Set(endata.known),sel=add("select","",box);sel.setAttribute("aria-label","Niveau");
+      for(const l of ["",...ENLEV]){const w=ENWORDS.filter(t=>!l||t.l===l),x=add("option",`${l?"Niveau "+l:"Alle Niveaus"}: ${w.filter(t=>known.has(t.k)).length} von ${w.length} gelernt`,sel);x.value=l}
+      sel.value=endata.level;sel.onchange=()=>{endata.level=sel.value;enfree.only=false;enkeep();next()};
+      counts(enfree.right,enfree.wrong);
+      const miss=endata.miss.filter(k=>ENMAP.has(k)&&(!endata.level||ENMAP.get(k).l===endata.level)).length;
+      if(miss||enfree.only){const b=add("button",enfree.only?"Wieder alle Wörter üben":`Nur meine Fehler üben (${miss})`,box,"wide");b.style.marginTop=".8rem";b.onclick=()=>{enfree.only=!enfree.only;next()}}
+    }
+    const t=ENMAP.get(cur),card=add("div","",box,"encard");add("small","Niveau "+t.l,card);card.append(t.de);
+    if(state)add("span",t.w.join(" / "),card).lang="en";
+    const f=add("form","",box);
+    if(!state){
+      const lab=add("label","Auf Englisch",f),i=add("input","",lab);i.type="text";i.lang="en";i.autocomplete="off";i.spellcheck=false;i.setAttribute("autocapitalize","off");i.setAttribute("autocorrect","off");i.setAttribute("enterkeyhint","go");
+      if(touch)i.onfocus=()=>setTimeout(()=>card.scrollIntoView({block:"start"}),350);
+    }
+    const msg=add("p",state==="ok"?"Richtig!":state?typed?`Noch nicht ganz. Deine Antwort: ${typed}`:"So heißt es: "+t.w.join(" / "):"",f,"msg");msg.setAttribute("role","status");
+    const row=add("div","",f,"row");
+    if(!state){const no=add("button","Weiß ich nicht",row);no.type="button";no.onclick=()=>{typed="";grade(false);ensay(t.k)};add("button","Prüfen",row,"go")}
+    else{const h=add("button","Anhören",row);h.type="button";h.onclick=()=>ensay(t.k);add("button","Weiter",row,"go")}
+    if(state==="no"&&typed)add("button","Meine Antwort stimmt auch",box,"wide").onclick=()=>grade(true);
+    f.onsubmit=e=>{e.preventDefault();if(state){next();return}
+      typed=f.querySelector("input").value.trim();if(!typed){msg.textContent="Schreib erst das englische Wort in das Feld.";f.querySelector("input").focus();return}
+      grade(enfits(typed,t));ensay(t.k)};
+  }
+  next();
 }
 // Umschalter: beide Sprachen haben ihren eigenen Lernstand
 const apps={};let now=null;
@@ -2816,7 +2950,7 @@ function show(L){
   if(tab==="tabZ")statdraw(root.querySelector("#stats"));
   root.querySelector(`.lang [data-l=${L}]`).focus({preventScroll:true});
   // Im selben Bereich bleiben; nur neu öffnen, wenn er wechselt oder ein neuer Tag begonnen hat
-  if(apps[L].tab()!==tab||apps[L].day!==apps[L].today()){apps[L].day=apps[L].today();root.querySelector("#"+tab).click()}
+  if(apps[L].tab()!==tab||apps[L].day!==apps[L].today()){apps[L].day=apps[L].today();root.querySelector("#"+tab).click()}else apps[L].fresh();
 }
 let first="sv";
 try{
