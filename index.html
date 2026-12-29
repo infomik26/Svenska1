@@ -18,9 +18,9 @@
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:inherit}
 body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.45 "Bricolage Grotesque",system-ui,sans-serif}
-main{max-width:34rem;margin:auto;padding:1rem max(1rem,env(safe-area-inset-right,0px)) 2rem max(1rem,env(safe-area-inset-left,0px))}
+main{max-width:34rem;margin:auto;padding:1rem .6rem 2rem}
 h1{font-size:1.4rem;line-height:1.2;margin:.2rem 0 .8rem}
-button{font:inherit;cursor:pointer;border:2px solid var(--line);background:none;color:var(--ink);border-radius:6px;padding:.55rem .9rem;min-height:2.75rem;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer;border:2px solid var(--line);background:none;color:var(--ink);border-radius:var(--oval);padding:.55rem .9rem;min-height:2.75rem;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:.6rem}
 p{font-size:.95rem}
@@ -37,9 +37,9 @@ p{font-size:.95rem}
 #tabU[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
 #tabV{background:#b3261e;color:#fff;border-color:#b3261e}
 #tabV[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
-#din,#wq,#vin,#sin,#kin,#cin{font:inherit;font-size:1.15rem;width:100%;margin-top:.3rem;padding:.7rem;background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:6px}
+#din,#wq,#vin,#sin,#kin,#cin,#poin{font:inherit;font-size:1.15rem;width:100%;margin-top:.3rem;padding:.7rem;background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:6px}
 #dok,#vok{margin-bottom:.6rem}
-#din:focus-visible,#cin:focus-visible,#kin:focus-visible,#sin:focus-visible,#vin:focus-visible,#wq:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+#din:focus-visible,#cin:focus-visible,#poin:focus-visible,#kin:focus-visible,#sin:focus-visible,#vin:focus-visible,#wq:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
 #vcount{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.8rem}
 #vcount span{padding:.35rem .7rem;border-radius:6px;color:#fff;font-weight:700;font-variant-numeric:tabular-nums}
 #vgood{background:#2e6b3f}
@@ -59,26 +59,42 @@ li{margin:.45rem 0}
 .q .bad{background:var(--card);color:#fff;text-decoration:line-through}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-/* Laufband mit Nachrichten */
-#news{display:flex;align-items:center;height:2.4rem;background:#1f4f8f;color:#fff;font-size:.95rem}
-#news[hidden]{display:none}
-#news b{flex:none;align-self:stretch;display:flex;align-items:center;padding:0 .7rem;background:#f7cf2e;color:#14232e;font-size:.85rem}
-#news .win{flex:1;min-width:0;overflow:hidden;height:100%}
-#news .run{display:flex;width:max-content;height:100%;align-items:center;white-space:nowrap}
-#news .run.go{animation:newsrun var(--t) linear infinite}
-#news.stop .run.go,#news .win:hover .run.go,#news .win:focus-within .run.go{animation-play-state:paused}
-#news ul{display:flex;margin:0;padding:0;list-style:none}
-#news a{display:flex;align-items:center;gap:.5rem;height:2.4rem;padding:0 1.6rem 0 .8rem;color:#fff;text-decoration:none}
-#news a:hover,#news a:focus-visible{text-decoration:underline}
-#news time{color:#ffe27a;font-size:.8rem;font-variant-numeric:tabular-nums}
-#news p{margin:0;padding:0 .8rem;font-size:.85rem}
-#news button{flex:none;width:2.75rem;height:100%;min-height:0;padding:0;border:0;border-radius:0;background:#173f75;color:#fff}
-#news button svg{width:1rem;height:1rem;display:block;margin:auto}
-@keyframes newsrun{to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){#news .run.go{animation:none}#news .win{overflow-x:auto}#news [aria-hidden]{display:none}}
+/* Blumenrahmen: liegt fest um den Bildschirm, --fr ist seine Breite */
+:root{--oval:1.4rem/50%;--fr:1.1rem;--f1:#5cb8f5;--f2:#b79bf2;--f3:#ff93bd;--f4:#ffab6b;--f5:#ffd84d;--f6:#c5e35c;--f7:#6fd08a;--f8:#55cfc6;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--f1:#1d5f94;--f2:#5a3f9c;--f3:#98356a;--f4:#a14f1c;--f5:#8f6d0c;--f6:#5f7a16;--f7:#1f7040;--f8:#157068}}
+:root[data-theme=dark]{--f1:#1d5f94;--f2:#5a3f9c;--f3:#98356a;--f4:#a14f1c;--f5:#8f6d0c;--f6:#5f7a16;--f7:#1f7040;--f8:#157068}
+html{scroll-padding-top:calc(var(--st) + var(--fr))}
+body{padding:var(--fr) calc(var(--sr) + var(--fr)) var(--fr) calc(var(--sl) + var(--fr));min-height:100vh}
+#frame{position:fixed;inset:0;z-index:4;pointer-events:none;--c:calc(var(--fr)*1.75);
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg transform='rotate(0 30 30)'%3E%3Cpath transform='translate(24 24) rotate(45) scale(1.5)' d='M0 0Q5-6 13-1Q6 5 0 0Z' fill='%233c8a4a' stroke='%23256034' stroke-width='.7'/%3E%3Cpath transform='translate(30 16) rotate(5) scale(1.4)' d='M0 0Q5-6 13-1Q6 5 0 0Z' fill='%233c8a4a' stroke='%23256034' stroke-width='.7'/%3E%3Cpath transform='translate(16 30) rotate(85) scale(1.4)' d='M0 0Q5-6 13-1Q6 5 0 0Z' fill='%233c8a4a' stroke='%23256034' stroke-width='.7'/%3E%3Cpath transform='translate(40 22) rotate(35) scale(1)' d='M0 0Q5-6 13-1Q6 5 0 0Z' fill='%233c8a4a' stroke='%23256034' stroke-width='.7'/%3E%3Cpath transform='translate(22 40) rotate(60) scale(1)' d='M0 0Q5-6 13-1Q6 5 0 0Z' fill='%233c8a4a' stroke='%23256034' stroke-width='.7'/%3E%3Cg fill='%23ffd43b' stroke='%23c98f0a' stroke-width='.7'%3E%3Cellipse cx='41' cy='7.7' rx='3.5' ry='4' transform='rotate(36 41 12)'/%3E%3Cellipse cx='41' cy='7.7' rx='3.5' ry='4' transform='rotate(108 41 12)'/%3E%3Cellipse cx='41' cy='7.7' rx='3.5' ry='4' transform='rotate(180 41 12)'/%3E%3Cellipse cx='41' cy='7.7' rx='3.5' ry='4' transform='rotate(252 41 12)'/%3E%3Cellipse cx='41' cy='7.7' rx='3.5' ry='4' transform='rotate(324 41 12)'/%3E%3C/g%3E%3Ccircle cx='41' cy='12' r='2.2' fill='%23e58a00'/%3E%3Cg fill='%233f6fd8' stroke='%23234a9e' stroke-width='.7'%3E%3Cellipse cx='12' cy='35.3' rx='2.6' ry='4.8' transform='rotate(0 12 41)'/%3E%3Cellipse cx='12' cy='35.3' rx='2.6' ry='4.8' transform='rotate(45 12 41)'/%3E%3Cellipse cx='12' cy='35.3' rx='2.6' ry='4.8' transform='rotate(90 12 41)'/%3E%3Cellipse cx='12' cy='35.3' rx='2.6' ry='4.8' transform='rotate(135 12 41)'/%3E%3Cellipse cx='12' cy='35.3' rx='2.6' ry='4.8' transform='rotate(180 12 41)'/%3E%3Cellipse cx='12' cy='35.3' rx='2.6' ry='4.8' transform='rotate(225 12 41)'/%3E%3Cellipse cx='12' cy='35.3' rx='2.6' ry='4.8' transform='rotate(270 12 41)'/%3E%3Cellipse cx='12' cy='35.3' rx='2.6' ry='4.8' transform='rotate(315 12 41)'/%3E%3C/g%3E%3Ccircle cx='12' cy='41' r='2.9' fill='%237a3fa0'/%3E%3Cg fill='%23fff' stroke='%23c9d2cc' stroke-width='.7'%3E%3Cellipse cx='18' cy='7.8' rx='3.6' ry='7.1' transform='rotate(0 18 18)'/%3E%3Cellipse cx='18' cy='7.8' rx='3.6' ry='7.1' transform='rotate(36 18 18)'/%3E%3Cellipse cx='18' cy='7.8' rx='3.6' ry='7.1' transform='rotate(72 18 18)'/%3E%3Cellipse cx='18' cy='7.8' rx='3.6' ry='7.1' transform='rotate(108 18 18)'/%3E%3Cellipse cx='18' cy='7.8' rx='3.6' ry='7.1' transform='rotate(144 18 18)'/%3E%3Cellipse cx='18' cy='7.8' rx='3.6' ry='7.1' transform='rotate(180 18 18)'/%3E%3Cellipse cx='18' cy='7.8' rx='3.6' ry='7.1' transform='rotate(216 18 18)'/%3E%3Cellipse cx='18' cy='7.8' rx='3.6' ry='7.1' transform='rotate(252 18 18)'/%3E%3Cellipse cx='18' cy='7.8' rx='3.6' ry='7.1' transform='rotate(288 18 18)'/%3E%3Cellipse cx='18' cy='7.8' rx='3.6' ry='7.1' transform='rotate(324 18 18)'/%3E%3C/g%3E%3Ccircle cx='18' cy='18' r='5.7' fill='%23f7c62e' stroke='%23c98f0a' stroke-width='.7'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg transform='rotate(90 30 30)'%3E%3Cpath transform='translate(24 24) rotate(45) scale(1.5)' d='M0 0Q5-6 13-1Q6 5 0 0Z' fill='%233c8a4a' stroke='%23256034' stroke-width='.7'/%3E%3Cpath transform='translate(30 16) rotate(5) scale(1.4)' d='M0 0Q5-6 13-1Q6 5 0 0Z' fill='%233c8a4a' stroke='%23256034' stroke-width='.7'/%3E%3Cpath transform='translate(16 30) rotate(85) scale(1.4)' d='M0 0Q5-6 13-1Q6 5 0 0Z' fill='%233c8a4a' stroke='%23256034' stroke-width='.7'/%3E%3Cpath transform='translate(40 22) rotate(35) scale(1)' d='M0 0Q5-6 13-1Q6 5 0 0Z' fill='%233c8a4a' stroke='%23256034' stroke-width='.7'/%3E%3Cpath transform='translate(22 40) rotate(60) scale(1)' d='M0 0Q5-6 13-1Q6 5 0 0Z' fill='%233c8a4a' stroke='%23256034' stroke-width='.7'/%3E%3Cg fill='%23fff' stroke='%23c9d2cc' stroke-width='.7'%3E%3Cellipse cx='41' cy='5.7' rx='2.2' ry='4.4' transform='rotate(0 41 12)'/%3E%3Cellipse cx='41' cy='5.7' rx='2.2' ry='4.4' transform='rotate(36 41 12)'/%3E%3Cellipse cx='41' cy='5.7' rx='2.2' ry='4.4' transform='rotate(72 41 12)'/%3E%3Cellipse cx='41' cy='5.7' rx='2.2' ry='4.4' transform='rotate(108 41 12)'/%3E%3Cellipse cx='41' cy='5.7' rx='2.2' ry='4.4' transform='rotate(144 41 12)'/%3E%3Cellipse cx='41' cy='5.7' rx='2.2' ry='4.4' transform='rotate(180 41 12)'/%3E%3Cellipse cx='41' cy='5.7' rx='2.2' ry='4.4' transform='rotate(216 41 12)'/%3E%3Cellipse cx='41' cy='5.7' rx='2.2' ry='4.4' transform='rotate(252 41 12)'/%3E%3Cellipse cx='41' cy='5.7' rx='2.2' ry='4.4' transform='rotate(288 41 12)'/%3E%3Cellipse cx='41' cy='5.7' rx='2.2' ry='4.4' transform='rotate(324 41 12)'/%3E%3C/g%3E%3Ccircle cx='41' cy='12' r='3.5' fill='%23f7c62e' stroke='%23c98f0a' stroke-width='.7'/%3E%3Cg fill='%23f28bb5' stroke='%23b9467a' stroke-width='.7'%3E%3Cellipse cx='12' cy='35.9' rx='4.2' ry='4.8' transform='rotate(0 12 41)'/%3E%3Cellipse cx='12' cy='35.9' rx='4.2' ry='4.8' transform='rotate(72 12 41)'/%3E%3Cellipse cx='12' cy='35.9' rx='4.2' ry='4.8' transform='rotate(144 12 41)'/%3E%3Cellipse cx='12' cy='35.9' rx='4.2' ry='4.8' transform='rotate(216 12 41)'/%3E%3Cellipse cx='12' cy='35.9' rx='4.2' ry='4.8' transform='rotate(288 12 41)'/%3E%3C/g%3E%3Ccircle cx='12' cy='41' r='2.6' fill='%23fbe08a'/%3E%3Cg fill='%23e0392b' stroke='%239f1d14' stroke-width='.7'%3E%3Cellipse cx='18' cy='10.2' rx='9.3' ry='8.7' transform='rotate(45 18 18)'/%3E%3Cellipse cx='18' cy='10.2' rx='9.3' ry='8.7' transform='rotate(135 18 18)'/%3E%3Cellipse cx='18' cy='10.2' rx='9.3' ry='8.7' transform='rotate(225 18 18)'/%3E%3Cellipse cx='18' cy='10.2' rx='9.3' ry='8.7' transform='rotate(315 18 18)'/%3E%3C/g%3E%3Ccircle cx='18' cy='18' r='5' fill='%232a1a1a'/%3E%3Ccircle cx='25.1' cy='18' r='1.2' fill='%232a1a1a'/%3E%3Ccircle cx='21.6' cy='24.2' r='1.2' fill='%232a1a1a'/%3E%3Ccircle cx='14.4' cy='24.2' r='1.2' fill='%232a1a1a'/%3E%3Ccircle cx='10.9' cy='18' r='1.2' fill='%232a1a1a'/%3E%3Ccircle cx='14.4' cy='11.8' r='1.2' fill='%232a1a1a'/%3E%3Ccircle cx='21.6' cy='11.8' r='1.2' fill='%232a1a1a'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg transform='rotate(180 30 30)'%3E%3Cpath transform='translate(24 24) rotate(45) scale(1.5)' d='M0 0Q5-6 13-1Q6 5 0 0Z' fill='%233c8a4a' stroke='%23256034' stroke-width='.7'/%3E%3Cpath transform='translate(30 16) rotate(5) scale(1.4)' d='M0 0Q5-6 13-1Q6 5 0 0Z' fill='%233c8a4a' stroke='%23256034' stroke-width='.7'/%3E%3Cpath transform='translate(16 30) rotate(85) scale(1.4)' d='M0 0Q5-6 13-1Q6 5 0 0Z' fill='%233c8a4a' stroke='%23256034' stroke-width='.7'/%3E%3Cpath transform='translate(40 22) rotate(35) scale(1)' d='M0 0Q5-6 13-1Q6 5 0 0Z' fill='%233c8a4a' stroke='%23256034' stroke-width='.7'/%3E%3Cpath transform='translate(22 40) rotate(60) scale(1)' d='M0 0Q5-6 13-1Q6 5 0 0Z' fill='%233c8a4a' stroke='%23256034' stroke-width='.7'/%3E%3Cg fill='%233f6fd8' stroke='%23234a9e' stroke-width='.7'%3E%3Cellipse cx='41' cy='6.3' rx='2.6' ry='4.8' transform='rotate(0 41 12)'/%3E%3Cellipse cx='41' cy='6.3' rx='2.6' ry='4.8' transform='rotate(45 41 12)'/%3E%3Cellipse cx='41' cy='6.3' rx='2.6' ry='4.8' transform='rotate(90 41 12)'/%3E%3Cellipse cx='41' cy='6.3' rx='2.6' ry='4.8' transform='rotate(135 41 12)'/%3E%3Cellipse cx='41' cy='6.3' rx='2.6' ry='4.8' transform='rotate(180 41 12)'/%3E%3Cellipse cx='41' cy='6.3' rx='2.6' ry='4.8' transform='rotate(225 41 12)'/%3E%3Cellipse cx='41' cy='6.3' rx='2.6' ry='4.8' transform='rotate(270 41 12)'/%3E%3Cellipse cx='41' cy='6.3' rx='2.6' ry='4.8' transform='rotate(315 41 12)'/%3E%3C/g%3E%3Ccircle cx='41' cy='12' r='2.9' fill='%237a3fa0'/%3E%3Cg fill='%23fff' stroke='%23c9d2cc' stroke-width='.7'%3E%3Cellipse cx='12' cy='34.7' rx='2.2' ry='4.4' transform='rotate(0 12 41)'/%3E%3Cellipse cx='12' cy='34.7' rx='2.2' ry='4.4' transform='rotate(36 12 41)'/%3E%3Cellipse cx='12' cy='34.7' rx='2.2' ry='4.4' transform='rotate(72 12 41)'/%3E%3Cellipse cx='12' cy='34.7' rx='2.2' ry='4.4' transform='rotate(108 12 41)'/%3E%3Cellipse cx='12' cy='34.7' rx='2.2' ry='4.4' transform='rotate(144 12 41)'/%3E%3Cellipse cx='12' cy='34.7' rx='2.2' ry='4.4' transform='rotate(180 12 41)'/%3E%3Cellipse cx='12' cy='34.7' rx='2.2' ry='4.4' transform='rotate(216 12 41)'/%3E%3Cellipse cx='12' cy='34.7' rx='2.2' ry='4.4' transform='rotate(252 12 41)'/%3E%3Cellipse cx='12' cy='34.7' rx='2.2' ry='4.4' transform='rotate(288 12 41)'/%3E%3Cellipse cx='12' cy='34.7' rx='2.2' ry='4.4' transform='rotate(324 12 41)'/%3E%3C/g%3E%3Ccircle cx='12' cy='41' r='3.5' fill='%23f7c62e' stroke='%23c98f0a' stroke-width='.7'/%3E%3Cg fill='%23f28bb5' stroke='%23b9467a' stroke-width='.7'%3E%3Cellipse cx='18' cy='9.6' rx='6.8' ry='7.8' transform='rotate(0 18 18)'/%3E%3Cellipse cx='18' cy='9.6' rx='6.8' ry='7.8' transform='rotate(72 18 18)'/%3E%3Cellipse cx='18' cy='9.6' rx='6.8' ry='7.8' transform='rotate(144 18 18)'/%3E%3Cellipse cx='18' cy='9.6' rx='6.8' ry='7.8' transform='rotate(216 18 18)'/%3E%3Cellipse cx='18' cy='9.6' rx='6.8' ry='7.8' transform='rotate(288 18 18)'/%3E%3C/g%3E%3Ccircle cx='18' cy='18' r='4.2' fill='%23fbe08a'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg transform='rotate(270 30 30)'%3E%3Cpath transform='translate(24 24) rotate(45) scale(1.5)' d='M0 0Q5-6 13-1Q6 5 0 0Z' fill='%233c8a4a' stroke='%23256034' stroke-width='.7'/%3E%3Cpath transform='translate(30 16) rotate(5) scale(1.4)' d='M0 0Q5-6 13-1Q6 5 0 0Z' fill='%233c8a4a' stroke='%23256034' stroke-width='.7'/%3E%3Cpath transform='translate(16 30) rotate(85) scale(1.4)' d='M0 0Q5-6 13-1Q6 5 0 0Z' fill='%233c8a4a' stroke='%23256034' stroke-width='.7'/%3E%3Cpath transform='translate(40 22) rotate(35) scale(1)' d='M0 0Q5-6 13-1Q6 5 0 0Z' fill='%233c8a4a' stroke='%23256034' stroke-width='.7'/%3E%3Cpath transform='translate(22 40) rotate(60) scale(1)' d='M0 0Q5-6 13-1Q6 5 0 0Z' fill='%233c8a4a' stroke='%23256034' stroke-width='.7'/%3E%3Cg fill='%23f28bb5' stroke='%23b9467a' stroke-width='.7'%3E%3Cellipse cx='41' cy='6.9' rx='4.2' ry='4.8' transform='rotate(0 41 12)'/%3E%3Cellipse cx='41' cy='6.9' rx='4.2' ry='4.8' transform='rotate(72 41 12)'/%3E%3Cellipse cx='41' cy='6.9' rx='4.2' ry='4.8' transform='rotate(144 41 12)'/%3E%3Cellipse cx='41' cy='6.9' rx='4.2' ry='4.8' transform='rotate(216 41 12)'/%3E%3Cellipse cx='41' cy='6.9' rx='4.2' ry='4.8' transform='rotate(288 41 12)'/%3E%3C/g%3E%3Ccircle cx='41' cy='12' r='2.6' fill='%23fbe08a'/%3E%3Cg fill='%23ffd43b' stroke='%23c98f0a' stroke-width='.7'%3E%3Cellipse cx='12' cy='36.7' rx='3.5' ry='4' transform='rotate(36 12 41)'/%3E%3Cellipse cx='12' cy='36.7' rx='3.5' ry='4' transform='rotate(108 12 41)'/%3E%3Cellipse cx='12' cy='36.7' rx='3.5' ry='4' transform='rotate(180 12 41)'/%3E%3Cellipse cx='12' cy='36.7' rx='3.5' ry='4' transform='rotate(252 12 41)'/%3E%3Cellipse cx='12' cy='36.7' rx='3.5' ry='4' transform='rotate(324 12 41)'/%3E%3C/g%3E%3Ccircle cx='12' cy='41' r='2.2' fill='%23e58a00'/%3E%3Cg fill='%233f6fd8' stroke='%23234a9e' stroke-width='.7'%3E%3Cellipse cx='18' cy='8.7' rx='4.2' ry='7.8' transform='rotate(0 18 18)'/%3E%3Cellipse cx='18' cy='8.7' rx='4.2' ry='7.8' transform='rotate(45 18 18)'/%3E%3Cellipse cx='18' cy='8.7' rx='4.2' ry='7.8' transform='rotate(90 18 18)'/%3E%3Cellipse cx='18' cy='8.7' rx='4.2' ry='7.8' transform='rotate(135 18 18)'/%3E%3Cellipse cx='18' cy='8.7' rx='4.2' ry='7.8' transform='rotate(180 18 18)'/%3E%3Cellipse cx='18' cy='8.7' rx='4.2' ry='7.8' transform='rotate(225 18 18)'/%3E%3Cellipse cx='18' cy='8.7' rx='4.2' ry='7.8' transform='rotate(270 18 18)'/%3E%3Cellipse cx='18' cy='8.7' rx='4.2' ry='7.8' transform='rotate(315 18 18)'/%3E%3C/g%3E%3Ccircle cx='18' cy='18' r='4.8' fill='%237a3fa0'/%3E%3C/g%3E%3C/svg%3E"),var(--fh),var(--fh),var(--fv),var(--fv),linear-gradient(to right,var(--f1),var(--f2),var(--f3)),linear-gradient(to right,var(--f7),var(--f6),var(--f5)),linear-gradient(to bottom,var(--f1),var(--f8),var(--f7)),linear-gradient(to bottom,var(--f3),var(--f4),var(--f5));
+--fh:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='30' viewBox='0 0 150 30'%3E%3Cpath d='M0 15Q18.750 3 37.500 15T75 15T112.500 15T150 15' fill='none' stroke='%232f7a40' stroke-width='2.400'/%3E%3Cpath transform='translate(31 11) rotate(-60) scale(0.8)' d='M0 0Q5-6 13-1Q6 5 0 0Z' fill='%233c8a4a' stroke='%23256034' stroke-width='.7'/%3E%3Cpath transform='translate(33 18) rotate(55) scale(0.8)' d='M0 0Q5-6 13-1Q6 5 0 0Z' fill='%233c8a4a' stroke='%23256034' stroke-width='.7'/%3E%3Cpath transform='translate(62 17) rotate(50) scale(0.8)' d='M0 0Q5-6 13-1Q6 5 0 0Z' fill='%233c8a4a' stroke='%23256034' stroke-width='.7'/%3E%3Cpath transform='translate(63 11) rotate(-55) scale(0.8)' d='M0 0Q5-6 13-1Q6 5 0 0Z' fill='%233c8a4a' stroke='%23256034' stroke-width='.7'/%3E%3Cpath transform='translate(92 18) rotate(45) scale(0.8)' d='M0 0Q5-6 13-1Q6 5 0 0Z' fill='%233c8a4a' stroke='%23256034' stroke-width='.7'/%3E%3Cpath transform='translate(91 12) rotate(-50) scale(0.8)' d='M0 0Q5-6 13-1Q6 5 0 0Z' fill='%233c8a4a' stroke='%23256034' stroke-width='.7'/%3E%3Cpath transform='translate(119 12) rotate(-60) scale(0.8)' d='M0 0Q5-6 13-1Q6 5 0 0Z' fill='%233c8a4a' stroke='%23256034' stroke-width='.7'/%3E%3Cpath transform='translate(121 18) rotate(50) scale(0.8)' d='M0 0Q5-6 13-1Q6 5 0 0Z' fill='%233c8a4a' stroke='%23256034' stroke-width='.7'/%3E%3Cpath transform='translate(2 16) rotate(40) scale(0.8)' d='M0 0Q5-6 13-1Q6 5 0 0Z' fill='%233c8a4a' stroke='%23256034' stroke-width='.7'/%3E%3Cpath transform='translate(1 13) rotate(-45) scale(0.8)' d='M0 0Q5-6 13-1Q6 5 0 0Z' fill='%233c8a4a' stroke='%23256034' stroke-width='.7'/%3E%3Cg fill='%23e0392b' stroke='%239f1d14' stroke-width='.7'%3E%3Cellipse cx='17' cy='9.1' rx='5.9' ry='5.5' transform='rotate(45 17 14)'/%3E%3Cellipse cx='17' cy='9.1' rx='5.9' ry='5.5' transform='rotate(135 17 14)'/%3E%3Cellipse cx='17' cy='9.1' rx='5.9' ry='5.5' transform='rotate(225 17 14)'/%3E%3Cellipse cx='17' cy='9.1' rx='5.9' ry='5.5' transform='rotate(315 17 14)'/%3E%3C/g%3E%3Ccircle cx='17' cy='14' r='3.1' fill='%232a1a1a'/%3E%3Ccircle cx='21.5' cy='14' r='0.7' fill='%232a1a1a'/%3E%3Ccircle cx='19.3' cy='17.9' r='0.7' fill='%232a1a1a'/%3E%3Ccircle cx='14.7' cy='17.9' r='0.7' fill='%232a1a1a'/%3E%3Ccircle cx='12.5' cy='14' r='0.7' fill='%232a1a1a'/%3E%3Ccircle cx='14.7' cy='10.1' r='0.7' fill='%232a1a1a'/%3E%3Ccircle cx='19.3' cy='10.1' r='0.7' fill='%232a1a1a'/%3E%3Cg fill='%23fff' stroke='%23c9d2cc' stroke-width='.7'%3E%3Cellipse cx='48' cy='9.5' rx='2.3' ry='4.5' transform='rotate(0 48 16)'/%3E%3Cellipse cx='48' cy='9.5' rx='2.3' ry='4.5' transform='rotate(36 48 16)'/%3E%3Cellipse cx='48' cy='9.5' rx='2.3' ry='4.5' transform='rotate(72 48 16)'/%3E%3Cellipse cx='48' cy='9.5' rx='2.3' ry='4.5' transform='rotate(108 48 16)'/%3E%3Cellipse cx='48' cy='9.5' rx='2.3' ry='4.5' transform='rotate(144 48 16)'/%3E%3Cellipse cx='48' cy='9.5' rx='2.3' ry='4.5' transform='rotate(180 48 16)'/%3E%3Cellipse cx='48' cy='9.5' rx='2.3' ry='4.5' transform='rotate(216 48 16)'/%3E%3Cellipse cx='48' cy='9.5' rx='2.3' ry='4.5' transform='rotate(252 48 16)'/%3E%3Cellipse cx='48' cy='9.5' rx='2.3' ry='4.5' transform='rotate(288 48 16)'/%3E%3Cellipse cx='48' cy='9.5' rx='2.3' ry='4.5' transform='rotate(324 48 16)'/%3E%3C/g%3E%3Ccircle cx='48' cy='16' r='3.6' fill='%23f7c62e' stroke='%23c98f0a' stroke-width='.7'/%3E%3Cg fill='%233f6fd8' stroke='%23234a9e' stroke-width='.7'%3E%3Cellipse cx='78' cy='8.1' rx='2.6' ry='4.9' transform='rotate(0 78 14)'/%3E%3Cellipse cx='78' cy='8.1' rx='2.6' ry='4.9' transform='rotate(45 78 14)'/%3E%3Cellipse cx='78' cy='8.1' rx='2.6' ry='4.9' transform='rotate(90 78 14)'/%3E%3Cellipse cx='78' cy='8.1' rx='2.6' ry='4.9' transform='rotate(135 78 14)'/%3E%3Cellipse cx='78' cy='8.1' rx='2.6' ry='4.9' transform='rotate(180 78 14)'/%3E%3Cellipse cx='78' cy='8.1' rx='2.6' ry='4.9' transform='rotate(225 78 14)'/%3E%3Cellipse cx='78' cy='8.1' rx='2.6' ry='4.9' transform='rotate(270 78 14)'/%3E%3Cellipse cx='78' cy='8.1' rx='2.6' ry='4.9' transform='rotate(315 78 14)'/%3E%3C/g%3E%3Ccircle cx='78' cy='14' r='3' fill='%237a3fa0'/%3E%3Cg fill='%23ffd43b' stroke='%23c98f0a' stroke-width='.7'%3E%3Cellipse cx='106' cy='12.1' rx='3.6' ry='4.1' transform='rotate(36 106 16.5)'/%3E%3Cellipse cx='106' cy='12.1' rx='3.6' ry='4.1' transform='rotate(108 106 16.5)'/%3E%3Cellipse cx='106' cy='12.1' rx='3.6' ry='4.1' transform='rotate(180 106 16.5)'/%3E%3Cellipse cx='106' cy='12.1' rx='3.6' ry='4.1' transform='rotate(252 106 16.5)'/%3E%3Cellipse cx='106' cy='12.1' rx='3.6' ry='4.1' transform='rotate(324 106 16.5)'/%3E%3C/g%3E%3Ccircle cx='106' cy='16.5' r='2.3' fill='%23e58a00'/%3E%3Cg fill='%23f28bb5' stroke='%23b9467a' stroke-width='.7'%3E%3Cellipse cx='134' cy='8.7' rx='4.3' ry='4.9' transform='rotate(0 134 14)'/%3E%3Cellipse cx='134' cy='8.7' rx='4.3' ry='4.9' transform='rotate(72 134 14)'/%3E%3Cellipse cx='134' cy='8.7' rx='4.3' ry='4.9' transform='rotate(144 134 14)'/%3E%3Cellipse cx='134' cy='8.7' rx='4.3' ry='4.9' transform='rotate(216 134 14)'/%3E%3Cellipse cx='134' cy='8.7' rx='4.3' ry='4.9' transform='rotate(288 134 14)'/%3E%3C/g%3E%3Ccircle cx='134' cy='14' r='2.6' fill='%23fbe08a'/%3E%3C/svg%3E");--fv:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='150' viewBox='0 0 30 150'%3E%3Cg transform='translate(30 0) rotate(90)'%3E%3Cpath d='M0 15Q18.750 3 37.500 15T75 15T112.500 15T150 15' fill='none' stroke='%232f7a40' stroke-width='2.400'/%3E%3Cpath transform='translate(31 11) rotate(-60) scale(0.8)' d='M0 0Q5-6 13-1Q6 5 0 0Z' fill='%233c8a4a' stroke='%23256034' stroke-width='.7'/%3E%3Cpath transform='translate(33 18) rotate(55) scale(0.8)' d='M0 0Q5-6 13-1Q6 5 0 0Z' fill='%233c8a4a' stroke='%23256034' stroke-width='.7'/%3E%3Cpath transform='translate(62 17) rotate(50) scale(0.8)' d='M0 0Q5-6 13-1Q6 5 0 0Z' fill='%233c8a4a' stroke='%23256034' stroke-width='.7'/%3E%3Cpath transform='translate(63 11) rotate(-55) scale(0.8)' d='M0 0Q5-6 13-1Q6 5 0 0Z' fill='%233c8a4a' stroke='%23256034' stroke-width='.7'/%3E%3Cpath transform='translate(92 18) rotate(45) scale(0.8)' d='M0 0Q5-6 13-1Q6 5 0 0Z' fill='%233c8a4a' stroke='%23256034' stroke-width='.7'/%3E%3Cpath transform='translate(91 12) rotate(-50) scale(0.8)' d='M0 0Q5-6 13-1Q6 5 0 0Z' fill='%233c8a4a' stroke='%23256034' stroke-width='.7'/%3E%3Cpath transform='translate(119 12) rotate(-60) scale(0.8)' d='M0 0Q5-6 13-1Q6 5 0 0Z' fill='%233c8a4a' stroke='%23256034' stroke-width='.7'/%3E%3Cpath transform='translate(121 18) rotate(50) scale(0.8)' d='M0 0Q5-6 13-1Q6 5 0 0Z' fill='%233c8a4a' stroke='%23256034' stroke-width='.7'/%3E%3Cpath transform='translate(2 16) rotate(40) scale(0.8)' d='M0 0Q5-6 13-1Q6 5 0 0Z' fill='%233c8a4a' stroke='%23256034' stroke-width='.7'/%3E%3Cpath transform='translate(1 13) rotate(-45) scale(0.8)' d='M0 0Q5-6 13-1Q6 5 0 0Z' fill='%233c8a4a' stroke='%23256034' stroke-width='.7'/%3E%3Cg fill='%23e0392b' stroke='%239f1d14' stroke-width='.7'%3E%3Cellipse cx='17' cy='9.1' rx='5.9' ry='5.5' transform='rotate(45 17 14)'/%3E%3Cellipse cx='17' cy='9.1' rx='5.9' ry='5.5' transform='rotate(135 17 14)'/%3E%3Cellipse cx='17' cy='9.1' rx='5.9' ry='5.5' transform='rotate(225 17 14)'/%3E%3Cellipse cx='17' cy='9.1' rx='5.9' ry='5.5' transform='rotate(315 17 14)'/%3E%3C/g%3E%3Ccircle cx='17' cy='14' r='3.1' fill='%232a1a1a'/%3E%3Ccircle cx='21.5' cy='14' r='0.7' fill='%232a1a1a'/%3E%3Ccircle cx='19.3' cy='17.9' r='0.7' fill='%232a1a1a'/%3E%3Ccircle cx='14.7' cy='17.9' r='0.7' fill='%232a1a1a'/%3E%3Ccircle cx='12.5' cy='14' r='0.7' fill='%232a1a1a'/%3E%3Ccircle cx='14.7' cy='10.1' r='0.7' fill='%232a1a1a'/%3E%3Ccircle cx='19.3' cy='10.1' r='0.7' fill='%232a1a1a'/%3E%3Cg fill='%23fff' stroke='%23c9d2cc' stroke-width='.7'%3E%3Cellipse cx='48' cy='9.5' rx='2.3' ry='4.5' transform='rotate(0 48 16)'/%3E%3Cellipse cx='48' cy='9.5' rx='2.3' ry='4.5' transform='rotate(36 48 16)'/%3E%3Cellipse cx='48' cy='9.5' rx='2.3' ry='4.5' transform='rotate(72 48 16)'/%3E%3Cellipse cx='48' cy='9.5' rx='2.3' ry='4.5' transform='rotate(108 48 16)'/%3E%3Cellipse cx='48' cy='9.5' rx='2.3' ry='4.5' transform='rotate(144 48 16)'/%3E%3Cellipse cx='48' cy='9.5' rx='2.3' ry='4.5' transform='rotate(180 48 16)'/%3E%3Cellipse cx='48' cy='9.5' rx='2.3' ry='4.5' transform='rotate(216 48 16)'/%3E%3Cellipse cx='48' cy='9.5' rx='2.3' ry='4.5' transform='rotate(252 48 16)'/%3E%3Cellipse cx='48' cy='9.5' rx='2.3' ry='4.5' transform='rotate(288 48 16)'/%3E%3Cellipse cx='48' cy='9.5' rx='2.3' ry='4.5' transform='rotate(324 48 16)'/%3E%3C/g%3E%3Ccircle cx='48' cy='16' r='3.6' fill='%23f7c62e' stroke='%23c98f0a' stroke-width='.7'/%3E%3Cg fill='%233f6fd8' stroke='%23234a9e' stroke-width='.7'%3E%3Cellipse cx='78' cy='8.1' rx='2.6' ry='4.9' transform='rotate(0 78 14)'/%3E%3Cellipse cx='78' cy='8.1' rx='2.6' ry='4.9' transform='rotate(45 78 14)'/%3E%3Cellipse cx='78' cy='8.1' rx='2.6' ry='4.9' transform='rotate(90 78 14)'/%3E%3Cellipse cx='78' cy='8.1' rx='2.6' ry='4.9' transform='rotate(135 78 14)'/%3E%3Cellipse cx='78' cy='8.1' rx='2.6' ry='4.9' transform='rotate(180 78 14)'/%3E%3Cellipse cx='78' cy='8.1' rx='2.6' ry='4.9' transform='rotate(225 78 14)'/%3E%3Cellipse cx='78' cy='8.1' rx='2.6' ry='4.9' transform='rotate(270 78 14)'/%3E%3Cellipse cx='78' cy='8.1' rx='2.6' ry='4.9' transform='rotate(315 78 14)'/%3E%3C/g%3E%3Ccircle cx='78' cy='14' r='3' fill='%237a3fa0'/%3E%3Cg fill='%23ffd43b' stroke='%23c98f0a' stroke-width='.7'%3E%3Cellipse cx='106' cy='12.1' rx='3.6' ry='4.1' transform='rotate(36 106 16.5)'/%3E%3Cellipse cx='106' cy='12.1' rx='3.6' ry='4.1' transform='rotate(108 106 16.5)'/%3E%3Cellipse cx='106' cy='12.1' rx='3.6' ry='4.1' transform='rotate(180 106 16.5)'/%3E%3Cellipse cx='106' cy='12.1' rx='3.6' ry='4.1' transform='rotate(252 106 16.5)'/%3E%3Cellipse cx='106' cy='12.1' rx='3.6' ry='4.1' transform='rotate(324 106 16.5)'/%3E%3C/g%3E%3Ccircle cx='106' cy='16.5' r='2.3' fill='%23e58a00'/%3E%3Cg fill='%23f28bb5' stroke='%23b9467a' stroke-width='.7'%3E%3Cellipse cx='134' cy='8.7' rx='4.3' ry='4.9' transform='rotate(0 134 14)'/%3E%3Cellipse cx='134' cy='8.7' rx='4.3' ry='4.9' transform='rotate(72 134 14)'/%3E%3Cellipse cx='134' cy='8.7' rx='4.3' ry='4.9' transform='rotate(144 134 14)'/%3E%3Cellipse cx='134' cy='8.7' rx='4.3' ry='4.9' transform='rotate(216 134 14)'/%3E%3Cellipse cx='134' cy='8.7' rx='4.3' ry='4.9' transform='rotate(288 134 14)'/%3E%3C/g%3E%3Ccircle cx='134' cy='14' r='2.6' fill='%23fbe08a'/%3E%3C/g%3E%3C/svg%3E");
+background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,repeat-x,repeat-x,repeat-y,repeat-y,no-repeat,no-repeat,no-repeat,no-repeat;
+background-size:var(--c) var(--c),var(--c) var(--c),var(--c) var(--c),var(--c) var(--c),calc(var(--fr)*5) var(--fr),calc(var(--fr)*5) var(--fr),var(--fr) calc(var(--fr)*5),var(--fr) calc(var(--fr)*5),100% calc(var(--st) + var(--fr)),100% calc(var(--sb) + var(--fr)),calc(var(--sl) + var(--fr)) 100%,calc(var(--sr) + var(--fr)) 100%;
+background-position:left var(--sl) top var(--st),right var(--sr) top var(--st),right var(--sr) bottom var(--sb),left var(--sl) bottom var(--sb),center top var(--st),center bottom var(--sb),left var(--sl) center,right var(--sr) center,left top,left bottom,left top,right top}
+/* Redewendung des Tages */
+#idiom{position:fixed;inset:0;z-index:12;display:grid;overflow-y:auto;background:#1f4f8f;color:#fff;padding:calc(var(--st) + var(--fr) + 1rem) calc(var(--sr) + var(--fr) + 1.2rem) calc(var(--sb) + var(--fr) + 1rem) calc(var(--sl) + var(--fr) + 1.2rem)}
+#idiom>div{margin:auto;width:100%;max-width:34rem}
+#idiom h2{margin:0 0 1.2rem;font-size:1.05rem;color:#ffe27a}
+#idiom .sv{margin:0 0 1rem;font-size:clamp(1.7rem,7vw,2.6rem);font-weight:700;line-height:1.2;text-wrap:balance}
+#idiom .de{margin:0 0 .5rem;font-size:1.3rem;line-height:1.35}
+#idiom .lit{margin:0;font-size:1rem;opacity:.9}
+#idiom .row{margin:1.8rem 0 0}
+#idiom button{border-color:#fff;color:#fff}
+#idiom .go{background:#f7cf2e;border-color:#f7cf2e;color:#14232e;font-weight:700}
+#idiom button:focus-visible{outline-color:#fff}
+body:has(#idiom){overflow:hidden}
+body:has(#idiom) #frame{z-index:13}
+/* Statistik */
+#stats select{margin-top:1rem}
+#stats h2 small{font-weight:400}
+section#stats .bar span{background:#b3261e}
+section#stats .days .bar span{background:#2e6b3f}
+#stats .days button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:.65rem 0}
+#stats .days [aria-pressed=true]{background:none;color:inherit;box-shadow:inset .35rem 0 0 var(--hi);padding-left:.8rem}
 /* Umschalter für die Sprache */
 header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;margin-bottom:.8rem}
 header h1{margin:0}
+.day{margin:.1rem 0 0;font-size:1.05rem;font-weight:700}
 .ver{margin:.1rem 0 0;font-size:.85rem;opacity:.8;font-variant-numeric:tabular-nums}
 .wx{display:flex;align-items:center;gap:.6rem;flex:1 1 100%;line-height:1.25;min-height:2.6rem}
 .wx svg{width:2.6rem;height:2.6rem;flex:none}
@@ -90,15 +106,14 @@ header h1{margin:0}
 .snd svg{width:1.5rem;height:1.25rem}
 .snd[aria-pressed=true]{background:#2e6b3f;border-color:#2e6b3f;color:#fff}
 .snd[aria-pressed=false]{border-color:var(--line);font-weight:400}
-@media(max-width:359px){.lang button{gap:.25rem}.lang svg{width:1.1rem;height:.7rem}.snd{width:3.2rem;font-size:.7rem}}
-.lang{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex:1 1 auto;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+@media(max-width:359px){:root{--fr:.85rem}main{padding-inline:.4rem}.tabs button{font-size:.72rem!important}.lang button{gap:.25rem}.lang svg{width:1.1rem;height:.7rem}.snd{width:3.2rem;font-size:.7rem}}
+.lang{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex:1 1 auto;border:2px solid var(--ink);border-radius:var(--oval);overflow:hidden}
 .lang button{display:flex;align-items:center;justify-content:center;gap:.4rem;border:0;border-radius:0;padding:.4rem .2rem;font-weight:700;font-size:clamp(.78rem,3.9vw,1.0625rem)}
 .lang button:focus-visible{outline-offset:-4px}
 .lang svg{width:1.4rem;height:.875rem;flex:none;border-radius:2px;box-shadow:0 0 0 1px #ffffff99}
 /* iPhone: neun Bereiche als 3x3-Raster */
 .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;margin-bottom:1rem}
-#tabC{grid-column:span 2}
-.tabs button{padding:.3rem .15rem;font-size:clamp(.78rem,3.8vw,1rem);line-height:1.15}
+.tabs button{padding:.3rem .15rem;font-size:clamp(.76rem,3.6vw,1rem);line-height:1.15}
 #vcard,#mcard,#dcard,#kcard{width:100%;margin:.8rem 0;padding:1.6rem 1rem;font-size:1.5rem;line-height:1.3;border-radius:4px;overflow-wrap:break-word}
 #vcard,#mcard,#dcard,#kcard{scroll-margin-top:.6rem}
 .field{display:flex;gap:.5rem;align-items:stretch;margin-top:.3rem}
@@ -130,6 +145,19 @@ header h1{margin:0}
 /* Täglich: Teil 1 Sätze, Teil 2 Grammatik, Teil 3 Vokabeln */
 #steps,#gseg{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.9rem}
 #steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+#steps.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:560px){#steps.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#pobar{background:var(--line)}
+#pobar span{transition:width .3s}
+#postat{font-size:1.15rem;font-weight:700;margin:.2rem 0 .5rem}
+#pode{margin:1rem 0 .2rem}
+#posv{font-size:1.4rem;font-weight:700;margin:.2rem 0 .8rem}
+#pomsg{min-height:1.45em;margin:.5rem 0;font-weight:700}
+#powhy{margin:.3rem 0 .8rem}
+#pomine{margin:.4rem 0}
+#pomine:empty,#pomsg:empty{display:none}
+#pomine mark{background:#b3261e;color:#fff;border-radius:3px;padding:0 .2rem}
+#ponext,#pohear,#poagain,#pook{width:100%;margin-bottom:.6rem}
 #steps button{line-height:1.2;white-space:pre-line;font-size:clamp(.8rem,4vw,1rem);padding-inline:.15rem}
 #xchap{margin:1rem 0 .2rem;opacity:.8}
 #xq{font-size:1.25rem;font-weight:700;margin:.2rem 0 .8rem}
@@ -147,7 +175,7 @@ header h1{margin:0}
 .counts span{padding:.3rem .7rem;border-radius:6px;color:#fff;font-weight:700;font-variant-numeric:tabular-nums;background:#2e6b3f}
 .counts .no{background:#b3261e}
 .counts small{font-size:.95rem;flex-basis:100%}
-#sin{resize:none;line-height:1.35;display:block}
+#sin,#poin{resize:none;line-height:1.35;display:block}
 #scard{margin:.8rem 0;padding:1.6rem 1rem;background:#2e6b3f;color:#fff;border:8px solid #fff;border-radius:4px;font-size:1.4rem;font-weight:700;line-height:1.3;text-align:center;scroll-margin-top:.6rem;overflow-wrap:break-word}
 .keys{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:.3rem;margin:.5rem 0}
 .keys button{padding:.3rem 0;font-size:1.15rem}
@@ -165,21 +193,21 @@ header h1{margin:0}
 .evl .mine{color:#b3261e;font-size:.95rem}
 :root[data-theme=dark] .evl .mine{color:#ff9a8f}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .evl .mine{color:#ff9a8f}}
-.evl .redo{margin-top:.8rem;border:2px solid var(--line);border-radius:6px;padding:.55rem .9rem;text-align:center}
+.evl .redo{margin-top:.8rem;border:2px solid var(--line);border-radius:var(--oval);padding:.55rem .9rem;text-align:center}
 /* Punkte */
-#points h2{font-size:1.2rem;margin:1.4rem 0 .5rem}
-#points .ptsum{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.9rem}
-#points .ptsum div{border-radius:8px;padding:.7rem .9rem;background:#2e6b3f;color:#fff}
-#points .ptsum div+div{background:var(--line);color:var(--ink)}
-#points .ptsum b{display:block;font-size:2rem;line-height:1.1;font-variant-numeric:tabular-nums}
-#points ul{list-style:none;margin:0;padding:0}
-#points li{margin:0;padding:.65rem 0;border-bottom:1px solid var(--line)}
-#points .top span+span{white-space:nowrap}
-#points .top{display:flex;justify-content:space-between;gap:1rem;font-weight:700;font-variant-numeric:tabular-nums}
-#points .bar{height:.6rem;margin:.35rem 0;background:var(--line)}
-#points .bar span{background:#f7cf2e}
-#points small{font-size:.9rem;opacity:.85}
-#pt{position:fixed;right:.8rem;top:3rem;z-index:8;display:flex;align-items:center;gap:.4rem;padding:.4rem .8rem;border-radius:99px;background:#14232e;color:#fff;border:2px solid #f7cf2e;font-weight:700;pointer-events:none;animation:ptpop 1.9s ease-out both}
+:is(#points,#stats) h2{font-size:1.2rem;margin:1.4rem 0 .5rem}
+:is(#points,#stats) .ptsum{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.9rem}
+:is(#points,#stats) .ptsum div{border-radius:8px;padding:.7rem .9rem;background:#2e6b3f;color:#fff}
+:is(#points,#stats) .ptsum div+div{background:var(--line);color:var(--ink)}
+:is(#points,#stats) .ptsum b{display:block;font-size:2rem;line-height:1.1;font-variant-numeric:tabular-nums}
+:is(#points,#stats) ul{list-style:none;margin:0;padding:0}
+:is(#points,#stats) li{margin:0;padding:.65rem 0;border-bottom:1px solid var(--line)}
+:is(#points,#stats) .top span+span{white-space:nowrap}
+:is(#points,#stats) .top{display:flex;justify-content:space-between;gap:1rem;font-weight:700;font-variant-numeric:tabular-nums}
+:is(#points,#stats) .bar{height:.6rem;margin:.35rem 0;background:var(--line)}
+:is(#points,#stats) .bar span{background:#f7cf2e}
+:is(#points,#stats) small{font-size:.9rem;opacity:.85}
+#pt{position:fixed;right:calc(var(--sr) + var(--fr) + .5rem);top:3rem;z-index:8;display:flex;align-items:center;gap:.4rem;padding:.4rem .8rem;border-radius:99px;background:#14232e;color:#fff;border:2px solid #f7cf2e;font-weight:700;pointer-events:none;animation:ptpop 1.9s ease-out both}
 #pt svg{width:1.2rem;height:1.2rem;fill:#f7cf2e}
 @keyframes ptpop{0%{opacity:0;transform:translateY(.8rem) scale(.8)}12%{opacity:1;transform:translateY(0) scale(1.08)}20%,75%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-.8rem)}}
 @media(prefers-reduced-motion:reduce){#pt{animation:none}}
@@ -271,27 +299,30 @@ header h1{margin:0}
   .wx svg{width:2rem;height:2rem}
   .wx div{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .8rem}
   main{max-width:46rem}
+  :root{--fr:.95rem}
   .tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
   #scard{padding:.7rem 1rem}
   .tabs button{font-size:clamp(.72rem,1.85vw,.95rem)}
-  #tabC,#tabX{grid-column:span 3}
+  #tabC,#tabX,#tabZ{grid-column:span 2}
   #vcard,#mcard,#dcard,#kcard{padding:.8rem 1rem}
   #cheer{zoom:.7}
   #train,#plane{--w:33rem}
 }
+@media(min-width:700px) and (max-width:999px) and (min-height:500px){#steps.four button{font-size:.8rem;padding-inline:.1rem}}
 /* iPad: Bereiche links, Inhalt rechts */
 @media(min-width:700px) and (min-height:500px){
   #train,#plane{--w:52rem}
   html{font-size:112.5%}
-  main{max-width:62rem;padding-top:1.5rem;display:grid;grid-template-columns:10.5rem minmax(0,1fr);column-gap:1.8rem;align-items:start}
+  :root{--fr:2rem}
+  main{max-width:62rem;padding:1.5rem 1rem 2rem;display:grid;grid-template-columns:12rem minmax(0,1fr);column-gap:1.8rem;align-items:start}
   header{grid-column:1/-1;margin-bottom:1.2rem}
   h1{font-size:1.9rem}
   .wx{order:3}
   .wx div{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 1rem}
   .ctl{flex:0 1 22.3rem}
   #scard{padding:2.4rem 1.5rem;font-size:1.8rem}
-  .tabs{grid-template-columns:1fr;gap:.5rem;margin:0;position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem)}
-  .tabs button{font-size:1rem;text-align:left;padding:.5rem .9rem}
+  .tabs{grid-template-columns:1fr;gap:.45rem;margin:0;position:sticky;top:calc(var(--st) + var(--fr) + 1rem)}
+  .tabs button{font-size:1rem;text-align:left;padding:.3rem .9rem;min-height:2.5rem}
   .tabs #tabC{grid-column:auto}
   main>section{grid-column:2;grid-row:2;width:100%;max-width:42rem}
   #wood,#gram{max-width:none}
@@ -300,21 +331,36 @@ header h1{margin:0}
   #vcard .vt2,#kcard .vt2{font-size:1.15rem}
 }
 @media(min-width:700px) and (min-height:500px) and (max-height:900px){
+  :root{--fr:1.35rem}
   .tabs{gap:.35rem}
   .tabs button{min-height:2.45rem;padding:.25rem .9rem}
 }
 @media(min-width:740px) and (max-height:499px){
-  .tabs{grid-template-columns:repeat(7,minmax(0,1fr))}
-  .tabs button{font-size:.82rem}
-  .tabs #tabC,.tabs #tabX{grid-column:auto}
+  .tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .tabs button{font-size:.9rem;min-height:2.3rem}
+  .tabs #tabC,.tabs #tabX,.tabs #tabZ{grid-column:auto}
 }
 @media(min-width:700px) and (min-height:500px) and (max-height:860px){
   main{padding-top:1rem}
   header{margin-bottom:.7rem;row-gap:.2rem}
   .wx{min-height:2.1rem}
   .wx svg{width:2.1rem;height:2.1rem}
-  .tabs{gap:.22rem}
-  .tabs button{min-height:2.05rem;padding:.12rem .9rem;font-size:.88rem;line-height:1.05}
+  :root{--fr:1.15rem}
+  main{grid-template-columns:11.5rem minmax(0,1fr);padding-top:.6rem}
+  header{flex-wrap:nowrap}
+  header>div:first-child{flex:none}
+  h1{font-size:1.5rem}
+  .wx{order:0;flex:1 1 8rem;min-width:0;font-size:.9rem}
+  .ctl{flex:0 0 18.6rem}
+  .lang button{font-size:.82rem;gap:.25rem}
+  .lang svg{width:1.2rem;height:.75rem}
+  .wx strong{font-size:.92rem}
+  .wx small{font-size:.72rem}
+  .tabs{gap:.18rem;top:calc(var(--st) + var(--fr) + .4rem)}
+  .tabs button{min-height:1.92rem;padding:.12rem .9rem;font-size:.88rem;line-height:1.05}
+}
+@media(min-width:700px) and (min-height:500px) and (max-height:767px){
+  .tabs{max-height:calc(100vh - var(--fr)*2 - .8rem);overflow-y:auto;padding:3px;margin:-3px}
 }
 @media(min-width:1000px) and (min-height:500px){
   #wlist{display:grid;grid-template-columns:1fr 1fr;column-gap:2rem}
@@ -328,16 +374,17 @@ header h1{margin:0}
 </head>
 <body>
 <template id="app"><main>
-<header><div><h1></h1><p class="ver">Version 54 vom 27.12.2026, 18:23 Uhr</p></div><div class="wx"></div><div class="ctl"><div class="lang" role="group" aria-label="Sprache"><button data-l="sv"><svg viewBox="0 0 16 10" aria-hidden="true"><path fill="#1f5fa8" d="M0 0h16v10H0z"/><path fill="#f7cf2e" d="M5 0h2v10H5zM0 4h16v2H0z"/></svg>Schwedisch</button><button data-l="fr"><svg viewBox="0 0 16 10" aria-hidden="true"><path fill="#fff" d="M0 0h16v10H0z"/><path fill="#1f4fa3" d="M0 0h5.4v10H0z"/><path fill="#d32f2f" d="M10.6 0H16v10h-5.4z"/></svg>Französisch</button></div><button class="snd" type="button"></button></div></header>
-<div class="tabs" role="group" aria-label="Bereiche"><button id="tabT" aria-pressed="true">Täglich</button><button id="tabA" aria-pressed="false">Tägliche Auswertung</button><button id="tabS" aria-pressed="false">Sätze</button><button id="tabG" aria-pressed="false">Grammatik</button><button id="tabP" aria-pressed="false">Prüfung</button><button id="tabF" aria-pressed="false">Fehler</button><button id="tabV" aria-pressed="false">Vokabeln</button><button id="tabM" aria-pressed="false">Vokabelfehler</button><button id="tabU" aria-pressed="false">Übungen</button><button id="tabK" aria-pressed="false">Kleine Geschichte</button><button id="tabW" aria-pressed="false">Vokabeln Geschichte</button><button id="tabH" aria-pressed="false">Holzhandwerk</button><button id="tabC" aria-pressed="false"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.800l3.100 6.600 7.200.900-5.300 5 1.400 7.200L12 18l-6.400 3.500L7 14.300l-5.300-5 7.200-.900Z"/></svg>Gespräch</button><button id="tabX" aria-pressed="false">Punkte</button></div>
+<header><div><h1></h1><p class="day"></p><p class="ver">Version 57 vom 29.12.2026, 15:59 Uhr</p></div><div class="wx"></div><div class="ctl"><div class="lang" role="group" aria-label="Sprache"><button data-l="sv"><svg viewBox="0 0 16 10" aria-hidden="true"><path fill="#1f5fa8" d="M0 0h16v10H0z"/><path fill="#f7cf2e" d="M5 0h2v10H5zM0 4h16v2H0z"/></svg>Schwedisch</button><button data-l="fr"><svg viewBox="0 0 16 10" aria-hidden="true"><path fill="#fff" d="M0 0h16v10H0z"/><path fill="#1f4fa3" d="M0 0h5.4v10H0z"/><path fill="#d32f2f" d="M10.6 0H16v10h-5.4z"/></svg>Französisch</button></div><button class="snd" type="button"></button></div></header>
+<div class="tabs" role="group" aria-label="Bereiche"><button id="tabT" aria-pressed="true">Täglich</button><button id="tabA" aria-pressed="false">Tägliche Auswertung</button><button id="tabS" aria-pressed="false">Sätze</button><button id="tabG" aria-pressed="false">Grammatik</button><button id="tabP" aria-pressed="false">Prüfung</button><button id="tabF" aria-pressed="false">Fehler</button><button id="tabV" aria-pressed="false">Vokabeln</button><button id="tabM" aria-pressed="false">Vokabelfehler</button><button id="tabU" aria-pressed="false">Übungen</button><button id="tabK" aria-pressed="false">Kleine Geschichte</button><button id="tabW" aria-pressed="false">Vokabeln Geschichte</button><button id="tabH" aria-pressed="false">Holzhandwerk</button><button id="tabC" aria-pressed="false"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.800l3.100 6.600 7.200.900-5.300 5 1.400 7.200L12 18l-6.400 3.500L7 14.300l-5.300-5 7.200-.900Z"/></svg>Gespräch</button><button id="tabX" aria-pressed="false">Punkte</button><button id="tabZ" aria-pressed="false">Statistik</button></div>
 <section id="story" hidden><select id="ht" aria-label="Geschichte"></select><h2 id="htitle"></h2><p id="htime"></p><div class="row"><button id="hsay"></button><button id="htext" aria-expanded="false"></button></div><p id="hstat" role="status"></p><div id="hread" hidden><button id="hde"></button><div id="hlines"></div><p class="hint">Tippe auf einen Satz, um ihn einzeln zu hören und die Übersetzung zu sehen.</p></div><div id="hq" class="q"></div></section>
 <section id="tvoc" hidden><select id="kt" aria-label="Geschichte"></select><p id="kstat" role="status"></p><div class="bar" id="kbar"><span></span></div><div class="counts"><span id="kgood"></span><span id="kbad" class="no"></span></div><div id="kplay"><button id="kcard"></button><form id="kform"><label for="kin">Deutsche Übersetzung</label><input id="kin" type="text" lang="de" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><p id="kmsg" role="status"></p><div class="row"><button type="button" id="kno">Weiß ich nicht</button><button id="kgo">Prüfen</button></div></form><button id="kok" hidden>Meine Antwort stimmt auch</button><button id="ksay">Anhören</button></div><div id="kend"><div id="klist" class="evl"></div><button id="kagain">Alle Vokabeln wiederholen</button></div></section>
 <section id="talk" hidden><select id="ct" aria-label="Gespräch auswählen"></select><h2 id="ctitle"></h2><p id="cwho"></p><div id="cchat" role="log"></div><form id="cform"><p id="ccue">Du sagst:<strong id="csay" lang="de"></strong></p><label for="cin" id="clab"></label><input id="cin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send"><div id="cring" class="keys"></div><p id="cmsg" role="status"></p><div class="row"><button type="button" id="ctip">Tipp</button><button id="cgo">Senden</button></div><button type="button" id="cok" hidden>Meine Antwort stimmt auch</button><button type="button" id="cno">Weiß ich nicht</button></form><div id="cend" hidden></div></section>
 <section id="points" hidden></section>
+<section id="stats" hidden></section>
 <section id="wood" hidden><label for="wq" id="wlab"></label><input id="wq" type="search" autocomplete="off"><p id="wstat" role="status"></p><div id="wlist"></div></section>
 <section id="report" hidden><label for="rday">Tag</label><select id="rday"></select><div id="rbox" class="evl"></div></section>
 <section id="dsent" hidden><div id="spart"><p id="sstat" role="status"></p><div class="bar" id="sbar"><span></span></div><div class="counts"><span id="sgood"></span><span id="sbad" class="no"></span><small id="stotal"></small></div><div id="splay"><div id="scard" lang="de"></div><form id="sform"><label for="sin" id="slab"></label><textarea id="sin" rows="2" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" enterkeyhint="go"></textarea><div id="skeys" class="keys"></div><div id="sres" role="status"></div><div class="row"><button type="button" id="sno">Weiß ich nicht</button><button id="sgo">Prüfen</button></div></form><button id="sok" hidden>Meine Antwort stimmt auch</button><button id="ssay" hidden>Noch einmal anhören</button></div><div id="send"><div id="slist" class="evl"></div><button id="sagain"></button></div></div></section>
-<section id="daily"><div id="steps" role="group" aria-label="Teile"><button id="st1"></button><button id="st2"></button><button id="st3"></button></div><button id="dnext" hidden></button><div id="dslot"></div><div id="xpart" hidden><p id="xstat" role="status"></p><div class="bar" id="xbar"><span></span></div><div class="counts"><span id="xgood"></span><span id="xbad" class="no"></span></div><div id="xplay"><p id="xchap"></p><p id="xq"></p><div id="xopts" class="q"></div><p id="xmsg" role="status"></p><button id="xnext">Weiter</button><button id="xhear">Noch einmal anhören</button></div><div id="xend"><div id="xlist" class="evl"></div><button id="xagain"></button></div></div><div id="dpart" hidden><p id="dstat" role="status"></p><div class="bar" id="dbar"><span></span></div><div class="counts"><span id="dgood"></span><span id="dbad" class="no"></span><small id="dtotal"></small></div><div id="dplay"><button id="dcard"></button><form id="dform"><label for="din" id="dlab"></label><input id="din" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><div id="dring" class="keys"></div><p id="dmsg" role="status"></p><div class="row"><button type="button" id="dno">Weiß ich nicht</button><button id="dgo">Prüfen</button></div></form><button id="dok" hidden>Meine Antwort stimmt auch</button><button id="dsay">Anhören</button></div><div id="dend"><div id="dlist" class="evl"></div><button id="dagain"></button></div></div></section>
+<section id="daily"><div id="steps" role="group" aria-label="Teile"><button id="st1"></button><button id="st2"></button><button id="st3"></button><button id="st4" hidden></button></div><button id="dnext" hidden></button><div id="dslot"></div><div id="xpart" hidden><p id="xstat" role="status"></p><div class="bar" id="xbar"><span></span></div><div class="counts"><span id="xgood"></span><span id="xbad" class="no"></span></div><div id="xplay"><p id="xchap"></p><p id="xq"></p><div id="xopts" class="q"></div><p id="xmsg" role="status"></p><button id="xnext">Weiter</button><button id="xhear">Noch einmal anhören</button></div><div id="xend"><div id="xlist" class="evl"></div><button id="xagain"></button></div></div><div id="dpart" hidden><p id="dstat" role="status"></p><div class="bar" id="dbar"><span></span></div><div class="counts"><span id="dgood"></span><span id="dbad" class="no"></span><small id="dtotal"></small></div><div id="dplay"><button id="dcard"></button><form id="dform"><label for="din" id="dlab"></label><input id="din" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><div id="dring" class="keys"></div><p id="dmsg" role="status"></p><div class="row"><button type="button" id="dno">Weiß ich nicht</button><button id="dgo">Prüfen</button></div></form><button id="dok" hidden>Meine Antwort stimmt auch</button><button id="dsay">Anhören</button></div><div id="dend"><div id="dlist" class="evl"></div><button id="dagain"></button></div></div><div id="popart" hidden><p id="postat" role="status"></p><div class="bar" id="pobar"><span></span></div><div class="counts"><span id="pogood"></span><span id="pobad" class="no"></span></div><div id="poplay"><p id="pode"></p><p id="posv"></p><div id="poopts" class="q"></div><form id="poform" hidden><label for="poin" id="polab"></label><textarea id="poin" rows="2" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" enterkeyhint="go"></textarea><div id="pokeys" class="keys"></div><div class="row"><button type="button" id="pono">Weiß ich nicht</button><button id="pogo">Prüfen</button></div></form><p id="pomine"></p><p id="pomsg" role="status"></p><p id="powhy"></p><button id="ponext">Weiter</button><button id="pook" hidden>Meine Antwort stimmt auch</button><button id="pohear">Noch einmal anhören</button></div><div id="poend"><div id="polist" class="evl"></div><button id="poagain"></button></div></div></section>
 <section id="drill" hidden><select id="uk" aria-label="Übungskapitel"></select><div id="ubox" class="q"></div></section>
 <section id="vmiss" hidden><p id="mstat"></p><div id="mbox"><button id="mcard"></button><div class="row"><button id="mno">Noch üben</button><button id="myes">Gewusst</button></div></div></section>
 <section id="voc" hidden><select id="vt" aria-label="Vokabelthema"></select><div id="vcount"><span id="vgood"></span><span id="vbad"></span><button id="vzero">Auf null setzen</button></div><button id="vcard"></button><form id="vform"><label for="vin" id="vlab"></label><div class="field"><input id="vin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button type="button" id="vring1" aria-label="å einfügen">å</button></div><div id="vring" class="keys"></div><p id="vmsg" role="status"></p><div class="row"><button type="button" id="vno">Weiß ich nicht</button><button id="vgo">Prüfen</button></div></form><button id="vok" hidden>Meine Antwort stimmt auch</button><div class="row"><button id="vsay">Anhören</button><button id="vdir">Richtung wechseln</button></div><p id="vstat"></p></section>
@@ -345,7 +392,7 @@ header h1{margin:0}
 <section id="exam" class="q" hidden></section>
 <section id="gram" hidden><select id="chap" aria-label="Kapitel"></select><div id="gseg" role="group" aria-label="Ansicht"><button id="g1">Regeln und Beispiele</button><button id="g2">20 Übungen</button></div><p id="gintro">Ein Test durch die ganze Grammatik: aus jedem Kapitel eine Übung, jedes Mal eine andere. Zum Lernen wählst du oben ein Kapitel.</p><div id="lesson"></div><div id="gslot"></div></section>
 </main></template>
-<div id="news" hidden><b>Schweden</b><div class="win"><div class="run"></div></div><button type="button" hidden></button></div>
+<div id="frame" aria-hidden="true"></div>
 <main></main>
 <script>
 // Wortschatz, Sätze und Grammatik je Sprache
@@ -869,6 +916,91 @@ const LANGS={
   sv:{name:"Schwedisch",voice:"sv-SE",keys:"åäö"},
   fr:{name:"Französisch",voice:"fr-FR",keys:"éèêàçùîôœ"}
 };
+// Possessivpronomen für „Täglich“, nach Gruppen: Deutsch|Schwedisch mit Lücke …|richtig|falsch|falsch|Erklärung
+// Der deutsche Text zusammen mit dem schwedischen ist der Schlüssel im Lernstand, deshalb nur ergänzen
+const POSS={sv:[
+["Mein Auto ist kaputt.|… bil är trasig.|Min|Mitt|Mina|Es heißt en bil, also min.",
+"Mein Zimmer ist klein.|… rum är litet.|Mitt|Min|Mina|Es heißt ett rum, also mitt.",
+"Meine Schuhe sind nass.|… skor är våta.|Mina|Min|Mitt|skor ist Plural, also mina.",
+"Das ist mein Bruder.|Det är … bror.|min|mitt|mina|Es heißt en bror, also min.",
+"Ich suche mein Handy.|Jag letar efter … mobil.|min|mitt|mina|Es heißt en mobil, also min.",
+"Meine Eltern wohnen in Deutschland.|… föräldrar bor i Tyskland.|Mina|Min|Mitt|föräldrar ist Plural, also mina.",
+"Mein Haus ist rot.|… hus är rött.|Mitt|Min|Mina|Es heißt ett hus, also mitt.",
+"Wo ist mein Glas?|Var är … glas?|mitt|min|mina|Es heißt ett glas, also mitt.",
+"Das Buch ist meins.|Boken är …|min|mitt|mina|Auch allein richtet es sich nach dem Besitz: en bok, also min.",
+"Die Schlüssel sind meine.|Nycklarna är …|mina|min|mitt|nycklarna ist Plural, also mina."],
+["Wie ist dein Name?|Vad är … namn?|ditt|din|dina|Es heißt ett namn, also ditt.",
+"Ist das deine Tasche?|Är det … väska?|din|ditt|dina|Es heißt en väska, also din.",
+"Deine Kinder sind nett.|… barn är snälla.|Dina|Ditt|Din|Es sind mehrere Kinder, also dina.",
+"Wo ist dein Schlüssel?|Var är … nyckel?|din|ditt|dina|Es heißt en nyckel, also din.",
+"Dein Brot liegt auf dem Tisch.|… bröd ligger på bordet.|Ditt|Din|Dina|Es heißt ett bröd, also ditt.",
+"Ich mag dein Hemd.|Jag gillar … skjorta.|din|ditt|dina|Es heißt en skjorta, also din.",
+"Wasch deine Hände!|Tvätta … händer!|dina|din|ditt|händer ist Plural, also dina.",
+"Dein Zug kommt.|… tåg kommer.|Ditt|Din|Dina|Es heißt ett tåg, also ditt.",
+"Ist das Buch deins?|Är boken …?|din|ditt|dina|Es heißt en bok, also din."],
+["Unsere Wohnung ist klein.|… lägenhet är liten.|Vår|Vårt|Våra|Es heißt en lägenhet, also vår.",
+"Unser Haus liegt am See.|… hus ligger vid sjön.|Vårt|Vår|Våra|Es heißt ett hus, also vårt.",
+"Unsere Nachbarn sind nett.|… grannar är snälla.|Våra|Vår|Vårt|grannar ist Plural, also våra.",
+"Unser Hund schläft.|… hund sover.|Vår|Vårt|Våra|Es heißt en hund, also vår.",
+"Unser Hotel ist teuer.|… hotell är dyrt.|Vårt|Vår|Våra|Es heißt ett hotell, also vårt.",
+"Ist das euer Auto?|Är det … bil?|er|ert|era|Es heißt en bil, also er.",
+"Euer Haus ist schön.|… hus är fint.|Ert|Er|Era|Es heißt ett hus, also ert.",
+"Wo sind eure Taschen?|Var är … väskor?|era|er|ert|väskor ist Plural, also era.",
+"Wie ist eure Adresse?|Vad är … adress?|er|ert|era|Es heißt en adress, also er.",
+"Euer Zimmer ist fertig.|… rum är klart.|Ert|Er|Era|Es heißt ett rum, also ert."],
+["Seine Schwester heißt Anna.|… syster heter Anna.|Hans|Sin|Hennes|sin steht nie am Anfang beim Subjekt. Hier passt nur hans.",
+"Evas Bruder ist krank: Ihr Bruder ist krank.|… bror är sjuk.|Hennes|Sin|Hans|Eva ist eine Frau, also hennes. sin kann nicht zum Subjekt gehören.",
+"Die Kinder von Eva und Erik: Ihre Kinder gehen zur Schule.|… barn går i skolan.|Deras|Sina|Hennes|Bei mehreren Besitzern heißt es deras.",
+"Eriks Bücher: Seine Bücher sind neu.|… böcker är nya.|Hans|Sina|Hennes|hans bleibt immer gleich, auch vor dem Plural.",
+"Evas Haus: Ihr Haus ist groß.|… hus är stort.|Hennes|Sitt|Hans|hennes bleibt immer gleich, auch vor ett-Wörtern.",
+"Das Auto gehört Eva: Das Auto ist ihres.|Bilen är …|hennes|sin|henne|hennes zeigt den Besitz, henne heißt sie oder ihr als Objekt.",
+"Das Haus gehört ihnen: Das Haus ist ihres.|Huset är …|deras|sitt|dem|deras zeigt den Besitz, dem heißt sie oder ihnen als Objekt.",
+"Das ist seine Jacke.|Det är … jacka.|hans|sin|hennes|Das Subjekt ist det, nicht er. Deshalb hans.",
+"Ich mag die Stadt und ihre Straßen.|Jag gillar staden och … gator.|dess|sina|hennes|Bei Sachen heißt es dess. Es bleibt immer gleich."],
+["Er wäscht sein eigenes Auto.|Han tvättar … bil.|sin|sitt|hans|Das Auto gehört dem Subjekt han, und es heißt en bil: sin.",
+"Sie putzt ihr eigenes Zimmer.|Hon städar … rum.|sitt|sin|hennes|Das Zimmer gehört dem Subjekt hon, und es heißt ett rum: sitt.",
+"Er ruft seine eigenen Eltern an.|Han ringer … föräldrar.|sina|sin|hans|Sie gehören zum Subjekt han, und föräldrar ist Plural: sina.",
+"Sie besucht ihre eigene Oma.|Hon besöker … mormor.|sin|sitt|hennes|Es ist die Oma des Subjekts hon, und es heißt en mormor: sin.",
+"Sie lieben ihre eigenen Kinder.|De älskar … barn.|sina|sitt|deras|Es sind die Kinder des Subjekts de, und zwar mehrere: sina.",
+"Anna isst ihr eigenes Brot.|Anna äter … bröd.|sitt|sin|hennes|Das Brot gehört dem Subjekt Anna, und es heißt ett bröd: sitt.",
+"Erik vergisst seinen eigenen Schlüssel.|Erik glömmer … nyckel.|sin|sitt|hans|Der Schlüssel gehört dem Subjekt Erik, und es heißt en nyckel: sin.",
+"Die Nachbarn verkaufen ihr eigenes Boot.|Grannarna säljer … båt.|sin|sina|deras|Das Boot gehört dem Subjekt. Es ist nur ein Boot, en båt: sin.",
+"Er zieht seine eigenen Schuhe an.|Han tar på sig … skor.|sina|sin|hans|Die Schuhe gehören dem Subjekt han, und skor ist Plural: sina."],
+["Anna trifft Eva und Evas Bruder.|Anna träffar Eva och … bror.|hennes|sin|hans|sin bror wäre Annas eigener Bruder. Evas Bruder ist hennes bror.",
+"Erik fährt nicht sein eigenes Auto, sondern das von Karl.|Erik kör … bil.|hans|sin|sitt|sin bil wäre Eriks eigenes Auto. Das von Karl ist hans bil.",
+"Sie und ihr Mann verreisen.|Hon och … man reser.|hennes|sin|hans|Der Mann ist hier Teil des Subjekts, deshalb nicht sin.",
+"Er und seine Frau wohnen hier.|Han och … fru bor här.|hans|sin|hennes|Die Frau ist hier Teil des Subjekts, deshalb nicht sin.",
+"Ich sehe Annas Fahrrad: Ich sehe ihr Fahrrad.|Jag ser … cykel.|hennes|sin|hans|Das Subjekt ist jag. sin gibt es nur, wenn der Besitz dem Subjekt gehört, und nur in der 3. Person.",
+"Ich nehme meine Jacke.|Jag tar … jacka.|min|sin|mitt|Bei jag heißt es immer min, mitt, mina. sin gibt es nur in der 3. Person.",
+"Wir nehmen unser Auto.|Vi tar … bil.|vår|sin|vårt|Bei vi heißt es vår, vårt, våra. sin gibt es nur in der 3. Person.",
+"Du vergisst deine Tasche.|Du glömmer … väska.|din|sin|ditt|Bei du heißt es din, ditt, dina. sin gibt es nur in der 3. Person."],
+["mein Haus|…|mitt hus|mitt huset|min hus|Nach dem Possessivpronomen hat das Substantiv keine Artikelendung.",
+"unsere Freunde|…|våra vänner|våra vännerna|vår vänner|Nach dem Possessivpronomen hat das Substantiv keine Artikelendung.",
+"mein neues Auto|…|min nya bil|min ny bil|min nya bilen|Das Adjektiv endet auf -a, das Substantiv hat keine Artikelendung.",
+"dein kleines Zimmer|…|ditt lilla rum|ditt litet rum|ditt lilla rummet|Nach dem Possessivpronomen wird liten im Singular zu lilla.",
+"seine alten Schuhe|…|hans gamla skor|hans gammal skor|hans gamla skorna|Das Adjektiv endet auf -a, das Substantiv hat keine Artikelendung.",
+"eure neue Wohnung|…|er nya lägenhet|er ny lägenhet|er nya lägenheten|Das Adjektiv endet auf -a, das Substantiv hat keine Artikelendung.",
+"ein Freund von mir|…|en vän till mig|en min vän|en vän min|„von mir“ heißt hier till mig. en und min stehen nicht zusammen."],
+// Ganze Sätze zum Übersetzen: Deutsch|=|Schwedisch, weitere Fassungen mit / getrennt|Erklärung
+["Das ist meine Schwester.|=|Det är min syster./Det här är min syster.|Es heißt en syster, also min.",
+"Wo sind meine Schlüssel?|=|Var är mina nycklar?|nycklar ist Plural, also mina.",
+"Mein Zimmer ist groß.|=|Mitt rum är stort.|Es heißt ett rum, also mitt und stort.",
+"Ist das dein Auto?|=|Är det din bil?/Är det här din bil?/Är det där din bil?|Es heißt en bil, also din.",
+"Deine Wohnung ist schön.|=|Din lägenhet är fin./Din lägenhet är vacker./Din lägenhet är snygg.|Es heißt en lägenhet, also din.",
+"Unsere Kinder schlafen.|=|Våra barn sover.|Es sind mehrere Kinder, also våra."],
+["Euer Haus ist alt.|=|Ert hus är gammalt.|Es heißt ett hus, also ert und gammalt.",
+"Seine Frau ist Ärztin.|=|Hans fru är läkare./Hans fru är doktor.|Die Frau ist das Subjekt, deshalb hans und nicht sin.",
+"Ihr Hund ist klein. (Evas Hund)|=|Hennes hund är liten.|Eva ist eine Frau, also hennes. Beim Subjekt steht nie sin.",
+"Ihre Kinder wohnen in Schweden. (die Kinder von Eva und Erik)|=|Deras barn bor i Sverige.|Bei mehreren Besitzern heißt es deras.",
+"Ich sehe sein Auto.|=|Jag ser hans bil.|Das Subjekt ist jag, deshalb hans und nicht sin.",
+"Wir kennen ihre Eltern. (Evas Eltern)|=|Vi känner hennes föräldrar.|Das Subjekt ist vi, deshalb hennes und nicht sina."],
+["Er liest sein Buch. (sein eigenes)|=|Han läser sin bok./Han läser sin egen bok.|Das Buch gehört dem Subjekt han, und es heißt en bok: sin.",
+"Sie sucht ihre Schlüssel. (ihre eigenen)|=|Hon letar efter sina nycklar./Hon söker sina nycklar./Hon söker efter sina nycklar./Hon letar efter sina egna nycklar.|Die Schlüssel gehören dem Subjekt hon, und nycklar ist Plural: sina.",
+"Er verkauft sein Haus. (sein eigenes)|=|Han säljer sitt hus./Han säljer sitt eget hus.|Das Haus gehört dem Subjekt han, und es heißt ett hus: sitt.",
+"Sie besuchen ihren Sohn. (ihren eigenen)|=|De besöker sin son./De hälsar på sin son./De besöker sin egen son.|Es ist der Sohn des Subjekts de. Es ist nur einer, en son: sin.",
+"Anna ruft ihren Bruder an. (ihren eigenen)|=|Anna ringer sin bror./Anna ringer till sin bror./Anna ringer upp sin bror./Anna ringer sin egen bror.|Es ist der Bruder des Subjekts Anna, und es heißt en bror: sin.",
+"Ich vergesse immer meine Brille.|=|Jag glömmer alltid mina glasögon./Jag glömmer alltid bort mina glasögon.|glasögon ist auf Schwedisch Plural, also mina."]
+]};
 // Eine Sprache aufbauen; root bleibt beim Umschalten samt angefangener Runde erhalten
 function start(L,root){
 const {name:NAME,voice:VOICE,keys:KEYS}=LANGS[L],{G,E,U,P,V,S,T,C}=DATA[L];
@@ -876,7 +1008,8 @@ const $=id=>root.querySelector("#"+id)||(id==="cheer"||id==="train"?document.get
 $("wlab").textContent=`Suchen (${NAME} oder Deutsch)`;$("slab").textContent="Auf "+NAME;$("sin").lang=L;
 root.querySelector("h1").textContent=NAME+" im Alltag";
 $("din").lang=L;$("cin").lang=L;$("clab").textContent="Deine Antwort auf "+NAME;
-for(const id of ["skeys","vring","dring","cring"]){
+$("polab").textContent="Übersetze auf "+NAME;$("poin").lang=L;
+for(const id of ["skeys","vring","dring","cring","pokeys"]){
   $(id).classList.toggle("few",KEYS.length<5);
   for(const c of KEYS){const b=document.createElement("button");b.type="button";b.textContent=c;$(id).append(b)}
 }
@@ -933,7 +1066,7 @@ function question(){
   });
 }
 question();
-const views={tabG:"gram",tabP:"exam",tabF:"wrong",tabV:"voc",tabM:"vmiss",tabU:"drill",tabT:"daily",tabH:"wood",tabS:"dsent",tabA:"report",tabK:"story",tabW:"tvoc",tabC:"talk",tabX:"points"};
+const views={tabG:"gram",tabP:"exam",tabF:"wrong",tabV:"voc",tabM:"vmiss",tabU:"drill",tabT:"daily",tabH:"wood",tabS:"dsent",tabA:"report",tabK:"story",tabW:"tvoc",tabC:"talk",tabX:"points",tabZ:"stats"};
 for(const id in views)$(id).onclick=()=>{
   if(id!=="tabK"&&!$("story").hidden)hquiet();
   if(id!=="tabC"&&!$("talk").hidden)cquiet();
@@ -1324,7 +1457,7 @@ function ddraw(){
     return;
   }
   const box=$("dlist"),de=new Map(day.words);box.textContent="";
-  if(sday&&sday.first&&day.first)el("p",`${gpassed()?"Dein Tag ist geschafft! ":""}Sätze: ${sday.first[0]} von ${sday.first[1]}${gpassed()&&gday.first?`, Grammatik: ${gday.first[0]} von ${gday.first[1]}`:""}, Vokabeln: ${day.first[0]} von ${day.first[1]} beim ersten Versuch richtig.`,box).className="sum";
+  if(sday&&sday.first&&day.first)el("p",`${gpassed()&&(!POT.size||passed(poday))?"Dein Tag ist geschafft! ":""}Sätze: ${sday.first[0]} von ${sday.first[1]}${gpassed()&&gday.first?`, Grammatik: ${gday.first[0]} von ${gday.first[1]}`:""}, Vokabeln: ${day.first[0]} von ${day.first[1]} beim ersten Versuch richtig.`,box).className="sum";
   const row=(w,bad)=>{
     const b=el("button","",box);el("strong",w,b).lang=L;el("span",de.get(w),b);
     if(bad)el("span",day.bad[w]?"Deine Antwort: "+day.bad[w]:"Nicht gewusst",b).className="mine";
@@ -1450,15 +1583,129 @@ function xround(list){gday.round=mix([...list]);gday.left=[...gday.round];gday.b
 $("xnext").onclick=()=>{if(window.speechSynthesis)speechSynthesis.cancel();xshow()};
 $("xhear").onclick=()=>vsay([GT.get(gc).a[0]]);
 $("xagain").onclick=()=>xround(gday.all);
-// Ablauf im Reiter „Täglich“: Der nächste Teil wird frei, sobald der vorige einmal geschafft ist
+// Täglich 10 Possessivpronomen, bis zu 3 davon frühere Fehler, der Rest reihum aus allen Gruppen; bisher nur für Schwedisch
+const POCOUNT=10,POG=(POSS[L]||[]).map(g=>g.map(x=>{const [de,sv,a,b,c,why]=x.split("|");if(sv==="="){const all=a.split("/");return {k:de+" =",de,w:all,why:b,full:all[0]}}return {k:de+" "+sv,de,sv,a:[a,b,c],why,full:sv.replace("…",a)}})),POT=new Map(POG.flat().map(t=>[t.k,t]));
+let poday=null,pomiss=new Set(),poseen=new Set(),poc=null,poans="";
+try{poday=JSON.parse(localStorage.getItem(L+"-poday"));pomiss=new Set(JSON.parse(localStorage.getItem(L+"-pomiss"))||[]);poseen=new Set(JSON.parse(localStorage.getItem(L+"-poseen"))||[])}catch(e){}
+const pokeep=()=>{try{localStorage.setItem(L+"-poday",JSON.stringify(poday));localStorage.setItem(L+"-pomiss",JSON.stringify([...pomiss]));localStorage.setItem(L+"-poseen",JSON.stringify([...poseen]))}catch(e){}};
+function ponew(){
+  const list=new Set(mix([...pomiss].filter(k=>POT.has(k))).slice(0,3));
+  const rows=mix(POG.map(g=>{
+    const free=g.map(t=>t.k).filter(k=>!list.has(k)),neu=free.filter(k=>!poseen.has(k));
+    return [...mix(neu),...mix(free.filter(k=>poseen.has(k)))];
+  }));
+  for(let i=0;list.size<POCOUNT&&i<20;i++)for(const r of rows)if(r[i]&&list.size<POCOUNT)list.add(r[i]);
+  // Ist eine Gruppe ganz durch, beginnt sie von vorn
+  list.forEach(k=>poseen.add(k));
+  POG.forEach(g=>{if(g.every(t=>poseen.has(t.k)))g.forEach(t=>{if(!list.has(t.k))poseen.delete(t.k)})});
+  const all=mix([...list]);poday={date:dkey(0),all,left:[...all],round:[...all],bad:{}};pokeep();
+}
+// Heute schon begonnene Runde: einmalig bis zu 3 offene Aufgaben gegen Sätze zum Übersetzen tauschen
+function poold(){
+  if(poday.tr||poday.first||poday.all.some(k=>POT.get(k).w)){return}
+  poday.tr=1;
+  const neu=mix([...POT.values()].filter(t=>t.w&&!poseen.has(t.k)).map(t=>t.k)).slice(0,3),open=poday.left.filter(k=>!(k in poday.bad)).slice(-3);
+  open.forEach((k,i)=>{if(neu[i]){for(const n of ["all","left","round"])poday[n]=poday[n].map(x=>x===k?neu[i]:x);poseen.delete(k);poseen.add(neu[i])}});
+  pokeep();
+}
+function poshow(){
+  if(!poday||poday.date!==dkey(0)||!poday.all.every(k=>POT.has(k)))ponew();
+  poold();
+  poc=poday.left[0]||null;poans="";podraw();
+  if(!poc)return;
+  const t=POT.get(poc),box=$("poopts");box.textContent="";
+  $("poin").value="";$("poin").readOnly=false;
+  if(t.w){$("pode").textContent="Übersetze den Satz:";$("posv").textContent=t.de;$("posv").lang="de";if(!touch)$("poin").focus();return}
+  $("pode").textContent=t.de;$("posv").textContent=t.sv==="…"?"Wie heißt das auf Schwedisch?":t.sv;$("posv").lang=t.sv==="…"?"de":L;
+  const buttons=mix([...t.a]).map(o=>{
+    const b=el("button",o,box);b.lang=L;
+    b.onclick=()=>{
+      const ok=o===t.a[0];noteG(t.sv==="…"?t.de:t.k,t.a[0],o);
+      poday.left=poday.left.filter(k=>k!==poc);
+      if(ok){if(!(poc in poday.bad))pomiss.delete(poc)}
+      else{poday.left.push(poc);pomiss.add(poc);if(!(poc in poday.bad))poday.bad[poc]=o}
+      if(!poday.left.length&&!poday.first)poday.first=[poday.round.filter(k=>!(k in poday.bad)).length,poday.round.length];
+      buttons.forEach(x=>{x.disabled=true;if(x.textContent===t.a[0])x.className="ok"});
+      if(!ok)b.className="bad";
+      $("posv").textContent=t.full;$("posv").lang=L;
+      poans=ok?"ok":"no";pokeep();podraw();if(ok)train();vsay([t.full]);
+    };
+    return b;
+  });
+}
+function podraw(){
+  const n=poday.round.length,wrongs=poday.round.filter(k=>k in poday.bad);
+  $("poplay").hidden=!poc;$("poend").hidden=!!poc;
+  $("postat").textContent=poc?`${n-poday.left.length} von ${n} Possessivpronomen geschafft`:`Fertig! ${n-wrongs.length} von ${n} beim ersten Versuch richtig.`;
+  $("pobar").firstChild.style.width=(n-poday.left.length)/n*100+"%";
+  $("pogood").textContent="Richtig: "+poday.round.filter(k=>!(k in poday.bad)&&!poday.left.includes(k)).length;
+  $("pobad").textContent="Falsch: "+wrongs.length;
+  tsync();
+  if(poc){
+    const t=POT.get(poc);
+    $("pomsg").textContent=!poans?"":poans==="ok"?"Richtig!":"Falsch. Richtig ist: "+(t.w?t.full:t.a[0]);
+    $("powhy").textContent=poans?t.why:"";
+    $("ponext").hidden=$("pohear").hidden=!poans;
+    const typed=t.w?$("poin").value.trim():"",mine=$("pomine");mine.textContent="";
+    $("poform").hidden=!t.w||!!poans;$("pook").hidden=!(poans==="no"&&typed);
+    if(t.w&&poans==="no"){
+      $("pomsg").textContent=typed?"Noch nicht ganz. Richtig ist: "+t.full:"So heißt es: "+t.full;
+      if(typed){mine.append("Deine Antwort: ");smark(typed,t.full,mine)}
+    }else if(t.w&&poans)mine.textContent=t.full;
+    return;
+  }
+  const box=$("polist");box.textContent="";
+  if(spassed()&&gpassed()&&passed(day))el("p","Dein Tag ist geschafft! Morgen gibt es neue Aufgaben.",box).className="sum";
+  const row=(k,bad)=>{
+    const t=POT.get(k),b=el("button","",box);el("strong",t.full,b).lang=L;el("span",t.de,b);
+    if(bad){el("span",poday.bad[k]?"Deine Antwort: "+poday.bad[k]:"Nicht gewusst",b).className="mine";el("span",t.why,b)}
+    b.onclick=()=>vsay([t.full]);
+  };
+  if(wrongs.length){
+    el("h2",wrongs.length===1?"Diese Aufgabe war falsch":`Diese ${wrongs.length} Aufgaben waren falsch`,box);
+    wrongs.forEach(k=>row(k,true));
+    const b=el("button",wrongs.length===1?"Diese Aufgabe noch einmal üben":`Diese ${wrongs.length} Aufgaben noch einmal üben`,box);b.className="redo";
+    b.onclick=()=>poround(wrongs);
+  }else el("p","Keine Fehler, stark!",box);
+  const good=poday.round.filter(k=>!(k in poday.bad));
+  if(good.length){el("h2","Richtig",box);good.forEach(k=>row(k))}
+  $("poagain").textContent=`Alle ${poday.all.length} Aufgaben wiederholen`;
+}
+function poround(list){poday.round=mix([...list]);poday.left=[...poday.round];poday.bad={};pokeep();poshow();$("daily").scrollIntoView({block:"start"})}
+// Übersetzte Sätze: Ein falscher kommt genau einmal wieder; pofix merkt, ob der Fehler gerade erst eingetragen wurde
+let pofix=false;
+function pograde(ok){
+  const t=POT.get(poc),mine=$("poin").value.trim();
+  note("s",t.full,t.de,ok,mine,poans==="no");
+  poday.left=poday.left.filter(k=>k!==poc);
+  if(ok){if(poans==="no"&&pofix)delete poday.bad[poc];if(!(poc in poday.bad))pomiss.delete(poc)}
+  else{pofix=!(poc in poday.bad);pomiss.add(poc);if(pofix){poday.left.push(poc);poday.bad[poc]=mine}}
+  if(!poday.left.length)poday.first=poday.first||[poday.round.filter(k=>!(k in poday.bad)).length,poday.round.length];
+  $("poin").readOnly=true;poans=ok?"ok":"no";pokeep();podraw();if(ok)train();
+}
+$("poform").onsubmit=e=>{
+  e.preventDefault();if(poans)return;
+  const t=POT.get(poc),mine=$("poin").value.trim();
+  if(!mine){$("pomsg").textContent=`Schreib erst den Satz auf ${NAME} in das Feld.`;$("poin").focus();return}
+  pograde(t.w.some(x=>sfits(mine,x)));vsay([t.full]);
+};
+$("poin").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();$("poform").requestSubmit()}};
+$("pokeys").querySelectorAll("button").forEach(b=>b.onclick=()=>{const i=$("poin");i.setRangeText(b.textContent,i.selectionStart,i.selectionEnd,"end");i.focus()});
+$("pono").onclick=()=>{$("poin").value="";pograde(false);vsay([POT.get(poc).full])};
+$("pook").onclick=()=>pograde(true);
+$("ponext").onclick=()=>{if(window.speechSynthesis)speechSynthesis.cancel();poshow()};
+$("pohear").onclick=()=>vsay([POT.get(poc).full]);
+$("poagain").onclick=()=>poround(poday.all);
+$("st4").hidden=!POT.size;$("steps").classList.toggle("four",!!POT.size);
+// Ablauf im Reiter „Täglich“: Der nächste Teil wird frei, sobald der vorige einmal geschafft ist; Teil 4 ist immer frei
 let step=1;
 const passed=o=>!!o&&o.date===dkey(0)&&!!o.round&&(!!o.first||!o.left.length),spassed=()=>passed(sday),gpassed=()=>passed(gday);
 const finished=o=>passed(o)&&!o.left.length;
 function tshow(k){
   step=k;$("dslot").append($("spart"));
-  $("dslot").hidden=k!==1;$("xpart").hidden=k!==2;$("dpart").hidden=k!==3;
+  $("dslot").hidden=k!==1;$("xpart").hidden=k!==2;$("dpart").hidden=k!==3;$("popart").hidden=k!==4;
   if(window.speechSynthesis)speechSynthesis.cancel();
-  k===1?sshow(true):k===2?xshow():dshow(true);tsync();
+  k===1?sshow(true):k===2?xshow():k===3?dshow(true):poshow();tsync();
 }
 function tsync(){
   if($("daily").hidden)return;
@@ -1466,14 +1713,15 @@ function tsync(){
   $("st1").textContent="1. Sätze\n"+part(sday,SCOUNT);
   $("st2").textContent="2. Grammatik\n"+part(gday,GCOUNT);
   $("st3").textContent="3. Vokabeln\n"+part(day,DCOUNT);
-  [1,2,3].forEach(k=>$("st"+k).setAttribute("aria-pressed",step===k));
+  $("st4").textContent="4. Possessiv\n"+part(poday,POCOUNT);
+  [1,2,3,4].forEach(k=>$("st"+k).setAttribute("aria-pressed",step===k));
   $("st2").disabled=!spassed();$("st3").disabled=!(spassed()&&(gpassed()||passed(day)));
-  $("dnext").textContent=step===1?`Weiter zu den ${GCOUNT} Grammatikaufgaben`:`Weiter zu den ${DCOUNT} Vokabeln`;
-  $("dnext").hidden=!(step===1&&finished(sday)&&!sc||step===2&&finished(gday)&&!gc);
+  $("dnext").textContent=step===1?`Weiter zu den ${GCOUNT} Grammatikaufgaben`:step===2?`Weiter zu den ${DCOUNT} Vokabeln`:`Weiter zu den ${POCOUNT} Possessivpronomen`;
+  $("dnext").hidden=!(step===1&&finished(sday)&&!sc||step===2&&finished(gday)&&!gc||step===3&&!!POT.size&&finished(day)&&!dc&&!finished(poday));
 }
-[1,2,3].forEach(k=>$("st"+k).onclick=()=>tshow(k));
+[1,2,3,4].forEach(k=>$("st"+k).onclick=()=>tshow(k));
 $("dnext").onclick=()=>{tshow(step+1);$("daily").scrollIntoView({block:"start"})};
-const topen=()=>{shorten(sday,SCOUNT);shorten(day,DCOUNT);tshow(!finished(sday)?1:!finished(gday)?2:3)};
+const topen=()=>{shorten(sday,SCOUNT);shorten(day,DCOUNT);tshow(!finished(sday)?1:!finished(gday)?2:!finished(day)||!POT.size?3:4)};
 $("tabT").addEventListener("click",topen);
 function wood(){
   const box=$("wlist"),q=$("wq").value.trim().toLowerCase();let n=0;box.textContent="";
@@ -1512,11 +1760,17 @@ function lday(d){
   return dlog[d];
 }
 const answers=x=>Array.isArray(x)?x:[x];
+const larea=kind=>!$("exam").hidden||!$("wrong").hidden?"Prüfung":!$("drill").hidden?"Übungen":!$("tvoc").hidden?"Vokabeln Geschichte":!$("daily").hidden&&step===4?"Possessivpronomen":AREA[kind];
+function lplace(d,kind,k,first){
+  const a=larea(kind);d.a=d.a||{};
+  if(!first&&a===AREA[kind])return;
+  if(a===AREA[kind])delete d.a[kind+k];else if(first||!d.a[kind+k])d.a[kind+k]=a;
+}
 // fix: Antwort wurde gerade als falsch gewertet und nun mit „stimmt auch“ berichtigt
 function note(kind,sv,de,ok,answer,fix){
   if(ok)ptadd(L,1);
   const d=lday(dkey(0)),k=sv+"="+de,n=d[kind+"n"];
-  if(!n.includes(k))n.push(k);
+  lplace(d,kind,k,!n.includes(k));if(!n.includes(k))n.push(k);
   if(!ok)d[kind][k]=[...(k in d[kind]?answers(d[kind][k]):[]),answer];
   else if(fix&&k in d[kind]){const rest=answers(d[kind][k]).slice(0,-1);if(rest.length)d[kind][k]=rest;else delete d[kind][k]}
   lkeep();
@@ -1525,7 +1779,7 @@ function note(kind,sv,de,ok,answer,fix){
 function noteG(q,right,o,kind="g"){
   if(o===right&&kind!=="c")ptadd(L,1);
   const d=lday(dkey(0)),n=d[kind+"n"],m=d[kind];
-  if(!n.includes(q))n.push(q);
+  lplace(d,kind,q,!n.includes(q));if(!n.includes(q))n.push(q);
   if(o!==right)m[q]=[right,[...(m[q]?m[q][1]:[]),o]];
   lkeep();
 }
@@ -2016,6 +2270,7 @@ copen(Math.max(0,TALKS.findIndex((_,i)=>!(i in cbest))));
 // Tage vor der Einführung der Punkte einmalig aus der täglichen Auswertung übernehmen
 ptold(L,dlog);
 $("tabX").addEventListener("click",()=>ptdraw($("points")));
+$("tabZ").addEventListener("click",()=>statdraw($("stats")));
 // Start mit „Täglich“, beim Öffnen ohne Vorlesen
 quiet=true;topen();quiet=false;
 return {root,quiet:()=>{hquiet();cquiet()},today:()=>dkey(0),tab:()=>Object.keys(views).find(t=>!$(views[t]).hidden)};
@@ -2200,70 +2455,198 @@ async function wxload(){
 setInterval(wxload,60e3);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)wxload()});
 addEventListener("online",()=>{wxat=0;wxload()});
-// Nachrichten von Sveriges Radio (Ekot): Überschriften unverändert, verlinkt und nicht gespeichert, alle 10 Minuten neu
-const NEWSURL=["https://api.sr.se/api/rss/program/83","https://api.sr.se/api/rss/program/83?format=145","https://api.sr.se/api/rss/channel/83?format=1"];
-let newsat=0,newsblocked=false,newslist=[],newsstop=false;
-try{newsstop=localStorage.getItem("app-news")==="0"}catch(e){}
-document.addEventListener("securitypolicyviolation",e=>{if(String(e.blockedURI).includes("api.sr.se"))newsblocked=true});
-function newsparse(text){
-  const doc=new DOMParser().parseFromString(text,"text/xml"),by=(n,...names)=>[...n.children].find(c=>names.includes(c.localName));
-  const nodes=[...doc.getElementsByTagName("*")].filter(n=>n.localName==="item"||n.localName==="entry"),seen=new Set();
-  return nodes.map(n=>{
-    const t=by(n,"title"),l=[...n.children].filter(c=>c.localName==="link"),a=l.find(c=>!c.getAttribute("rel")||c.getAttribute("rel")==="alternate")||l[0],d=by(n,"pubDate","published","updated","date");
-    const url=a?(a.getAttribute("href")||a.textContent).trim().replace(/^http:/,"https:"):"";
-    return {title:t?t.textContent.replace(/\s+/g," ").trim():"",url,at:d?Date.parse(d.textContent.trim()):NaN};
-  }).filter(x=>x.title&&/^https:\/\/[^/]*(sverigesradio|sr)\.se\//.test(x.url)&&!seen.has(x.title)&&seen.add(x.title))
-    .sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,15);
-}
-function newswhen(at){
-  if(!at)return "";
-  const day=t=>new Date(t).toLocaleDateString("sv-SE",{timeZone:"Europe/Stockholm"}),d=new Date(at),o={timeZone:"Europe/Stockholm"};
-  if(day(at)===day(Date.now()))return d.toLocaleTimeString("de-DE",{...o,hour:"2-digit",minute:"2-digit"});
-  return day(at)===day(Date.now()-864e5)?"gestern":d.toLocaleDateString("de-DE",{...o,day:"2-digit",month:"2-digit"});
-}
-function newsdraw(msg){
-  const box=document.getElementById("news"),run=box.querySelector(".run"),btn=box.querySelector("button");
-  run.textContent="";run.classList.remove("go");btn.hidden=!newslist.length;
-  if(!newslist.length){const m=document.createElement("p");m.textContent=msg;run.append(m);return}
-  const list=copy=>{
-    const ul=document.createElement("ul");if(copy)ul.setAttribute("aria-hidden","true");else ul.lang="sv";
-    const add=(when,title,url)=>{
-      const li=document.createElement("li"),a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";if(copy)a.tabIndex=-1;
-      if(when){const t=document.createElement("time");t.textContent=when;a.append(t)}
-      a.append(title);li.append(a);ul.append(li);
-    };
-    newslist.forEach(x=>add(newswhen(x.at),x.title,x.url));add("","Källa: Sveriges Radio, Ekot","https://www.sverigesradio.se/ekot");
-    return ul;
-  };
-  run.append(list(false),list(true));
-  run.style.setProperty("--t",Math.max(20,run.scrollWidth/2/55)+"s");run.classList.add("go");
-  const state=()=>{
-    box.classList.toggle("stop",newsstop);btn.setAttribute("aria-label",newsstop?"Nachrichten weiterlaufen lassen":"Nachrichten anhalten");
-    btn.innerHTML=`<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="${newsstop?"M4 2l10 6-10 6Z":"M3 2h3.500v12H3ZM9.500 2H13v12H9.500Z"}"/></svg>`;
-  };
-  btn.onclick=()=>{newsstop=!newsstop;try{localStorage.setItem("app-news",newsstop?"0":"1")}catch(e){}state()};state();
-}
-async function newsload(){
-  if(document.getElementById("news").hidden||Date.now()-newsat<10*60e3)return;
-  newsat=Date.now();
-  for(const u of NEWSURL){
-    try{
-      const res=await fetch(u);if(!res.ok)continue;
-      const list=newsparse(await res.text());
-      if(list.length){if(JSON.stringify(list)!==JSON.stringify(newslist)){newslist=list;newsdraw()}return}
-    }catch(e){await new Promise(f=>setTimeout(f,60));if(newsblocked)break}
+// Redewendung des Tages: Schwedisch|Bedeutung|wörtlich; bleibt stehen, bis Enter gedrückt wird, dann bis morgen weg
+const IDIOMS=`Ingen ko på isen.|Nur keine Eile, alles in Ordnung.|Keine Kuh auf dem Eis.
+Borta bra men hemma bäst.|Zu Hause ist es doch am schönsten.|Weg ist gut, aber zu Hause am besten.
+Att glida in på en räkmacka|etwas ohne jede Mühe erreichen|auf einem Krabbenbrot hereingleiten
+Många bäckar små gör en stor å.|Kleinvieh macht auch Mist.|Viele kleine Bäche machen einen großen Fluss.
+Lagom är bäst.|Das rechte Maß ist am besten.|Genau richtig ist am besten.
+Att ana ugglor i mossen|den Braten riechen|Eulen im Moor ahnen
+Det finns inget dåligt väder, bara dåliga kläder.|Es gibt kein schlechtes Wetter, nur schlechte Kleidung.|
+Man ska inte ropa hej förrän man är över bäcken.|Man soll den Tag nicht vor dem Abend loben.|Man soll nicht Hallo rufen, bevor man über den Bach ist.
+Att ha tummen mitt i handen|zwei linke Hände haben|den Daumen mitten in der Hand haben
+Övning ger färdighet.|Übung macht den Meister.|Übung gibt Fertigkeit.
+Att lägga rabarber på något|sich etwas unter den Nagel reißen|Rhabarber auf etwas legen
+Det är ingen fara på taket.|Es besteht keine Gefahr.|Es ist keine Gefahr auf dem Dach.
+Att sova som en stock|wie ein Murmeltier schlafen|wie ein Baumstamm schlafen
+När katten är borta dansar råttorna på bordet.|Wenn die Katze aus dem Haus ist, tanzen die Mäuse auf dem Tisch.|Wenn die Katze weg ist, tanzen die Ratten auf dem Tisch.
+Att ha en räv bakom örat|es faustdick hinter den Ohren haben|einen Fuchs hinter dem Ohr haben
+Bättre sent än aldrig.|Besser spät als nie.|
+Att trampa i klaveret|ins Fettnäpfchen treten|in die Klaviertasten treten
+Att göra en höna av en fjäder|aus einer Mücke einen Elefanten machen|aus einer Feder ein Huhn machen
+Man lär så länge man lever.|Man lernt nie aus.|Man lernt, solange man lebt.
+Att köpa grisen i säcken|die Katze im Sack kaufen|das Schwein im Sack kaufen
+Att vara pigg som en mört|putzmunter sein|munter wie eine Plötze sein
+Smaken är som baken, delad.|Über Geschmack lässt sich nicht streiten.|Der Geschmack ist wie der Hintern, geteilt.
+Att hålla tummarna|die Daumen drücken|die Daumen halten
+Den som gapar efter mycket mister ofta hela stycket.|Wer zu viel will, bekommt am Ende nichts.|Wer nach viel schnappt, verliert oft das ganze Stück.
+Att slå två flugor i en smäll|zwei Fliegen mit einer Klappe schlagen|zwei Fliegen mit einem Schlag treffen
+Att ha is i magen|einen kühlen Kopf bewahren|Eis im Magen haben
+Morgonstund har guld i mund.|Morgenstund hat Gold im Mund.|
+Att vara ute och cykla|völlig danebenliegen|draußen sein und Rad fahren
+Att gå som katten kring het gröt|um den heißen Brei herumreden|wie die Katze um heißen Brei gehen
+Kärt barn har många namn.|Was man mag, hat viele Namen.|Ein liebes Kind hat viele Namen.
+Att stå med skägget i brevlådan|in der Patsche sitzen|mit dem Bart im Briefkasten stehen
+Äpplet faller inte långt från trädet.|Der Apfel fällt nicht weit vom Stamm.|Der Apfel fällt nicht weit vom Baum.
+Att dra sitt strå till stacken|seinen Teil beitragen|seinen Halm zum Haufen ziehen
+Som grädde på moset|als Krönung obendrauf|wie Sahne auf dem Mus
+Ju fler kockar, desto sämre soppa.|Viele Köche verderben den Brei.|Je mehr Köche, desto schlechter die Suppe.
+Att ge järnet|alles geben|das Eisen geben
+Att bita i det sura äpplet|in den sauren Apfel beißen|
+Regnet står som spön i backen.|Es regnet in Strömen.|Der Regen steht wie Ruten auf dem Boden.
+Bränt barn skyr elden.|Gebranntes Kind scheut das Feuer.|
+Att ha tomtar på loftet|nicht alle Tassen im Schrank haben|Wichtel auf dem Dachboden haben
+Att vara frisk som en nötkärna|kerngesund sein|gesund wie ein Nusskern sein
+Delad glädje är dubbel glädje.|Geteilte Freude ist doppelte Freude.|
+Droppen som fick bägaren att rinna över|der Tropfen, der das Fass zum Überlaufen brachte|der Tropfen, der den Becher zum Überlaufen brachte
+Att lägga näsan i blöt|seine Nase in fremde Angelegenheiten stecken|die Nase einweichen
+Den som väntar på något gott väntar aldrig för länge.|Gut Ding will Weile haben.|Wer auf etwas Gutes wartet, wartet nie zu lange.
+Att vara hungrig som en varg|einen Bärenhunger haben|hungrig wie ein Wolf sein
+Ingen rök utan eld.|Wo Rauch ist, ist auch Feuer.|Kein Rauch ohne Feuer.
+Att ha rent mjöl i påsen|eine weiße Weste haben|reines Mehl in der Tüte haben
+Som man ropar får man svar.|Wie man in den Wald hineinruft, so schallt es heraus.|Wie man ruft, bekommt man Antwort.
+Att få blodad tand|auf den Geschmack kommen|einen blutigen Zahn bekommen
+Slutet gott, allting gott.|Ende gut, alles gut.|
+Att lägga lök på laxen|alles noch schlimmer machen|Zwiebel auf den Lachs legen
+Bättre en fågel i handen än tio i skogen.|Besser der Spatz in der Hand als die Taube auf dem Dach.|Besser ein Vogel in der Hand als zehn im Wald.
+Att gå åt som smör i solsken|weggehen wie warme Semmeln|weggehen wie Butter im Sonnenschein
+Det löser sig.|Das wird schon.|Es löst sich.
+Att ha skinn på näsan|sich nichts gefallen lassen|Haut auf der Nase haben
+Man ska smida medan järnet är varmt.|Man muss das Eisen schmieden, solange es heiß ist.|
+Att få sina fiskar varma|sein Fett wegbekommen|seine Fische warm bekommen
+När man talar om trollen så står de i farstun.|Wenn man vom Teufel spricht, kommt er.|Wenn man von den Trollen spricht, stehen sie im Hausflur.
+Att ta sig vatten över huvudet|sich zu viel vornehmen|sich Wasser über den Kopf nehmen
+Tala är silver, tiga är guld.|Reden ist Silber, Schweigen ist Gold.|
+Att vara som ler och långhalm|unzertrennlich sein|wie Lehm und Langstroh sein
+Lika barn leka bäst.|Gleich und Gleich gesellt sich gern.|Gleiche Kinder spielen am besten.
+Att sopa något under mattan|etwas unter den Teppich kehren|
+Nöden är uppfinningarnas moder.|Not macht erfinderisch.|Die Not ist die Mutter der Erfindungen.
+Att ligga på latsidan|auf der faulen Haut liegen|auf der faulen Seite liegen
+Små grytor har också öron.|Kleine Kinder hören mit.|Kleine Töpfe haben auch Ohren.
+Att ha många järn i elden|viele Eisen im Feuer haben|
+Nära skjuter ingen hare.|Knapp daneben ist auch vorbei.|Nah dran erlegt keinen Hasen.
+Att vara uppe med tuppen|mit den Hühnern aufstehen|mit dem Hahn auf sein
+Som man bäddar får man ligga.|Wie man sich bettet, so liegt man.|
+Att sätta käppar i hjulet för någon|jemandem Knüppel zwischen die Beine werfen|jemandem Stöcke ins Rad stecken
+Allt är inte guld som glimmar.|Es ist nicht alles Gold, was glänzt.|
+Att slå huvudet på spiken|den Nagel auf den Kopf treffen|den Kopf auf den Nagel schlagen
+Rom byggdes inte på en dag.|Rom wurde nicht an einem Tag erbaut.|
+Att vara ute på hal is|sich auf dünnem Eis bewegen|auf glattem Eis sein
+Det ligger en hund begraven här.|Da ist etwas faul.|Hier liegt ein Hund begraben.
+Att tappa tråden|den Faden verlieren|
+Av skadan blir man vis.|Aus Schaden wird man klug.|Durch den Schaden wird man weise.
+Att vända kappan efter vinden|sein Fähnchen nach dem Wind hängen|den Mantel nach dem Wind drehen
+Tomma tunnor skramlar mest.|Wer am wenigsten weiß, redet am lautesten.|Leere Tonnen klappern am meisten.
+Att ha fjärilar i magen|Schmetterlinge im Bauch haben|
+Först till kvarn får först mala.|Wer zuerst kommt, mahlt zuerst.|Wer zuerst an der Mühle ist, darf zuerst mahlen.
+Att komma från askan i elden|vom Regen in die Traufe kommen|aus der Asche ins Feuer kommen
+Även en blind höna kan hitta ett korn.|Auch ein blindes Huhn findet mal ein Korn.|
+Att dra öronen åt sig|misstrauisch werden|die Ohren an sich ziehen
+Skomakare, bliv vid din läst.|Schuster, bleib bei deinem Leisten.|
+Att göra någon en björntjänst|jemandem einen Bärendienst erweisen|
+Tiden läker alla sår.|Die Zeit heilt alle Wunden.|
+Att stryka någon medhårs|jemandem Honig um den Bart schmieren|jemanden mit dem Fell streicheln
+Det är hugget som stucket.|Das ist gehupft wie gesprungen.|Es ist gehauen wie gestochen.
+Att kasta in handduken|das Handtuch werfen|
+Skrattar bäst som skrattar sist.|Wer zuletzt lacht, lacht am besten.|
+Att falla mellan stolarna|durchs Raster fallen|zwischen die Stühle fallen
+Det är ingen idé att gråta över spilld mjölk.|Was geschehen ist, ist geschehen.|Es hat keinen Sinn, über verschüttete Milch zu weinen.
+Att leta efter en nål i en höstack|die Nadel im Heuhaufen suchen|
+Blod är tjockare än vatten.|Blut ist dicker als Wasser.|
+Att inte se skogen för alla träd|den Wald vor lauter Bäumen nicht sehen|
+Man ska inte skåda given häst i munnen.|Einem geschenkten Gaul schaut man nicht ins Maul.|
+Att gå på pumpen|einen Reinfall erleben|auf die Pumpe gehen
+Även solen har sina fläckar.|Niemand ist vollkommen.|Auch die Sonne hat ihre Flecken.
+Att sitta i samma båt|im selben Boot sitzen|
+Den som gräver en grop åt andra faller ofta själv däri.|Wer andern eine Grube gräbt, fällt selbst hinein.|
+Att få kalla fötter|kalte Füße bekommen|
+Att lägga korten på bordet|die Karten auf den Tisch legen|
+Hellre fria än fälla.|Im Zweifel für den Angeklagten.|Lieber freisprechen als verurteilen.
+Att ta tjuren vid hornen|den Stier bei den Hörnern packen|
+Att måla fan på väggen|den Teufel an die Wand malen|
+Sist men inte minst|zu guter Letzt|zuletzt, aber nicht am wenigsten
+Att hänga läpp|ein langes Gesicht machen|die Lippe hängen lassen`.split("\n").map(x=>x.split("|"));
+function idiomshow(){
+  const today=ptday();if(document.getElementById("idiom"))return;
+  try{if(localStorage.getItem("app-idiom")===today)return}catch(e){}
+  if(idiomdone===today)return;
+  const days=Math.round((Date.parse(today)-Date.parse("2026-12-29"))/864e5),[sv,de,lit]=IDIOMS[((days%IDIOMS.length)+IDIOMS.length)%IDIOMS.length];
+  const box=document.createElement("div"),card=document.createElement("div"),add=(tag,text,cls,to=card)=>{const n=document.createElement(tag);n.textContent=text;n.className=cls;to.append(n);return n};
+  box.id="idiom";box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");box.setAttribute("aria-label","Redewendung des Tages");box.append(card);
+  add("h2","Schwedische Redewendung des Tages","");add("p",sv,"sv").lang="sv";add("p",de,"de");if(lit)add("p","Wörtlich: "+lit,"lit");
+  const row=add("div","","row"),say=add("button","Anhören","",row),go=add("button","Enter ↵","go",row);
+  say.onclick=()=>{if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(sv);u.lang="sv-SE";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)};
+  const key=e=>{if(e.key!=="Enter"||e.isComposing)return;e.preventDefault();e.stopPropagation();if(!e.repeat)close()},main=document.querySelector("body>main");
+  function close(){
+    if(window.speechSynthesis)speechSynthesis.cancel();
+    removeEventListener("keydown",key,true);main.inert=false;box.remove();idiomdone=today;
+    try{localStorage.setItem("app-idiom",today)}catch(e){}
   }
-  if(!newsblocked)newsat=Date.now()-8*60e3;
-  if(!newslist.length)newsdraw(newsblocked?"Nachrichten siehst du nur in deiner App auf GitHub.":"Die Nachrichten sind gerade nicht erreichbar.");
+  go.onclick=close;addEventListener("keydown",key,true);main.inert=true;document.body.append(box);go.focus({preventScroll:true});
 }
-// Nur bei Schwedisch zu sehen
-function newsshow(on){
-  document.getElementById("news").hidden=!on;if(!on)return;
-  newsdraw(newsblocked?"Nachrichten siehst du nur in deiner App auf GitHub.":"Nachrichten werden geladen …");newsload();
+let idiomdone="";
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)idiomshow()});
+setInterval(()=>{if(!document.hidden)idiomshow()},60e3);
+// Wochentag und Datum oben
+function daydraw(){const e=document.querySelector("body>main .day"),t=new Date().toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long",year:"numeric"});if(e&&e.textContent!==t)e.textContent=t}
+document.addEventListener("visibilitychange",daydraw);setInterval(daydraw,10e3);
+// Übungszeit je Tag in Sekunden: zählt, solange die App offen ist und in den letzten 2 Minuten etwas getan oder vorgelesen wurde
+let ptime={},plast=Date.now(),pact=Date.now();
+try{ptime=JSON.parse(localStorage.getItem("app-time"))||{}}catch(e){}
+for(const e of ["pointerdown","keydown","input","scroll","touchmove"])addEventListener(e,()=>{pact=Date.now()},{capture:true,passive:true});
+function ptick(){
+  const t=Date.now(),n=Math.min(10,Math.max(0,(t-plast)/1000));plast=t;
+  if(window.speechSynthesis&&speechSynthesis.speaking&&!document.hidden)pact=t;
+  if(document.hidden||t-pact>120e3)return;
+  const d=ptday();ptime[d]=Math.round(((ptime[d]||0)+n)*10)/10;
+  try{localStorage.setItem("app-time",JSON.stringify(ptime))}catch(e){}
 }
-setInterval(newsload,60e3);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)newsload()});
-addEventListener("online",()=>{newsat=0;newsload()});
+setInterval(ptick,5e3);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)return;plast=pact=Date.now()});
+const pspan=n=>{const m=Math.round(n/60),h=Math.floor(m/60);return m<1?"unter 1 Min.":h?`${h} Std.${m%60?` ${m%60} Min.`:""}`:`${m} Min.`};
+// Statistik: Fehler je Bereich und Übungszeit je Tag, aus den Auswertungen beider Sprachen
+const AREAS=["Sätze","Grammatik","Vokabeln","Possessivpronomen","Prüfung","Übungen","Kleine Geschichte","Vokabeln Geschichte","Gespräch"],AREA={s:"Sätze",v:"Vokabeln",g:"Grammatik",h:"Kleine Geschichte",c:"Gespräch"};
+function statday(d){
+  const out={};
+  for(const l in LANGS){
+    let log={};try{log=(JSON.parse(localStorage.getItem(l+"-log"))||{})[d]||{}}catch(e){}
+    for(const k in AREA)for(const x of log[k+"n"]||[]){
+      const a=(log.a||{})[k+x]||AREA[k],o=out[l]=out[l]||{};o[a]=o[a]||[0,0];o[a][0]++;if(log[k]&&x in log[k])o[a][1]++;
+    }
+  }
+  return out;
+}
+const staterr=o=>Object.values(o).reduce((n,x)=>n+Object.values(x).reduce((m,y)=>m+y[1],0),0),errword=n=>n===1?"1 Fehler":`${n||"Keine"} Fehler`;
+function statdraw(box,day){
+  ptick();
+  const add=(tag,text,to)=>{const n=document.createElement(tag);n.textContent=text;to.append(n);return n},today=ptday();
+  const keys=new Set([today,...Object.keys(ptime)]);
+  for(const l in LANGS)try{Object.keys(JSON.parse(localStorage.getItem(l+"-log"))||{}).forEach(d=>keys.add(d))}catch(e){}
+  const days=[...keys].sort().reverse().slice(0,60),all=new Map(days.map(d=>[d,statday(d)])),old=box.querySelector("select"),max=Math.max(60,...days.map(d=>ptime[d]||0));
+  if(!all.has(day))day=today;
+  const name=d=>(d===today?"Heute, ":d===ptday(-1)?"Gestern, ":"")+new Date(d+"T12:00").toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"});
+  const time=d=>d in ptime?pspan(ptime[d]):"Zeit nicht gemessen",o=all.get(day);
+  box.textContent="";
+  const sel=add("select","",box);sel.setAttribute("aria-label","Tag");days.forEach(d=>add("option",name(d),sel).value=d);sel.value=day;sel.onchange=()=>statdraw(box,sel.value);
+  const sum=add("div","",box);sum.className="ptsum";
+  for(const [t,n] of [["geübt",day in ptime?pspan(ptime[day]):"–"],["Fehler",staterr(o)]]){const c=add("div",t,sum);c.prepend(add("b",n,c))}
+  if(!(day in ptime))add("p","Für diesen Tag wurde die Zeit noch nicht gemessen.",box);
+  if(!Object.keys(o).length)add("p","An diesem Tag hast du noch keine Aufgaben gelöst.",box);
+  for(const l in LANGS)if(o[l]){
+    add("h2",`Fehler in ${LANGS[l].name}`,box);const ul=add("ul","",box);
+    AREAS.filter(a=>o[l][a]).forEach(a=>{
+      const [n,bad]=o[l][a],li=add("li","",ul),top=add("div","",li);top.className="top";add("span",a,top);add("span",errword(bad),top);
+      const bar=add("div","",li);bar.className="bar";add("span","",bar).style.width=bad/n*100+"%";add("small",`${n} ${n===1?"Aufgabe":"Aufgaben"} geübt, ${n-bad} richtig`,li);
+    });
+  }
+  add("h2","Alle Tage",box);const list=add("div","",box);list.className="days";
+  days.forEach(d=>{
+    const b=add("button","",list),top=add("div","",b);top.className="top";add("span",name(d),top);add("span",time(d),top);
+    const bar=add("div","",b);bar.className="bar";add("span","",bar).style.width=(ptime[d]||0)/max*100+"%";add("small",errword(staterr(all.get(d))),b);
+    b.setAttribute("aria-pressed",d===day);b.onclick=()=>{statdraw(box,d);box.scrollIntoView({block:"start"})};
+  });
+  add("p","Die Zeit läuft, solange du übst. Nach 2 Minuten ohne Eingabe pausiert sie.",box);
+}
 // Umschalter: beide Sprachen haben ihren eigenen Lernstand
 const apps={};let now=null;
 function show(L){
@@ -2276,11 +2659,12 @@ function show(L){
     root=document.getElementById("app").content.firstElementChild.cloneNode(true);
     root.querySelectorAll(".lang button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.l===L);b.onclick=()=>show(b.dataset.l)});
   }
-  document.querySelector("body>main").replaceWith(root);wxdraw();tonedraw();ptlabel();newsshow(L==="sv");
+  document.querySelector("body>main").replaceWith(root);daydraw();wxdraw();tonedraw();ptlabel();
   if(!apps[L]){apps[L]=start(L,root);apps[L].day=apps[L].today()}
   now=L;try{localStorage.setItem("app-lang",L)}catch(e){}
   ptlabel();if(!old)return;
   if(tab==="tabX")ptdraw(root.querySelector("#points"));
+  if(tab==="tabZ")statdraw(root.querySelector("#stats"));
   root.querySelector(`.lang [data-l=${L}]`).focus({preventScroll:true});
   // Im selben Bereich bleiben; nur neu öffnen, wenn er wechselt oder ein neuer Tag begonnen hat
   if(apps[L].tab()!==tab||apps[L].day!==apps[L].today()){apps[L].day=apps[L].today();root.querySelector("#"+tab).click()}
@@ -2291,6 +2675,7 @@ try{
   first=localStorage.getItem("app-lang")||(!has("sv-")&&has("fr-")?"fr":"sv");
 }catch(e){}
 show(first in LANGS?first:"sv");
+idiomshow();
 wxload();
 </script>
 </body>
